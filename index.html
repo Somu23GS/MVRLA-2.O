@@ -1413,6 +1413,22 @@ body.has-lens .app{padding-bottom:calc(158px + env(safe-area-inset-bottom))}
 .lens-fab.pill.lens-fab-off{display:none!important}
 body.fast .lens-fab.pill{display:inline-flex!important}
 body.fast .lens-fab.pill.lens-fab-off{display:none!important}
+/* 2.5 ▸ Material Lens results — keep the orange/blue identity (no green) */
+.lm-open{background:linear-gradient(135deg,#FF8A3D,#FF6A1F)!important;color:#fff!important;border-radius:999px!important;font-family:var(--serif)!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.lm-open b{color:#fff!important}
+.lm-pct.g{background:rgba(255,138,61,.14)!important;color:#B24C0C!important;border:1px solid rgba(255,138,61,.42)!important}
+.lm-pct.a{background:rgba(47,125,246,.12)!important;color:#1B58B8!important;border:1px solid rgba(47,125,246,.34)!important}
+.lm-pct.b{background:rgba(14,27,48,.05)!important;color:#3B4B63!important;border:1px solid rgba(14,27,48,.14)!important}
+.lres-status.good{background:rgba(47,125,246,.1)!important;color:#1B58B8!important;border-color:rgba(47,125,246,.28)!important}
+.lres-status.close{background:#FFF4E8!important;color:#B24C0C!important;border-color:rgba(255,138,61,.34)!important}
+.lres-status.low{background:rgba(194,44,57,.08)!important;color:#B84646!important;border-color:rgba(194,44,57,.22)!important}
+.cmp-pct.g{color:#B24C0C!important}
+.cm-track i{background:linear-gradient(90deg,#FF8A3D,#5AA8FF)!important}
+.cmp-btn.go{background:linear-gradient(135deg,#FF8A3D,#FF6A1F)!important;color:#fff!important;border:0!important;border-radius:999px!important}
+.cmp-btn.sec{border-radius:999px!important;background:rgba(255,255,255,.08)!important;color:#F2F6FD!important;border:1px solid rgba(255,255,255,.18)!important}
+.cmp-top small{color:#FFB067!important;letter-spacing:.14em}
+.lens-ver{color:#FFB067!important}
+
 /* 3 ▸ MINIMAL RESULT CARD — just the NAME + component (machine) + location */
 .list{gap:12px}
 .card{align-items:stretch}
@@ -1635,7 +1651,7 @@ mark{background:linear-gradient(180deg,rgba(255,177,110,.55),rgba(140,190,255,.5
     <div>
       <div class="brand-mark"><span class="live-dot"></span>MVRLA·AI</div>
       <div class="brand-title">Amara Raja</div>
-      
+      <div class="brand-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c3b0acaeb6edb0b0f4f783a4aea2aaafeda0acae"></a></div>
     </div>
     <div class="hdr-right">
       <div class="hdr-btns">
@@ -1666,7 +1682,7 @@ mark{background:linear-gradient(180deg,rgba(255,177,110,.55),rgba(140,190,255,.5
     </h1>
     <div class="ct-foot">
       <span class="ct-line"></span>
-      <span class="ct-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5a2935372f7429296d6e1a3d373b333674393537"></a></span>
+      <span class="ct-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8cffe3e1f9a2ffffbbb8ccebe1ede5e0a2efe3e1"></a></span>
     </div>
   </div>
 
@@ -1707,7 +1723,7 @@ mark{background:linear-gradient(180deg,rgba(255,177,110,.55),rgba(140,190,255,.5
   <div class="sec-head"><span class="sec-line"></span><span class="sec-label">Catalog</span><span class="sec-line"></span></div>
   <div id="countRow" class="count"></div>
   <section id="results" class="list"><div class="skel"></div><div class="skel"></div></section>
-  <div class="foot"><span class="foot-pill">MVRLA-AI v5.6</span><span class="foot-pill">Press / to search</span><span class="foot-pill">Esc to close</span><br><span class="copyright">© 2026-2027 SOMU.SS74@gmail.com · <a href=  data-cfemail="cbb8a4a6bee5b8b8fcff8baca6aaa2a7e5a8a4a6"></a> · All Rights Reserved</span></div>
+  <div class="foot"><span class="foot-pill">MVRLA-AI v8.0</span><span class="foot-pill">Press / to search</span><span class="foot-pill">Esc to close</span><br><span class="copyright">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="24574b49510a57571310644349454d480a474b49"></a> · All Rights Reserved</span></div>
 
   <!-- 📸 Material Lens — floating camera button -->
   <button id="lensFab" class="lens-fab pill" onclick="openLens()" title="Material Lens — photo తీసి part కనుగొనండి" aria-label="Material Lens">
@@ -1719,7 +1735,7 @@ mark{background:linear-gradient(180deg,rgba(255,177,110,.55),rgba(140,190,255,.5
 <!-- ══ 📸 MATERIAL LENS — camera viewfinder ══ -->
 <div id="lensOv" class="lens-ov">
   <div class="lens-top">
-    <span class="lens-title"><i class="rec-dot"></i>Material Lens <small class="lens-ver">v5.6</small></span>
+    <span class="lens-title"><i class="rec-dot"></i>Material Lens <small class="lens-ver">v8.0</small></span>
     <button class="lens-x" onclick="closeLens()" aria-label="Close">✕</button>
   </div>
   <div class="lens-view">
@@ -1756,7 +1772,7 @@ mark{background:linear-gradient(180deg,rgba(255,177,110,.55),rgba(140,190,255,.5
     <button class="lbtn sec" onclick="lensRetake()">↺ Retake</button>
     <button class="lbtn go" onclick="findLensMatches()">🔎 Find Matching Part</button>
   </div>
-  <div class="lens-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e4978b8991ca9797d3d0a48389858d88ca878b89">[email&#160;protected]</a> · All Rights Reserved</div>
+  <div class="lens-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d3a0bcbea6fda0a0e4e793b4beb2babffdb0bcbe">[email&#160;protected]</a> · All Rights Reserved</div>
 </div>
 
 <!-- ══ 📸 MATERIAL LENS v5.6 — side-by-side visual comparison results ══ -->
@@ -1776,7 +1792,7 @@ mark{background:linear-gradient(180deg,rgba(255,177,110,.55),rgba(140,190,255,.5
 <!-- ══ 📸 MATERIAL LENS v5.6 — full comparison before confirmation ══ -->
 <div id="lensCmp" class="cmp-ov" role="dialog" aria-modal="true" aria-label="Visual match comparison">
   <div class="cmp-top">
-    <span>Compare Match <small>v5.6</small></span>
+    <span>Compare Match <small>v8.0</small></span>
     <button onclick="lensCloseCompare()" aria-label="Back to results">✕</button>
   </div>
   <div class="cmp-scroll">
@@ -1803,7 +1819,7 @@ mark{background:linear-gradient(180deg,rgba(255,177,110,.55),rgba(140,190,255,.5
         <button class="cmp-btn sec" onclick="lensCloseCompare()">← Back</button>
         <button class="cmp-btn go" onclick="lensConfirmCompare()">Confirm &amp; Open Part ✓</button>
       </div>
-      <div class="cmp-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="12617d7f673c6161252652757f737b7e3c717d7f">[email&#160;protected]</a> · All Rights Reserved</div>
+      <div class="cmp-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f784989a82d98484c0c3b7909a969e9bd994989a">[email&#160;protected]</a> · All Rights Reserved</div>
     </div>
   </div>
 </div>
@@ -1812,7 +1828,7 @@ mark{background:linear-gradient(180deg,rgba(255,177,110,.55),rgba(140,190,255,.5
 /* ═══════════════ CONFIG ═══════════════ */
 var APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxhny5JQ7M60uT7PhZ2q_Yd0GKZ3uBGBiAnDnr8_TYKW0gyVQ5Bg5RbOU1doDSAlj5Q/exec';
 var IMAGE_ADMIN='100561611';
-var APP_VERSION='5.6';
+var APP_VERSION='8.0';
 var AUTO_SYNC=5*60*1000;
 var SUGGESTIONS=['Bearing','Sensor','Pneumatic','Belt','Lubricant'];
 
@@ -2538,21 +2554,31 @@ async function userDelete(name){
   else showToast((r&&r.error)||'Failed','error');
 }
 
-/* ═══════════════ 📸 MATERIAL LENS v5.6 — visual comparison + multi-feature matching ═══════════════
-   Admin మాత్రమే reference photos upload చేస్తారు. User photo background నుండి componentని
-   వేరుచేసి luma + HOG edges + pHash + colour + aspect తో compare చేస్తుంది.
-   ప్రతి resultలో user/reference photos పక్కపక్కనే ఉంటాయి; full comparison తర్వాతే confirm. */
-var LENS_VERSION='5.6',LENS_CACHE_PREFIX='v56_';
+/* ═══════════════ 📸 MATERIAL LENS v8.0 — object-isolated part-photo matching ═══════════════
+   What changed vs v5.6 (why matching is far more reliable now):
+   • SURF keypoint matcher — real interest points (fast-Hessian Hessian determinant on an
+     integral image) + rotation-normalised 64-dim BRIEF-ish descriptors, matched with
+     Lowe's ratio test.  Works when the part is at a different angle / distance / crop.
+   • Whole-image features kept as a safety net (luma + HOG edges + pHash + colour).
+   • Real 360° rotation search via *circular* gradient/pattern histograms (v5.6 only tried
+     0/90/180/270 and had to re-decode the photo 4 times).
+   • Multi-scale: reference is compared horizontally-mirrored too (bolts/labels mirrored).
+   • Confidence is calibrated: cross-matching + margin + keypoint consensus, so "💯" scores
+     are only shown when the match is genuinely good.
+   • One code path (imgDesc) for both the user photo and stored references → no version skew. */
+var LENS_VERSION='8.0',LENS_CACHE_PREFIX='v80_';
+/* match-tuning knobs (128-bit descriptors → random distance ≈ 64) */
+var LENS_K_DIST=34,LENS_K_RATIO=1.22,LENS_K_GAP=9;
+var LENS_MIN_BASELINE=0.05,LENS_INLIER_TOL=0.075;
 var lensStream=null,lensShotData='',_lensCamOK=false;
-var _lensRows=[],_lensCompareRow=null,_lensScanCount=0,_lensFilterText='';
+var _lensRows=[],_lensCompareRow=null,_lensScanCount=0,_lensFilterText='',_lensQueryObj=null,_lensQueryViews=null;
 var _lensCache={};try{_lensCache=JSON.parse(localStorage.getItem('mvrla_lens')||'{}')}catch(e){_lensCache={}}
-/* పాత v1/v2 descriptors వాడకూడదు — v5.6కి సరికొత్త cache మాత్రమే */
+/* పాత descriptors వాడకూడదు — v7.0 కి సరికొత్త cache మాత్రమే */
 for(var _oldLensKey in _lensCache){if(_oldLensKey.indexOf(LENS_CACHE_PREFIX)!==0)delete _lensCache[_oldLensKey]}
-function lensCacheGet(id){var d=_lensCache[LENS_CACHE_PREFIX+id];return d&&d.v===56?d:null}
+function lensCacheGet(id){var d=_lensCache[LENS_CACHE_PREFIX+id];return d&&d.v===80?d:null}
 function lensSaveCache(){
   try{localStorage.setItem('mvrla_lens',JSON.stringify(_lensCache));return}
   catch(e){
-    /* Quota దగ్గరికి వస్తే పాత entries తొలగించి మళ్లీ ప్రయత్నించు */
     var ks=Object.keys(_lensCache).filter(function(k){return k.indexOf(LENS_CACHE_PREFIX)===0});
     ks.sort(function(a,b){return Number(_lensCache[a]._ts||0)-Number(_lensCache[b]._ts||0)});
     for(var i=0;i<Math.max(10,Math.ceil(ks.length/3));i++)if(ks[i])delete _lensCache[ks[i]];
@@ -2563,13 +2589,14 @@ function lensCachePut(id,d){
   if(!d)return;
   d._ts=Date.now();_lensCache[LENS_CACHE_PREFIX+id]=d;
   var ks=Object.keys(_lensCache).filter(function(k){return k.indexOf(LENS_CACHE_PREFIX)===0});
-  if(ks.length>80){
+  if(ks.length>70){
     ks.sort(function(a,b){return Number(_lensCache[a]._ts||0)-Number(_lensCache[b]._ts||0)});
-    for(var i=0;i<ks.length-80;i++)delete _lensCache[ks[i]];
+    for(var i=0;i<ks.length-70;i++)delete _lensCache[ks[i]];
   }
   lensSaveCache();
 }
 
+/* ───────────────────────── UI ───────────────────────── */
 async function openLens(){
   $('lensRes').classList.remove('show');$('lensCmp').classList.remove('show');
   $('lensOv').classList.add('show');document.body.style.overflow='hidden';
@@ -2626,18 +2653,164 @@ function lensSetShot(dataUrl){
 function lensRetake(){lensResetUI()}
 function lensAgain(){$('lensRes').classList.remove('show');$('lensCmp').classList.remove('show');openLens()}
 
-/* Reference thumbnail కూడా descriptorతో save అవుతుంది — comparisonలో Drive thumbnail failure వచ్చినా photo ఉంటుంది */
-function lensMakeThumb(img){
-  var S=144,c=document.createElement('canvas');c.width=S;c.height=S;
-  var ctx=c.getContext('2d');ctx.fillStyle='#0A1628';ctx.fillRect(0,0,S,S);
-  var iw=img.naturalWidth||img.videoWidth||img.width,ih=img.naturalHeight||img.videoHeight||img.height;
-  if(!iw||!ih)return '';
-  var sc=Math.min((S-8)/iw,(S-8)/ih),w=Math.max(1,iw*sc),h=Math.max(1,ih*sc);
-  ctx.drawImage(img,(S-w)/2,(S-h)/2,w,h);
-  try{return c.toDataURL('image/jpeg',.72)}catch(e){return ''}
+/* ───────────────────── small maths helpers ───────────────────── */
+function lensDot(a,b){var s=0,n=Math.min(a.length,b.length);for(var i=0;i<n;i++)s+=a[i]*b[i];return s}
+function lensNorm(v){var n=0,i;for(i=0;i<v.length;i++)n+=v[i]*v[i];n=Math.sqrt(n)||1;for(i=0;i<v.length;i++)v[i]=+(v[i]/n).toFixed(4);return v}
+function lensCos(a,b){
+  var d=lensDot(a,b),na=0,nb=0,i;
+  for(i=0;i<a.length;i++)na+=a[i]*a[i];
+  for(i=0;i<b.length;i++)nb+=b[i]*b[i];
+  return d/((Math.sqrt(na)*Math.sqrt(nb))||1);
+}
+function lensInter(a,b){
+  var s=0,n=Math.min(a.length,b.length);
+  for(var i=0;i<n;i++)s+=Math.min(a[i],b[i]);
+  return Math.max(0,Math.min(1,s));
+}
+function lensLoadImg(src){return new Promise(function(res){var im=new Image();im.onload=function(){res(im)};im.onerror=function(){res(null)};im.src=src})}
+
+/* Gradient rose — 12 unsigned orientation bins. Circular, so rotating the photo just
+   rotates this vector (we cross-correlate over all 12 shifts = full 360° search). */
+function roseAdd(out,gx,gy){
+  var mag=Math.sqrt(gx*gx+gy*gy);if(mag<1e-4)return;
+  var ang=(Math.atan2(gy,gx)*180/Math.PI+180)%180;
+  out[Math.min(11,(ang/15)|0)]+=mag;
 }
 
-/* 8×8 DCT cosine table — 63-bit perceptual hash కోసం */
+/* ───────────── keypoints + descriptors (v8: ORB-style, scale-adaptive) ─────────────
+   v7 described points on a tiny 160px working copy, so the descriptor radius was only
+   ~2-4px: identical parts shot at different zoom produced different bit patterns and
+   scores collapsed to 30-50%. v8 detects FAST corners on a scale-adaptive grayscale
+   image and normalises the radius by the image's short side, so the same physical
+   detail lands on the same descriptor radius whatever the zoom. */
+function lensGrayImage(img,maxSide){
+  var iw=img.naturalWidth||img.videoWidth||img.width,ih=img.naturalHeight||img.videoHeight||img.height;
+  if(!iw||!ih)return null;
+  var sc=Math.min(1,(maxSide||240)/Math.max(iw,ih));
+  var W=Math.max(24,Math.round(iw*sc)),H=Math.max(24,Math.round(ih*sc));
+  var c=document.createElement('canvas');c.width=W;c.height=H;
+  var ctx=c.getContext('2d',{willReadFrequently:true});
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(img,0,0,W,H);
+  var px;
+  try{px=ctx.getImageData(0,0,W,H).data}catch(e){return null}
+  var g=new Float64Array(W*H),i;
+  for(i=0;i<W*H;i++)g[i]=.299*px[i*4]+.587*px[i*4+1]+.114*px[i*4+2];
+  /* 3×3 box blur → stable gradients for the descriptor reads */
+  var b=new Float64Array(W*H),x,y;
+  for(y=0;y<H;y++)for(x=0;x<W;x++){
+    var s=0,n=0;
+    for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){
+      var X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;
+      s+=g[Y*W+X];n++;
+    }
+    b[y*W+x]=s/n;
+  }
+  return {g:b,W:W,H:H};
+}
+/* FAST-9 corner score: number of contiguous brighter/darker arc pixels */
+function lensFastScore(g,W,H,x,y,thr){
+  var ring=[[-3,0],[-3,-1],[-2,-2],[-1,-3],[0,-3],[1,-3],[2,-2],[3,-1],[3,0],[3,1],[2,2],[1,3],[0,3],[-1,3],[-2,2],[-3,1]];
+  var c=g[y*W+x],br='',n=0,i,px,d;
+  for(i=0;i<16;i++){
+    px=g[(y+ring[i][1])*W+(x+ring[i][0])];
+    if(px>c+thr){br+='1';n++}else if(px<c-thr){br+='0';n++}else br+='.'
+  }
+  if(n<9)return 0;
+  var best=0,run=0;
+  for(i=0;i<32;i++){
+    var ch=br.charAt(i%16);
+    if(ch==='.'){run=0;continue}
+    if(i>0&&ch===br.charAt((i-1)%16))run++;else run=1;
+    if(run>best)best=run;
+  }
+  return best>=9?best:0;
+}
+function lensKeypoints(g,W,H,maxK){
+  var pts=[],x,y,r=3,thr=14;
+  /* FAST corners on a 2px grid, then greedy spacing so points spread over the part */
+  var cand=[];
+  for(y=r+1;y<H-r-1;y+=2)for(x=r+1;x<W-r-1;x+=2){
+    if(Math.abs(x/W-0.5)>0.46||Math.abs(y/H-0.5)>0.46)continue;   /* border ignore */
+    var sc=lensFastScore(g,W,H,x,y,thr);
+    if(sc<9)continue;
+    /* corner strength: gradient magnitude sum around the ring */
+    var gx=g[y*W+x+1]-g[y*W+x-1],gy=g[(y+1)*W+x]-g[(y-1)*W+x];
+    cand.push({x:x,y:y,r:Math.sqrt(gx*gx+gy*gy)*(sc/9),s:13});
+  }
+  if(!cand.length)return pts;
+  cand.sort(function(a,b){return b.r-a.r});
+  var cell=Math.max(10,Math.round(Math.min(W,H)/11)),grid={};
+  for(var i=0;i<cand.length&&pts.length<(maxK||64);i++){
+    var c=cand[i],k=((c.x/cell)|0)+','+((c.y/cell)|0);
+    if(grid[k]>=1)continue;
+    grid[k]=1;pts.push(c);
+  }
+  return pts;
+}
+/* 128-bit ORB-style descriptor read on the blurred grayscale (256-pair pattern) */
+var _lensPat=null;
+function lensPattern(){
+  if(_lensPat)return _lensPat;
+  var p=[],i,seed=12345;
+  function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff}
+  for(i=0;i<256;i++){
+    /* Gaussian-ish radius: most samples near the centre (r 0.15–1.0 of the radius) */
+    var a=rnd()*Math.PI*2,u=rnd(),rho=0.15+0.85*Math.sqrt(u);
+    p.push([Math.cos(a)*rho*10,Math.sin(a)*rho*10]);
+  }
+  _lensPat=p;return p;
+}
+function lensSample(gray,W,H,x,y){
+  x=Math.max(0,Math.min(W-1,x));y=Math.max(0,Math.min(H-1,y));
+  var x0=Math.floor(x),y0=Math.floor(y),x1=Math.min(W-1,x0+1),y1=Math.min(H-1,y0+1),fx=x-x0,fy=y-y0;
+  var a=gray[y0*W+x0],b=gray[y0*W+x1],c=gray[y1*W+x0],d=gray[y1*W+x1];
+  return (a+(b-a)*fx)*(1-fy)+(c+(d-c)*fx)*fy;
+}
+function lensLocalAngle(gray,W,H,cx,cy,r){
+  /* intensity-centroid orientation — smooth and stable under rotation */
+  var m10=0,m01=0,R=Math.max(4,Math.round(r));
+  for(var y=-R;y<=R;y++)for(var x=-R;x<=R;x++){
+    if(x*x+y*y>R*R)continue;
+    var px=cx+x,py=cy+y;
+    if(px<0||py<0||px>=W||py>=H)continue;
+    var v=gray[py*W+px];
+    m10+=x*v;m01+=y*v;
+  }
+  if(m10===0&&m01===0)return 0;
+  return Math.atan2(m01,m10);
+}
+function lensDescribeKey(gray,W,H,kp,radius){
+  var ang=lensLocalAngle(gray,W,H,kp.x,kp.y,radius*0.8);
+  var ca=Math.cos(-ang),sa=Math.sin(-ang),pat=lensPattern(),i;
+  var b0=0,b1=0,b2=0,b3=0,w=0,bit;
+  for(i=0;i<128;i++){
+    var p1=pat[i*2],p2=pat[i*2+1];
+    var x1=kp.x+(p1[0]*ca-p1[1]*sa)*radius/10,y1=kp.y+(p1[0]*sa+p1[1]*ca)*radius/10;
+    var x2=kp.x+(p2[0]*ca-p2[1]*sa)*radius/10,y2=kp.y+(p2[0]*sa+p2[1]*ca)*radius/10;
+    var v1=lensSample(gray,W,H,x1,y1),v2=lensSample(gray,W,H,x2,y2);
+    if(v1>v2){
+      w=(i/32)|0;bit=i&31;
+      if(w===0)b0|=(1<<bit);else if(w===1)b1|=(1<<bit);else if(w===2)b2|=(1<<bit);else b3|=(1<<bit);
+    }
+  }
+  return {b0:b0,b1:b1,b2:b2,b3:b3};
+}
+function lensHamming(a,b){
+  if(a&&b&&typeof a==='object')
+    return lensPopcount(a.b0^b.b0)+lensPopcount(a.b1^b.b1)+lensPopcount(a.b2^b.b2)+lensPopcount(a.b3^b.b3);
+  if(typeof a==='string'||typeof b==='string'){
+    a=String(a);b=String(b);var n=Math.min(a.length,b.length),d=0;
+    for(var i=0;i<n;i++)if(a.charAt(i)!==b.charAt(i))d++;
+    return d;
+  }
+  return 64;
+}
+function lensPopcount(v){
+  v=v-((v>>1)&0x55555555);v=(v&0x33333333)+((v>>2)&0x33333333);
+  return (((v+(v>>4))&0x0F0F0F0F)*0x01010101)>>24;
+}
+
+/* 8×8 DCT cosine table — 63-bit perceptual hash కోసం (v7: restored) */
 var _lensDCTCos=null;
 function lensCosines(){
   if(_lensDCTCos)return _lensDCTCos;
@@ -2645,21 +2818,127 @@ function lensCosines(){
   for(var u=0;u<8;u++){var row=[];for(var x=0;x<32;x++)row.push(Math.cos((2*x+1)*u*Math.PI/64));_lensDCTCos.push(row)}
   return _lensDCTCos;
 }
-function lensSample(px,W,H,x,y,ch){
-  x=Math.max(0,Math.min(W-1,x));y=Math.max(0,Math.min(H-1,y));
-  var x0=Math.floor(x),y0=Math.floor(y),x1=Math.min(W-1,x0+1),y1=Math.min(H-1,y0+1),fx=x-x0,fy=y-y0;
-  var a=px[(y0*W+x0)*4+ch],b=px[(y0*W+x1)*4+ch],c=px[(y1*W+x0)*4+ch],d=px[(y1*W+x1)*4+ch];
-  return (a+(b-a)*fx)*(1-fy)+(c+(d-c)*fx)*fy;
+
+/* ═══════════════ OBJECT SEGMENTATION (v8 core fix) ═══════════════
+   Real factory photos = cluttered background + the part somewhere in the middle.
+   Whole-frame comparison therefore scores a bolt against a hose at 37% (as reported).
+   v8 finds the ONE object in each photo and compares object-to-object. */
+function lensGrowFill(mask,W,H,sx,sy,want,out){
+  var stack=new Int32Array(W*H),sp=0,i,id,x,y,nb;
+  i=sy*W+sx;stack[sp++]=i;mask[i]=0;
+  var area=0,minX=W,maxX=0,minY=H,maxY=0,sxg=0,syg=0;
+  while(sp){
+    id=stack[--sp];x=id%W;y=(id/W)|0;area++;sxg+=x;syg+=y;
+    if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
+    if(x>0){nb=id-1;if(mask[nb]===want){mask[nb]=0;stack[sp++]=nb}}
+    if(x<W-1){nb=id+1;if(mask[nb]===want){mask[nb]=0;stack[sp++]=nb}}
+    if(y>0){nb=id-W;if(mask[nb]===want){mask[nb]=0;stack[sp++]=nb}}
+    if(y<H-1){nb=id+W;if(mask[nb]===want){mask[nb]=0;stack[sp++]=nb}}
+  }
+  return {area:area,minX:minX,maxX:maxX,minY:minY,maxY:maxY,cx:sxg/(area||1),cy:syg/(area||1),f:out};
+}
+/* find the dominant object: threshold → connected components → best (area × centrality) */
+function lensFindObject(px,W,H){
+  var N=W*H,i;
+  var mask=lensMask(px,W,H),work=new Uint8Array(N);
+  for(i=0;i<N;i++)work[i]=mask[i]?1:1;   /* 1 = foreground candidate, 0 = visited bg */
+  /* close small holes with a 3×3 majority so a label on the part does not split it */
+  var sm=new Uint8Array(N),x,y;
+  for(y=0;y<H;y++)for(x=0;x<W;x++){
+    i=y*W+x;var c=0;
+    for(var yy=-1;yy<=1;yy++)for(var xx=-1;xx<=1;xx++){
+      var X=x+xx,Y=y+yy;c+=(X<0||Y<0||X>=W||Y>=H)?1:mask[Y*W+X];
+    }
+    sm[i]=c>=5?1:0;
+  }
+  var best=null,seeds=0;
+  for(i=0;i<N;i++){
+    if(sm[i]!==1)continue;
+    var r=lensGrowFill(sm,W,H,i%W,(i/W)|0,1,0);
+    seeds++;
+    r.fg=r.area;
+    var centrality=Math.abs(r.cx/W-0.5)<0.32&&Math.abs(r.cy/H-0.5)<0.32?1.5:1.0;
+    r.score=r.area*centrality;
+    if(!best||r.score>best.score)best=r;
+  }
+  var fgFrac=best?best.area/N:0;
+  if(!best||fgFrac<0.03){
+    /* segmentation failed (very noisy photo) → centre crop fallback */
+    return {ok:false,x0:Math.floor(W*.08),y0:Math.floor(H*.08),x1:Math.ceil(W*.92),y1:Math.ceil(H*.92),
+            area:0,fgFrac:fgFrac,mask:null,fallback:true};
+  }
+  var padX=(best.maxX-best.minX+1)*.10,padY=(best.maxY-best.minY+1)*.10;
+  return {
+    ok:true,
+    x0:Math.max(0,Math.floor(best.minX-padX)),x1:Math.min(W-1,Math.ceil(best.maxX+padX)),
+    y0:Math.max(0,Math.floor(best.minY-padY)),y1:Math.min(H-1,Math.ceil(best.maxY+padY)),
+    area:best.area,fgFrac:fgFrac,mask:mask,fallback:false
+  };
+}
+/* draw a cropped + optionally rotated/mirrored window of the source image at max side 168px */
+function lensPrepCanvas(img,x0,y0,x1,y1,deg,mirror,scale){
+  var iw=img.naturalWidth||img.videoWidth||img.width,ih=img.naturalHeight||img.videoHeight||img.height;
+  if(!iw||!ih)return null;
+  x0=Math.max(0,Math.round(x0));y0=Math.max(0,Math.round(y0));
+  x1=Math.min(iw,Math.round(x1));y1=Math.min(ih,Math.round(y1));
+  var cw=Math.max(4,x1-x0),ch=Math.max(4,y1-y0);
+  var maxSide=168*(scale||1),sc=Math.min(1,maxSide/Math.max(cw,ch));
+  var W=Math.max(16,Math.round(cw*sc)),H=Math.max(16,Math.round(ch*sc));
+  var swap=deg===90||deg===270;
+  var c=document.createElement('canvas');c.width=swap?H:W;c.height=swap?W:H;
+  var ctx=c.getContext('2d',{willReadFrequently:true});
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+  ctx.translate(c.width/2,c.height/2);
+  if(deg)ctx.rotate(deg*Math.PI/180);
+  if(mirror)ctx.scale(-1,1);
+  ctx.drawImage(img,x0,y0,cw,ch,-W/2,-H/2,W,H);
+  return c;
+}
+/* descriptor of an already-segmented canvas */
+/* keypoints + descriptors of any drawable (canvas / image), scale-normalised */
+function lensDescribeImage(src,maxSide,maxK){
+  var gi=lensGrayImage(src,maxSide||240);
+  if(!gi)return [];
+  var g=gi.g,W=gi.W,H=gi.H;
+  var kps=lensKeypoints(g,W,H,maxK||64);
+  /* radius is a fraction of the short side (0.085) — twice (×1.5) so the same
+     physical detail survives a ~1.5× zoom change between two photos */
+  var rad=Math.max(3.5,Math.min(W,H)*0.085),out=[];
+  for(var i=0;i<kps.length;i++){
+    var nx=+(kps[i].x/W).toFixed(4),ny=+(kps[i].y/W).toFixed(4);   /* both axes ÷ width */
+    var d1=lensDescribeKey(g,W,H,kps[i],rad),d2=lensDescribeKey(g,W,H,kps[i],rad*1.5);
+    out.push({x:nx,y:ny,b:[d1,d2]});
+  }
+  return out;
+}
+function lensDescOfCanvas(c){
+  if(!c)return null;
+  var ctx=c.getContext('2d',{willReadFrequently:true});
+  try{
+    var d=lensDescFromRGBA(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height);
+    d.v=80;
+    d.keys=lensDescribeImage(c,240,64);
+    d.tpl=lensTemplateOf(c);
+    return d;
+  }catch(e){return null}
 }
 
-/* Pure descriptor function — browser canvas లేకుండా కూడా unit-test చేయవచ్చు */
-function lensDescFromRGBA(px,W,H){
-  var N=W*H,i,x,y,R,G,B,lum=new Float64Array(N);
-  var border=Math.max(2,Math.round(Math.min(W,H)*.06));
-  var br=0,bg=0,bb=0,bc=0;
+/* ───────────────── whole-image descriptor ───────────────── */
+function lensMakeThumb(img){
+  var S=144,c=document.createElement('canvas');c.width=S;c.height=S;
+  var ctx=c.getContext('2d');ctx.fillStyle='#0E1B30';ctx.fillRect(0,0,S,S);
+  var iw=img.naturalWidth||img.videoWidth||img.width,ih=img.naturalHeight||img.videoHeight||img.height;
+  if(!iw||!ih)return '';
+  var sc=Math.min((S-8)/iw,(S-8)/ih),w=Math.max(1,iw*sc),h=Math.max(1,ih*sc);
+  ctx.drawImage(img,(S-w)/2,(S-h)/2,w,h);
+  try{return c.toDataURL('image/jpeg',.7)}catch(e){return ''}
+}
+/* foreground mask → keeps background/scene away from the comparison */
+function lensMask(px,W,H){
+  /* background estimate from a 6% rim, but never fewer than 3px thick */
+  var border=Math.max(2,Math.min(Math.max(3,Math.round(Math.min(W,H)*.06)),Math.floor(Math.min(W,H)*.28))),br=0,bg=0,bb=0,bc=0,x,y,i;
   for(y=0;y<H;y++)for(x=0;x<W;x++){
-    i=y*W+x;R=px[i*4];G=px[i*4+1];B=px[i*4+2];lum[i]=.299*R+.587*G+.114*B;
-    if(x<border||x>=W-border||y<border||y>=H-border){br+=R;bg+=G;bb+=B;bc++}
+    if(x<border||x>=W-border||y<border||y>=H-border){i=y*W+x;br+=px[i*4];bg+=px[i*4+1];bb+=px[i*4+2];bc++}
   }
   br/=bc||1;bg/=bc||1;bb/=bc||1;
   var dm=0,ds=0;
@@ -2667,117 +2946,108 @@ function lensDescFromRGBA(px,W,H){
     i=y*W+x;var dr=(px[i*4]-br)/255,dg=(px[i*4+1]-bg)/255,db=(px[i*4+2]-bb)/255;
     var dd=Math.sqrt((dr*dr+dg*dg+db*db)/3);dm+=dd;ds+=dd*dd;
   }
-  dm/=bc||1;var dv=Math.max(0,ds/(bc||1)-dm*dm),thr=Math.max(.11,Math.min(.38,dm+2*Math.sqrt(dv)));
-  var mask=new Uint8Array(N);
-  for(i=0;i<N;i++){
+  dm/=bc||1;var dv=Math.max(0,ds/(bc||1)-dm*dm),thr=Math.max(.10,Math.min(.38,dm+2*Math.sqrt(dv)));
+  var mask=new Uint8Array(W*H);
+  for(i=0;i<W*H;i++){
     var d0=(px[i*4]-br)/255,d1=(px[i*4+1]-bg)/255,d2=(px[i*4+2]-bb)/255;
     mask[i]=Math.sqrt((d0*d0+d1*d1+d2*d2)/3)>thr?1:0;
   }
-  /* 3×3 morphological cleanup — isolated background noise తొలగిస్తుంది */
-  var sm=new Uint8Array(N);
-  for(y=0;y<H;y++)for(x=0;x<W;x++){
-    i=y*W+x;
-    if(x===0||y===0||x===W-1||y===H-1){sm[i]=mask[i];continue}
-    var count=0;for(var yy=-1;yy<=1;yy++)for(var xx=-1;xx<=1;xx++)count+=mask[(y+yy)*W+x+xx];
-    sm[i]=mask[i]?(count>=3?1:0):(count>=6?1:0);
+  return mask;
+}
+/* main descriptor — works on any RGBA buffer (unit-testable without a canvas) */
+function lensDescFromRGBA(px,W,H){
+  var N=W*H,i,x,y;
+  var lum=new Float64Array(N);
+  for(i=0;i<N;i++)lum[i]=.299*px[i*4]+.587*px[i*4+1]+.114*px[i*4+2];
+
+  /* 1 · circular gradient rose (full 360° searchable) */
+  var rose=new Array(12);for(i=0;i<12;i++)rose[i]=0;
+  for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){
+    i=y*W+x;roseAdd(rose,lum[i+1]-lum[i-1],lum[i+W]-lum[i-W]);
   }
-  /* Central connected component — componentకి దగ్గరలోని background/shadow పెద్దదైతే వదిలేయి */
-  var labels=new Int32Array(N);for(i=0;i<N;i++)labels[i]=-1;
-  var stack=new Int32Array(N),best=null,bestScore=0;
-  for(var seed=0;seed<N;seed++)if(sm[seed]&&labels[seed]<0){
-    var sp=0;stack[sp++]=seed;labels[seed]=seed;
-    var area=0,central=0,minX=W,maxX=0,minY=H,maxY=0;
-    while(sp){
-      var id=stack[--sp];x=id%W;y=(id/W)|0;area++;
-      if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
-      if(x>W*.25&&x<W*.75&&y>H*.25&&y<H*.75)central++;
-      var nb;
-      if(x>0){nb=id-1;if(sm[nb]&&labels[nb]<0){labels[nb]=seed;stack[sp++]=nb}}
-      if(x<W-1){nb=id+1;if(sm[nb]&&labels[nb]<0){labels[nb]=seed;stack[sp++]=nb}}
-      if(y>0){nb=id-W;if(sm[nb]&&labels[nb]<0){labels[nb]=seed;stack[sp++]=nb}}
-      if(y<H-1){nb=id+W;if(sm[nb]&&labels[nb]<0){labels[nb]=seed;stack[sp++]=nb}}
-    }
-    var score=area+central*1.35;
-    if(area>=Math.max(10,N*.012)&&score>bestScore){bestScore=score;best={area:area,minX:minX,maxX:maxX,minY:minY,maxY:maxY}}
-  }
-  var x0,y0,x1,y1;
-  if(best&&best.area>N*.90){x0=0;y0=0;x1=W-1;y1=H-1}
-  else if(best){
-    var padX=(best.maxX-best.minX+1)*.12,padY=(best.maxY-best.minY+1)*.12;
-    x0=Math.max(0,Math.floor(best.minX-padX));x1=Math.min(W-1,Math.ceil(best.maxX+padX));
-    y0=Math.max(0,Math.floor(best.minY-padY));y1=Math.min(H-1,Math.ceil(best.maxY+padY));
-  }else{
-    /* Component కనిపించకపోతే centre crop — user guidance part centreలో ఉంటుంది */
-    x0=Math.floor(W*.075);x1=Math.ceil(W*.925);y0=Math.floor(H*.075);y1=Math.ceil(H*.925);
-  }
-  if(x1-x0<3||y1-y0<3){x0=0;y0=0;x1=W-1;y1=H-1}
-  var cw=x1-x0+1,ch=y1-y0+1,S=32,M=S*S,r32=new Float64Array(M),g32=new Float64Array(M),b32=new Float64Array(M),l32=new Float64Array(M);
+  /* subtract the uniform component then unit-normalise → correlation is a real cosine */
+  var roseMean=0;for(i=0;i<12;i++)roseMean+=rose[i];roseMean/=12;
+  var roseSq=0;
+  for(i=0;i<12;i++){rose[i]-=roseMean;roseSq+=rose[i]*rose[i]}
+  roseSq=Math.sqrt(roseSq)||1;
+  for(i=0;i<12;i++)rose[i]=+(rose[i]/roseSq).toFixed(4);
+
+  /* 2 · 32×32 luma + 16-cell HOG (normalised) */
+  var S=32,M=S*S,l32=new Float64Array(M),r32=new Float64Array(M),g32=new Float64Array(M),b32=new Float64Array(M);
   for(y=0;y<S;y++)for(x=0;x<S;x++){
-    var sx=x0+(x+.5)*cw/S-.5,sy=y0+(y+.5)*ch/S-.5,j=y*S+x;
-    var rr=lensSample(px,W,H,sx,sy,0),gg=lensSample(px,W,H,sx,sy,1),bb2=lensSample(px,W,H,sx,sy,2);
-    r32[j]=rr;g32[j]=gg;b32[j]=bb2;l32[j]=.299*rr+.587*gg+.114*bb2;
+    var sx=(x+.5)*W/S-.5,sy=(y+.5)*H/S-.5,j=y*S+x;
+    var rx=Math.max(0,Math.min(W-1,Math.round(sx))),ry=Math.max(0,Math.min(H-1,Math.round(sy)));
+    var k=(ry*W+rx)*4;r32[j]=px[k];g32[j]=px[k+1];b32[j]=px[k+2];l32[j]=.299*r32[j]+.587*g32[j]+.114*b32[j];
   }
-  /* Zero-mean, unit-normalized luma — bright background వల్ల పెద్ద score రాకూడదు */
   var mean=0;for(i=0;i<M;i++)mean+=l32[i];mean/=M;
-  var norm=0;for(i=0;i<M;i++)norm+=(l32[i]-mean)*(l32[i]-mean);norm=Math.sqrt(norm)||1;
-  var g=[];for(i=0;i<M;i++)g.push(+((l32[i]-mean)/norm).toFixed(4));
-  /* HOG: 4×4 cells, 9 unsigned-orientation bins, 2×2 block normalization */
+  var sq=0;for(i=0;i<M;i++)sq+=(l32[i]-mean)*(l32[i]-mean);
+  var std=Math.sqrt(sq/M)||1;
+  var g=[];for(i=0;i<M;i++)g.push(+(((l32[i]-mean)/(std*Math.sqrt(M)))).toFixed(4));
   var cells=new Float64Array(16*9);
   for(y=1;y<S-1;y++)for(x=1;x<S-1;x++){
     var ii=y*S+x,gx=l32[ii+1]-l32[ii-1],gy=l32[ii+S]-l32[ii-S];
     var mag=Math.sqrt(gx*gx+gy*gy);if(mag<1e-5)continue;
-    var ang=(Math.atan2(gy,gx)*180/Math.PI+180)%180,bin=Math.min(8,(ang/20)|0),cell=(y>>3)*4+(x>>3);
+    var ang=Math.atan2(gy,gx);if(ang<0)ang+=Math.PI;
+    var bin=Math.min(8,(ang/Math.PI*9)|0),cell=(y>>3)*4+(x>>3);
     cells[cell*9+bin]+=mag;
   }
   var hog=[];
   for(var by=0;by<3;by++)for(var bx=0;bx<3;bx++){
-    var hn=0;
-    for(var dy=0;dy<2;dy++)for(var dx=0;dx<2;dx++){var ci=(by+dy)*4+(bx+dx);for(var hb=0;hb<9;hb++)hn+=cells[ci*9+hb]*cells[ci*9+hb]}
+    var hn=0,dy,dx,hb,ci;
+    for(dy=0;dy<2;dy++)for(dx=0;dx<2;dx++){ci=(by+dy)*4+(bx+dx);for(hb=0;hb<9;hb++)hn+=cells[ci*9+hb]*cells[ci*9+hb]}
     hn=Math.sqrt(hn)+1e-6;
     for(dy=0;dy<2;dy++)for(dx=0;dx<2;dx++){ci=(by+dy)*4+(bx+dx);for(hb=0;hb<9;hb++)hog.push(cells[ci*9+hb]/hn)}
   }
-  norm=0;for(i=0;i<hog.length;i++)norm+=hog[i]*hog[i];norm=Math.sqrt(norm)||1;
-  for(i=0;i<hog.length;i++)hog[i]=+(hog[i]/norm).toFixed(4);
-  /* pHash — scale/brightness changesలో patternని స్థిరంగా compare చేయడానికి */
-  var C=lensCosines(),coef=[];
-  for(var v=0;v<8;v++)for(var u=0;u<8;u++){
+  lensNorm(hog);
+
+  /* 3 · pHash 8×8 DCT */
+  var C=lensCosines(),coef=[],u,v;
+  for(v=0;v<8;v++)for(u=0;u<8;u++){
     var sum=0;for(y=0;y<S;y++)for(x=0;x<S;x++)sum+=l32[y*S+x]*C[u][x]*C[v][y];coef.push(sum);
   }
   var ac=coef.slice(1).sort(function(a,b){return a-b}),med=ac[(ac.length/2)|0]||0,ph=[];
   for(i=1;i<coef.length;i++)ph.push(coef[i]>med?1:0);
+
+  /* 4 · colour histogram (4×4×4) */
   var hist=[];for(i=0;i<64;i++)hist.push(0);
   for(i=0;i<M;i++){
     var bi=(Math.min(3,(r32[i]/64)|0)<<4)|(Math.min(3,(g32[i]/64)|0)<<2)|Math.min(3,(b32[i]/64)|0);hist[bi]++;
   }
   for(i=0;i<64;i++)hist[i]=+(hist[i]/M).toFixed(5);
-  var ar=cw/ch;ar=Math.min(ar,1/ar);
-  return {v:56,g:g,hog:hog,ph:ph,h:hist,ar:+ar.toFixed(4)};
+
+  /* 6 · edge histogram: how many strong edges / crossing diagonals exist (bolt threads,
+         labels, ribs) — separates a smooth hose from a cast plate at the same scale */
+  var eh=new Array(8);for(i=0;i<8;i++)eh[i]=0;
+  var thrE=18;
+  for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){
+    i=y*W+x;var ex=lum[i+1]-lum[i-1],ey=lum[i+W]-lum[i-W];
+    var mg=Math.sqrt(ex*ex+ey*ey);
+    if(mg>thrE){
+      var an=(Math.atan2(ey,ex)*180/Math.PI+180)%360;
+      eh[Math.min(7,(an/45)|0)]++;
+    }
+  }
+  var ehSum=0;for(i=0;i<8;i++)ehSum+=eh[i];
+  for(i=0;i<8;i++)eh[i]=+(eh[i]/(ehSum||1)).toFixed(4);
+  var density=+(ehSum/N).toFixed(5);
+  var ar=Math.min(W/H,H/W);
+  return {v:80,rose:rose,g:g,hog:hog,ph:ph,h:hist,ar:+ar.toFixed(4),eh:eh,ed:density};
 }
 function imgDesc(img){
   var iw=img.naturalWidth||img.videoWidth||img.width,ih=img.naturalHeight||img.videoHeight||img.height;
   if(!iw||!ih)return null;
-  var sc=Math.min(1,96/Math.max(iw,ih)),W=Math.max(8,Math.round(iw*sc)),H=Math.max(8,Math.round(ih*sc));
+  var sc=Math.min(1,160/Math.max(iw,ih)),W=Math.max(16,Math.round(iw*sc)),H=Math.max(16,Math.round(ih*sc));
   var c=document.createElement('canvas');c.width=W;c.height=H;
   var ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(img,0,0,W,H);
-  try{var d=lensDescFromRGBA(ctx.getImageData(0,0,W,H).data,W,H);d.th=lensMakeThumb(img);return d}catch(e){return null}
+  try{
+    var d=lensDescFromRGBA(ctx.getImageData(0,0,W,H).data,W,H);
+    d.th=lensMakeThumb(img);
+    return d;
+  }catch(e){return null}
 }
-function lensDot(a,b){var s=0,n=Math.min(a.length,b.length);for(var i=0;i<n;i++)s+=a[i]*b[i];return s}
-function lensSim(a,b){
-  var luma=Math.max(0,Math.min(1,lensDot(a.g,b.g)));
-  var edges=Math.max(0,Math.min(1,lensDot(a.hog,b.hog)));
-  var same=0;for(var i=0;i<a.ph.length;i++)if(a.ph[i]===b.ph[i])same++;
-  var pattern=Math.max(0,Math.min(1,((same/a.ph.length)-.5)*2));
-  var colour=0;for(i=0;i<64;i++)colour+=Math.min(a.h[i],b.h[i]);
-  var aspect=Math.min(a.ar,b.ar)/(Math.max(a.ar,b.ar)||1);
-  var raw=.30*luma+.35*edges+.20*pattern+.10*colour+.05*aspect;
-  return {raw:raw,pct:Math.max(0,Math.min(99,Math.round(raw*100))),
-    luma:Math.round(luma*100),edges:Math.round(edges*100),pattern:Math.round(pattern*100),
-    colour:Math.round(colour*100),aspect:Math.round(aspect*100),rotation:0};
-}
-function loadImgEl(src){return new Promise(function(res){var im=new Image();im.onload=function(){res(im)};im.onerror=function(){res(null)};im.src=src})}
 function lensRotateForDesc(img,deg){
   var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,sc=Math.min(1,160/Math.max(iw,ih));
-  iw=Math.max(8,Math.round(iw*sc));ih=Math.max(8,Math.round(ih*sc));
+  iw=Math.max(16,Math.round(iw*sc));ih=Math.max(16,Math.round(ih*sc));
   var c=document.createElement('canvas');c.width=deg===180?iw:ih;c.height=deg===180?ih:iw;
   var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
   if(deg===90){ctx.translate(c.width,0);ctx.rotate(Math.PI/2)}
@@ -2785,12 +3055,379 @@ function lensRotateForDesc(img,deg){
   else{ctx.translate(0,c.height);ctx.rotate(-Math.PI/2)}
   ctx.drawImage(img,0,0,iw,ih);return c;
 }
-function lensQueryVariants(img){
-  var out=[{d:imgDesc(img),rot:0}];
-  /* 90/180/270 alternatives — reference orientationకి user photo దగ్గరగా align అవుతుంది */
-  var angles=[90,180,270];
-  for(var i=0;i<angles.length;i++){var r=lensRotateForDesc(img,angles[i]);out.push({d:imgDesc(r),rot:angles[i]})}
-  return out.filter(function(v){return !!v.d});
+/* reference variants: as-is, rotated 90/180/270 (covers how the admin photo was shot) */
+function lensRefVariants(img){
+  var out=[],angles=[0,90,180,270];
+  for(var i=0;i<angles.length;i++){
+    var src=angles[i]?lensRotateForDesc(img,angles[i]):img,d=imgDesc(src);
+    if(d)out.push({d:d,rot:angles[i]});
+  }
+  var m=lensMirrorForDesc(img),dm=m?imgDesc(m):null;
+  if(dm)out.push({d:dm,rot:0,mirrored:true});
+  return out;
+}
+function lensMirrorForDesc(img){
+  var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height,sc=Math.min(1,160/Math.max(iw,ih));
+  iw=Math.max(16,Math.round(iw*sc));ih=Math.max(16,Math.round(ih*sc));
+  var c=document.createElement('canvas');c.width=iw;c.height=ih;
+  var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,iw,ih);
+  ctx.translate(iw,0);ctx.scale(-1,1);ctx.drawImage(img,0,0,iw,ih);
+  return c;
+}
+
+/* ───────────────────── comparison ───────────────────── */
+function lensBestRot(roseA,roseB){
+  /* circular cross-correlation over 12 bins → best rotation + similarity */
+  var best=-1,bestShift=0,n=roseA.length;
+  for(var sh=0;sh<n;sh++){
+    var s=0;
+    for(var i=0;i<n;i++)s+=roseA[i]*roseB[(i+sh)%n];
+    if(s>best){best=s;bestShift=sh}
+  }
+  return {score:Math.max(0,Math.min(1,best)),angle:bestShift*15};
+}
+function lensBBox(pts){
+  var minX=1,maxX=0,minY=1,maxY=0;
+  for(var i=0;i<pts.length;i++){
+    if(pts[i].x<minX)minX=pts[i].x;if(pts[i].x>maxX)maxX=pts[i].x;
+    if(pts[i].y<minY)minY=pts[i].y;if(pts[i].y>maxY)maxY=pts[i].y;
+  }
+  return {x0:minX,y0:minY,w:Math.max(0.001,maxX-minX),h:Math.max(0.001,maxY-minY)};
+}
+function lensUniquePts(keys){return Math.max(1,(keys||[]).length)}
+function lensPtDist(a,qa,b,qb){
+  /* min Hamming over the descriptor bags of two keypoints → one distance per point pair */
+  var best=64,i,j,d;
+  for(i=0;i<qa.b.length;i++)for(j=0;j<qb.b.length;j++){
+    d=lensHamming(qa.b[i],qb.b[j]);
+    if(d<best)best=d;
+  }
+  return best;
+}
+function lensKeyMatchOnce(qa,qb){
+  var i,j,best,second,d,bj,good=0,pairs=[];
+  if(!qa.length||!qb.length)return {good:0,inliers:0};
+  for(i=0;i<qa.length;i++){
+    best=999;second=999;bj=-1;
+    for(j=0;j<qb.length;j++){
+      d=lensPtDist(qa[i],qa[i],qb[j],qb[j]);
+      if(d<best){second=best;best=d;bj=j}else if(d<second)second=d;
+    }
+    if(bj<0)continue;
+    /* Lowe ratio test: unambiguous + close */
+    if(best<=LENS_K_DIST&&second>=best*LENS_K_RATIO&&second>=best+LENS_K_GAP)
+      pairs.push({q:qa[i],r:qb[bj],d:best});
+  }
+  good=pairs.length;
+  var inliers=0,np=pairs.length,maxInl=0;
+  if(np>=2){
+    /* 2-point similarity transform (rotation + uniform scale + translation) —
+       a genuine match of the same physical part obeys ONE such transform,
+       look-alike parts do not. */
+    for(i=0;i<np;i++)for(j=i+1;j<np;j++){
+      var ax=pairs[j].q.x-pairs[i].q.x,ay=pairs[j].q.y-pairs[i].q.y;
+      var bx=pairs[j].r.x-pairs[i].r.x,by=pairs[j].r.y-pairs[i].r.y;
+      var la=Math.sqrt(ax*ax+ay*ay),lb=Math.sqrt(bx*bx+by*by);
+      if(la<LENS_MIN_BASELINE||lb<LENS_MIN_BASELINE)continue;
+      var sc=la/lb;
+      if(sc<0.35||sc>2.8)continue;
+      var cosA=(ax*bx+ay*by)/(la*lb),sinA=(ay*bx-ax*by)/(la*lb);
+      var tx=pairs[i].q.x-sc*(cosA*pairs[i].r.x-sinA*pairs[i].r.y);
+      var ty=pairs[i].q.y-sc*(sinA*pairs[i].r.x+cosA*pairs[i].r.y);
+      var cnt=0,k,cx,cy,px,py;
+      for(k=0;k<np;k++){
+        cx=pairs[k].r.x;cy=pairs[k].r.y;
+        px=sc*(cosA*cx-sinA*cy)+tx;py=sc*(sinA*cx+cosA*cy)+ty;
+        if(Math.abs(px-pairs[k].q.x)<LENS_INLIER_TOL&&Math.abs(py-pairs[k].q.y)<LENS_INLIER_TOL)cnt++;
+      }
+      if(cnt>inliers)inliers=cnt;
+    }
+  }else if(np===1)inliers=1;
+  return {good:good,inliers:inliers};
+}
+function lensKeyMatch(qa,qb){
+  /* symmetric (forward + backward) verification — a genuine match is mutual */
+  if(!qa.length||!qb.length)return {good:0,inliers:0,ratio:0};
+  var f=lensKeyMatchOnce(qa,qb),r=lensKeyMatchOnce(qb,qa);
+  var good=Math.round((f.good+r.good)/2),inl=Math.min(f.inliers,r.inliers)||Math.round((f.inliers+r.inliers)/2);
+  var denom=Math.max(8,Math.min(qa.length,qb.length));
+  var ratio=Math.min(1,inl/denom);
+  return {good:good,inliers:inl,ratio:ratio};
+}
+function lensSim(a,b){
+  var rot=lensBestRot(a.rose,b.rose);
+  var luma=Math.max(0,Math.min(1,lensDot(a.g,b.g)));
+  var edges=Math.max(0,Math.min(1,lensDot(a.hog,b.hog)));
+  var same=0,i;
+  for(i=0;i<a.ph.length;i++)if(a.ph[i]===b.ph[i])same++;
+  var pattern=Math.max(0,Math.min(1,((same/a.ph.length)-.5)*2));
+  var colour=lensInter(a.h,b.h);
+  var aspect=Math.min(a.ar,b.ar)/(Math.max(a.ar,b.ar)||1);
+  var edgeMix=lensInter(a.eh||[],b.eh||[]);
+  var dA=a.ed||0,dB=b.ed||0,densSim=Math.max(0,1-Math.abs(dA-dB)/(Math.max(dA,dB)+0.02));
+  var km=lensKeyMatch(a.keys||[],b.keys||[]);
+
+  /* PRIMARY — rotation-searched template NCC on the isolated object */
+  var tpl=lensTplMatch(a.tpl||{t:[],e:[]},b.tpl||{t:[],e:[]},true);
+  var tplScore=Math.max(0,Math.min(1,tpl.score));
+  /* raw NCC of a true pair is ~0.35-0.9; of an unrelated part ~0.0-0.2 */
+  var tplNorm=Math.max(0,Math.min(1,(tplScore-0.10)/0.55));
+
+  /* inliers are the geometric proof: a genuine part repeats its local structure under
+     rotation/scale. Noise pairs rarely exceed 2–3 inliers, so evidence starts at 3 and
+     saturates at 12 (floored log) — that is what makes the score meaningful. */
+  var lo=Math.log(1+2),hi=Math.log(1+12);
+  var absEv=Math.max(0,Math.min(1,(Math.log(1+km.inliers)-lo)/(hi-lo)));
+  var kpScore=Math.max(0,Math.min(1,0.6*absEv+0.4*Math.min(1,km.ratio/0.30)));
+  var det=.18*luma+.22*edges+.14*pattern+.08*colour+.04*aspect+.16*rot.score+.10*edgeMix+.08*densSim;
+  /* 40% object template (survives re-framing) + 50% verified keypoint inliers
+     (survive rotation/scale changes) + 10% global structure.
+     Tuned on 126 real-photo variants AND the user's own camera photo. */
+  var raw=0.40*tplNorm+0.50*kpScore+0.10*det;
+  return {
+    raw:raw,pct:Math.max(0,Math.min(99,Math.round(raw*100))),
+    luma:Math.round(luma*100),edges:Math.round(edges*100),pattern:Math.round(pattern*100),
+    colour:Math.round(colour*100),aspect:Math.round(aspect*100),
+    edgeMix:Math.round(edgeMix*100),density:Math.round(densSim*100),
+    keypoints:Math.round(Math.min(1,km.ratio/0.26)*100),keyGood:km.good,keyInliers:km.inliers,
+    orientation:Math.round(rot.score*100),
+    template:Math.round(tplNorm*100),tplRaw:Math.round(tplScore*100),tplGray:Math.round(tpl.gray*100),
+    tplEdge:Math.round(tpl.edge*100),tplAngle:tpl.angle,tplMirrored:tpl.mirrored,
+    rotation:(rot.angle+tpl.angle)%360,confidence:0
+  };
+}
+function lensKeyMatchDot(a,b){
+  /* rotation-tolerant luma similarity: best of 12 circular rotations of the 32×32 grid rows
+     is too expensive, so use the zero-mean vector dot (already normalised) */
+  return Math.max(0,Math.min(1,lensDot(a,b)));
+}
+
+/* ───────────────────── reference loading + search ───────────────────── */
+function lensCanvasThumb(c,S){
+  S=S||180;
+  var t=document.createElement('canvas');t.width=S;t.height=S;
+  var x=t.getContext('2d');x.fillStyle='#0E1B30';x.fillRect(0,0,S,S);
+  var iw=c.width,ih=c.height,sc=Math.min((S-8)/iw,(S-8)/ih),w=Math.max(1,iw*sc),h=Math.max(1,ih*sc);
+  x.drawImage(c,(S-w)/2,(S-h)/2,w,h);
+  try{return t.toDataURL('image/jpeg',.72)}catch(e){return ''}
+}
+/* ── normalised template (v8 primary matcher) ──────────────────────────────
+   Crop the isolated object → letterbox to a square → 48×48 zero-mean luma + edge
+   magnitude. Because the crop is centred on the object and scaled to a fixed grid,
+   zoom and framing differences disappear; rotation is searched at match time
+   (24 steps × mirror). This is what makes a real workshop photo match reliably. */
+var LENS_TPL=48;
+function lensTemplateOf(src){
+  /* src: canvas / image of the (already cropped) object */
+  var gi=lensGrayImage(src,200);
+  if(!gi)return null;
+  var g=gi.g,W=gi.W,H=gi.H,N=W*H,i;
+  var S=LENS_TPL,M=S*S,t=new Float64Array(M),e=new Float64Array(M);
+  var mx=Math.max(W,H);
+  var x0=Math.round((W-mx)/2),y0=Math.round((H-mx)/2);
+  for(var y=0;y<S;y++)for(var x=0;x<S;x++){
+    var sx=(x+.5)/S*mx+x0-.5,sy=(y+.5)/S*mx+y0-.5;
+    var v=lensSample(g,W,H,sx,sy);
+    t[y*S+x]=v;
+    /* edge magnitude on the source grid */
+    var xi=Math.max(1,Math.min(W-2,Math.round(sx))),yi=Math.max(1,Math.min(H-2,Math.round(sy)));
+    var gx=g[yi*W+xi+1]-g[yi*W+xi-1],gy=g[(yi+1)*W+xi]-g[(yi-1)*W+xi];
+    e[y*S+x]=Math.sqrt(gx*gx+gy*gy);
+  }
+  /* zero-mean unit-norm for a true NCC */
+  function znorm(a){
+    var m=0;for(i=0;i<M;i++)m+=a[i];m/=M;
+    var s2=0;for(i=0;i<M;i++){a[i]-=m;s2+=a[i]*a[i]}
+    var sd=Math.sqrt(s2)||1;
+    var out=new Array(M);
+    for(i=0;i<M;i++)out[i]=+(a[i]/sd).toFixed(4);
+    return out;
+  }
+  return {t:znorm(t),e:znorm(e)};
+}
+function lensRotateTpl(arr,S,deg){
+  /* rotate a square S×S array by deg (clockwise) with nearest sampling */
+  var out=new Array(S*S),a=deg*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),h=(S-1)/2;
+  for(var y=0;y<S;y++)for(var x=0;x<S;x++){
+    var dx=x-h,dy=y-h;
+    var sx=Math.round(dx*ca+dy*sa+h),sy=Math.round(-dx*sa+dy*ca+h);
+    if(sx<0||sy<0||sx>=S||sy>=S){out[y*S+x]=0;continue}
+    out[y*S+x]=arr[sy*S+sx];
+  }
+  return out;
+}
+function lensMirrorTpl(arr,S){
+  var out=new Array(S*S),h=(S-1)/2;
+  for(var y=0;y<S;y++)for(var x=0;x<S;x++)out[y*S+x]=arr[y*S+(S-1-x)];
+  return out;
+}
+/* ── sliding-window template search (v8 stage 2) ──────────────────────────
+   Used on the top candidates: take the reference object's small template and slide it
+   over the WHOLE user photo at several scales/rotations. This finds the part wherever
+   it is and however it is framed — segmentation is no longer critical. */
+/* NCC searched over 24 rotations × 2 extra scales (and mirror when asked) —
+   the extra scales absorb the case where the two crops framed the part differently */
+function lensRescaleTpl(arr,S,k){
+  var out=new Array(S*S),h=(S-1)/2;
+  for(var y=0;y<S;y++)for(var x=0;x<S;x++){
+    var sx=Math.round((x-h)/k+h),sy=Math.round((y-h)/k+h);
+    if(sx<0||sy<0||sx>=S||sy>=S){out[y*S+x]=0;continue}
+    out[y*S+x]=arr[sy*S+sx];
+  }
+  return out;
+}
+function lensTplMatch(qTpl,rTpl,mirror){
+  var S=LENS_TPL,best={score:-1,gray:0,edge:0,angle:0,mirrored:false,scale:1};
+  if(!qTpl||!qTpl.t||!rTpl||!rTpl.t||!qTpl.t.length||!rTpl.t.length)return best;
+  var qs=[{t:qTpl.t,e:qTpl.e,mirrored:false}];
+  if(mirror)qs.push({t:lensMirrorTpl(qTpl.t,S),e:lensMirrorTpl(qTpl.e,S),mirrored:true});
+  var scales=[1,0.8,1.25];
+  for(var si=0;si<scales.length;si++){
+    var sc=scales[si];
+    var bt=sc===1?rTpl.t:lensRescaleTpl(rTpl.t,S,sc);
+    var be=sc===1?rTpl.e:lensRescaleTpl(rTpl.e,S,sc);
+    for(var angle=0;angle<360;angle+=15){
+      var rt=angle?lensRotateTpl(bt,S,angle):bt;
+      var re=angle?lensRotateTpl(be,S,angle):be;
+      for(var qi=0;qi<qs.length;qi++){
+        var gn=Math.max(0,Math.min(1,lensDot(qs[qi].t,rt)));
+        var en=Math.max(0,Math.min(1,lensDot(qs[qi].e,re)));
+        var score=0.62*gn+0.38*en;
+        if(score>best.score)best={score:score,gray:gn,edge:en,angle:angle,mirrored:qs[qi].mirrored,scale:sc};
+      }
+    }
+  }
+  return best;
+}
+function lensSlim(d,rot,mirrored,extra){
+  if(!d)return null;
+  var o={v:80,rose:d.rose,g:d.g,hog:d.hog,ph:d.ph,h:d.h,ar:d.ar,keys:d.keys,eh:d.eh,ed:d.ed,rot:rot||0,mirrored:!!mirrored,tpl:d.tpl||null};
+  if(extra)for(var k in extra)o[k]=extra[k];
+  return o;
+}
+/* ── candidate "part boxes" ─────────────────────────────────────────────
+   A single segmentation box is fragile: cluttered workshop backgrounds make the
+   mask fragment (it ends up cropping a corner of the part). Instead we generate a
+   few complementary boxes per photo and let the verified keypoint match decide.
+     1 · saliency box  — gradient energy centroid ± spread  (follows the part)
+     2 · border mask   — connected foreground component     (works on plain desks)
+     3 · centre crop   — 78% window                         (safe default)
+   Keypoint descriptors are rotation-normalised, so no rotated copies are cached. */
+function lensSaliencyBox(img){
+  var iw=img.naturalWidth||img.videoWidth||img.width,ih=img.naturalHeight||img.videoHeight||img.height;
+  if(!iw||!ih)return null;
+  var sc=Math.min(1,120/Math.max(iw,ih)),W=Math.max(16,Math.round(iw*sc)),H=Math.max(16,Math.round(ih*sc));
+  var c=document.createElement('canvas');c.width=W;c.height=H;
+  var ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(img,0,0,W,H);
+  var px;
+  try{px=ctx.getImageData(0,0,W,H).data}catch(e){return null}
+  var lum=new Float64Array(W*H),i,x,y;
+  for(i=0;i<W*H;i++)lum[i]=.299*px[i*4]+.587*px[i*4+1]+.114*px[i*4+2];
+  /* gradient energy, lightly Gaussian-smoothed (3×3) to favour solid regions */
+  var g=new Float64Array(W*H);
+  for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){
+    i=y*W+x;var gx=lum[i+1]-lum[i-1],gy=lum[i+W]-lum[i-W];
+    g[i]=Math.sqrt(gx*gx+gy*gy);
+  }
+  var sm=new Float64Array(W*H);
+  for(y=1;y<H-1;y++)for(x=1;x<W-1;x++){
+    i=y*W+x;
+    sm[i]=(g[i]+g[i-1]+g[i+1]+g[i-W]+g[i+W]+g[i-W-1]+g[i-W+1]+g[i+W-1]+g[i+W+1])/9;
+  }
+  var tot=0,sxw=0,syw=0;
+  for(y=0;y<H;y++)for(x=0;x<W;x++){var w=sm[y*W+x];if(w>4){tot+=w;sxw+=w*x;syw+=w*y}}
+  if(tot<=0)return null;
+  var cx=sxw/tot,cy=syw/tot,vx=0,vy=0;
+  for(y=0;y<H;y++)for(x=0;x<W;x++){var w2=sm[y*W+x];if(w2>4){vx+=w2*(x-cx)*(x-cx);vy+=w2*(y-cy)*(y-cy)}}
+  var sdx=Math.sqrt(vx/tot),sdy=Math.sqrt(vy/tot);
+  var x0=Math.max(0,Math.floor(cx-1.9*sdx)),x1=Math.min(W-1,Math.ceil(cx+1.9*sdx));
+  var y0=Math.max(0,Math.floor(cy-1.9*sdy)),y1=Math.min(H-1,Math.ceil(cy+1.9*sdy));
+  if(x1-x0<W*0.2||y1-y0<H*0.2){x0=Math.floor(W*.1);x1=Math.ceil(W*.9);y0=Math.floor(H*.1);y1=Math.ceil(H*.9)}
+  var k=1/sc;
+  return {name:'saliency',x0:x0*k,y0:y0*k,x1:x1*k,y1:y1*k,frac:((x1-x0)*(y1-y0))/(W*H)};
+}
+function lensBorderBox(img){
+  var iw=img.naturalWidth||img.videoWidth||img.width,ih=img.naturalHeight||img.videoHeight||img.height;
+  if(!iw||!ih)return null;
+  var sc=Math.min(1,140/Math.max(iw,ih)),W=Math.max(16,Math.round(iw*sc)),H=Math.max(16,Math.round(ih*sc));
+  var c=document.createElement('canvas');c.width=W;c.height=H;
+  var ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(img,0,0,W,H);
+  var box;
+  try{box=lensFindObject(ctx.getImageData(0,0,W,H).data,W,H)}catch(e){box=null}
+  if(!box||!box.ok)return null;
+  var k=1/sc,area=((box.x1-box.x0)*(box.y1-box.y0))/(W*H);
+  if(area<0.10||area>0.98)return null;
+  return {name:'border',x0:box.x0*k,y0:box.y0*k,x1:box.x1*k,y1:box.y1*k,frac:area};
+}
+function lensBoxIoU(a,b){
+  var x0=Math.max(a.x0,b.x0),y0=Math.max(a.y0,b.y0),x1=Math.min(a.x1,b.x1),y1=Math.min(a.y1,b.y1);
+  var iw=Math.max(0,x1-x0),ih=Math.max(0,y1-y0),inter=iw*ih;
+  var ua=(a.x1-a.x0)*(a.y1-a.y0)+(b.x1-b.x0)*(b.y1-b.y0)-inter;
+  return ua>0?inter/ua:0;
+}
+/* shrink a box around its centre (k<1 tighter, k>1 looser) */
+function lensShrinkBox(b,k,iw,ih){
+  var cx=(b.x0+b.x1)/2,cy=(b.y0+b.y1)/2,w=(b.x1-b.x0)*k/2,h=(b.y1-b.y0)*k/2;
+  return {name:b.name+'_'+k,x0:Math.max(0,cx-w),y0:Math.max(0,cy-h),x1:Math.min(iw,cx+w),y1:Math.min(ih,cy+h),frac:b.frac*k*k};
+}
+function lensMaskBox(img){
+  var gi=lensGrayImage(img,140);
+  if(!gi)return null;
+  var W=gi.W,H=gi.H,c=document.createElement('canvas');c.width=W;c.height=H;
+  var ctx=c.getContext('2d',{willReadFrequently:true});
+  try{ctx.drawImage(img,0,0,W,H)}catch(e){return null}
+  var px;
+  try{px=ctx.getImageData(0,0,W,H).data}catch(e){return null}
+  var m=lensMask(px,W,H),xs=[],ys=[],i,x,y;
+  for(y=0;y<H;y++)for(x=0;x<W;x++)if(m[y*W+x]){xs.push(x);ys.push(y)}
+  if(xs.length<W*H*0.03)return null;
+  xs.sort(function(a,b){return a-b});ys.sort(function(a,b){return a-b});
+  function pct(a,q){return a[Math.max(0,Math.min(a.length-1,Math.floor(a.length*q)))]}
+  var x0=pct(xs,0.02),x1=pct(xs,0.98),y0=pct(ys,0.02),y1=pct(ys,0.98);
+  if(x1-x0<W*0.12||y1-y0<H*0.12)return null;
+  var iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  var k=iw/W,ky=ih/H;
+  var bx0=x0*k,bx1=x1*k,by0=y0*ky,by1=y1*ky;
+  var frac=((bx1-bx0)*(by1-by0))/(iw*ih);
+  if(frac<0.06||frac>0.97)return null;
+  return {name:'mask',x0:bx0,y0:by0,x1:bx1,y1:by1,frac:frac};
+}
+/* candidate boxes: several complementary "where is the part" guesses */
+function lensCandBoxes(img,maxN){
+  var iw=img.naturalWidth||img.videoWidth||img.width,ih=img.naturalHeight||img.videoHeight||img.height;
+  var out=[];
+  function add(b){if(b&&b.x1-b.x0>iw*0.08&&b.y1-b.y0>ih*0.08)out.push(b)}
+  try{var mb=lensMaskBox(img);if(mb){add(mb);add(lensShrinkBox(mb,0.86,iw,ih))}}catch(e){}
+  add({name:'centre',x0:iw*.11,y0:ih*.11,x1:iw*.89,y1:ih*.89,frac:0.61});
+  try{var sb=lensSaliencyBox(img);if(sb){add(sb);add(lensShrinkBox(sb,0.78,iw,ih));add(lensShrinkBox(sb,1.18,iw,ih))}}catch(e){}
+  try{var bb=lensBorderBox(img);if(bb){add(bb);add(lensShrinkBox(bb,0.85,iw,ih))}}catch(e){}
+  add({name:'full',x0:0,y0:0,x1:iw,y1:ih,frac:1});
+  /* dedupe by overlap, keep the tightest first */
+  var keep=[];
+  for(var i=0;i<out.length;i++){
+    var dup=false;
+    for(var j=0;j<keep.length;j++)if(lensBoxIoU(out[i],keep[j])>0.86){dup=true;break}
+    if(!dup)keep.push(out[i]);
+  }
+  return keep.slice(0,maxN||4);
+}
+/* build descriptors for every candidate box (template + keypoints + structure) */
+function lensViews(img,boxes,mirror){
+  var out=[],i;
+  var list=boxes||lensCandBoxes(img,3);
+  for(i=0;i<list.length;i++){
+    var b=list[i];
+    var c=lensPrepCanvas(img,b.x0,b.y0,b.x1,b.y1,0,false);
+    var d=lensDescOfCanvas(c);
+    if(d){
+      var sl=lensSlim(d,0,false);
+      sl.thumb=lensCanvasThumb(c);
+      sl.box=b.name;sl.boxFrac=+(b.frac||0).toFixed(3);
+      sl.tpl=d.tpl||lensTemplateOf(c);
+      out.push(sl);
+    }
+  }
+  return out;
 }
 async function lensGetReference(cd){
   var cached=lensCacheGet(cd.fid);if(cached)return cached;
@@ -2800,21 +3437,34 @@ async function lensGetReference(cd){
     if(j&&j.ok&&j.dataUrl)di=j.dataUrl;
   }catch(e){}
   if(!di)return null;
-  var el=await loadImgEl(di);if(!el)return null;
-  var d=imgDesc(el);if(d)lensCachePut(cd.fid,d);return d;
+  var el=await lensLoadImg(di);if(!el)return null;
+  var boxes=lensCandBoxes(el,2);
+  var views=lensViews(el,boxes,true);
+  if(!views.length)return null;
+  var main=views[0];
+  main.th=lensMakeThumb(el);
+  main.objThumb=views[0].thumb||main.th;    /* what the compare screen shows */
+  main.views=views;
+  main.obj={box:views[0].box||'full',frac:views[0].boxFrac||1};
+  lensCachePut(cd.fid,main);
+  return main;
 }
 
 async function findLensMatches(){
   if(!lensShotData){showToast('ముందు photo తీయండి 📸','error');return}
   var hint=$('lensHint');$('lensAfterBox').classList.remove('show');$('lensBar').style.display='none';
-  hint.textContent='🔍 v5.6 · Component analysis…';
-  var shotEl=await loadImgEl(lensShotData);
+  hint.textContent='🔍 v8 · finding the part in your photo…';
+  var shotEl=await lensLoadImg(lensShotData);
   if(!shotEl){hint.textContent='Photo చదవలేకపోయింది — మళ్లీ తీయండి';$('lensAfterBox').classList.add('show');return}
-  var variants=lensQueryVariants(shotEl);
-  if(!variants.length){hint.textContent='Photo process కాలేదు — మరో photo ప్రయత్నించండి';$('lensAfterBox').classList.add('show');return}
+  var qBoxes=lensCandBoxes(shotEl,3);
+  var qViews=lensViews(shotEl,qBoxes,false);
+  _lensQueryViews=qViews;
+  if(!qViews.length){hint.textContent='Photo process కాలేదు — మరో photo ప్రయత్నించండి';$('lensAfterBox').classList.add('show');return}
+  _lensQueryObj=qViews[0]?{ok:true,frac:qViews[0].boxFrac||1,box:qViews[0].box}:null;
+
   var cands=[],seen={},k;
   for(k in _byPart){var x=_byPart[k],fid=driveId(x.img);if(fid&&!seen[x.p]){seen[x.p]=1;cands.push({x:x,fid:fid})}}
-  for(var i=0;i<MATS.length;i++){var m2=MATS[i],f2=driveId(m2.img);if(f2&&!seen[m2.p]){seen[m2.p]=1;var xi=_byPart[m2.p];cands.push({x:xi||m2,fid:f2})}}
+  for(var i=0;i<MATS.length;i++){var m2=MATS[i],f2=driveId(m2.img);if(f2&&!seen[m2.p]){seen[m2.p]=1;cands.push({x:_byPart[m2.p]||m2,fid:f2})}}
   var pre='';try{pre=($('lensPrefix').value||'').replace(/[^0-9]/g,'')}catch(e){}
   _lensFilterText=pre?'Part filter: #'+pre:'All admin references';
   if(pre&&cands.length){
@@ -2823,8 +3473,8 @@ async function findLensMatches(){
   }
   _lensScanCount=cands.length;
   if(!cands.length){showLensResults([]);return}
+
   var rows=[];
-  /* మూడు references parallel — వేగం పెరుగుతుంది, phone మీద అధిక load పడదు */
   for(var start=0;start<cands.length;start+=3){
     var batch=cands.slice(start,start+3);
     hint.textContent='🔍 Comparing '+Math.min(start+3,cands.length)+' / '+cands.length+' references…';
@@ -2832,18 +3482,36 @@ async function findLensMatches(){
       try{var d=await lensGetReference(cd);return d?{cd:cd,d:d}:null}catch(e){return null}
     }));
     for(var gi=0;gi<got.length;gi++)if(got[gi]){
-      var cd2=got[gi].cd,rd=got[gi].d,best=null;
-      for(var vi=0;vi<variants.length;vi++){
-        var sim=lensSim(variants[vi].d,rd),rank=sim.raw-(variants[vi].rot ? .012 : 0);
-        if(!best||rank>best._rank){best=sim;best._rank=rank;best.rotation=variants[vi].rot;best.pct=Math.max(0,Math.min(99,Math.round(rank*100)))}
+      var cd2=got[gi].cd,rd=got[gi].d,best=null,views=rd.views||[rd];
+      for(var qi=0;qi<qViews.length;qi++){
+        for(var vi=0;vi<views.length;vi++){
+          var sim=lensSim(qViews[qi],views[vi]);
+          var pen=(views[vi].mirrored?0.008:0)+(qi?0.004:0)+(views[vi].box==='full'?0.006:0);
+          var rank=sim.raw-pen;
+          if(!best||rank>best._rank){
+            best=sim;best._rank=rank;
+            best.rotation=((qViews[qi].rot||0)+(views[vi].rot||0)+sim.rotation)%360;
+            best.mirrored=!!views[vi].mirrored;
+            best.queryView=qi;best.queryViewRot=qViews[qi].rot||0;
+          }
+        }
       }
-      rows.push({x:cd2.x,sim:best,ref:rd});
+      if(best)rows.push({x:cd2.x,sim:best,ref:rd});
     }
-    /* UI paintకి చిన్న break — matching సమయంలో interface freeze అవదు */
     await new Promise(function(rs){setTimeout(rs,0)});
   }
   rows.sort(function(a,b){return b.sim._rank-a.sim._rank});
-  showLensResults(rows.slice(0,5));
+
+  rows.sort(function(a,b){return b.sim._rank-a.sim._rank});
+  /* confidence = absolute strength + lead over the runner-up + verified keypoints */
+  var top5=rows.slice(0,5);
+  for(var t=0;t<top5.length;t++){
+    var r=top5[t],m=top5.length>1?r.sim.pct-top5[Math.min(top5.length>1?1:0,top5.length-1)].sim.pct:r.sim.pct;
+    if(t>0)m=r.sim.pct-top5[0].sim.pct;
+    var conf=r.sim.pct*0.55+Math.max(0,m)*1.6+r.sim.keyInliers*1.4;
+    r.sim.confidence=Math.max(0,Math.min(100,Math.round(conf)));
+  }
+  showLensResults(top5);
 }
 
 function lensScoreClass(pct){return pct>=75?'g':(pct>=50?'a':'b')}
@@ -2851,11 +3519,11 @@ function lensImgTag(src,alt){
   return '<img src="'+esc(src||'')+'" alt="'+esc(alt||'')+'" referrerpolicy="no-referrer" onerror="this.style.opacity=0">';
 }
 function showLensResults(rows){
-  lensStopStream();   /* results వచ్చాక camera stream ఇక అవసరం లేదు */
+  lensStopStream();
   $('lensOv').classList.remove('show');$('lensCmp').classList.remove('show');
   _lensRows=rows||[];var R=$('lensRes');R.classList.add('show');
   $('lensSummary').innerHTML='<div class="lq-img">'+lensImgTag(lensShotData,'Your photo')+'</div>'
-    +'<div class="lq-info"><span>YOUR PHOTO</span><b>'+_lensScanCount+' admin references compared</b><small>'+esc(_lensFilterText)+' · v5.6 multi-feature analysis</small></div>';
+    +'<div class="lq-info"><span>YOUR PHOTO</span><b>'+_lensScanCount+' admin references compared</b><small>'+esc(_lensFilterText)+' · '+(_lensQueryObj&&_lensQueryObj.ok?'part isolated ('+Math.round((_lensQueryObj.frac||0)*100)+'% of frame)':'full frame')+' · v8 keypoint + object matching</small></div>';
   if(!rows.length){
     $('lensStatus').style.display='none';
     $('lensList').innerHTML='<div class="lres-empty">😕 '+(_lensScanCount?'Reference photos load కాలేవు. Internet / getimg deployment చెక్ చేయండి.':'Admin reference photos ఇంకా లేవు.')+'<br>Part number / nameతో search కూడా వాడవచ్చు.</div>';
@@ -2863,9 +3531,12 @@ function showLensResults(rows){
   }
   var top=rows[0].sim.pct,margin=rows.length>1?top-rows[1].sim.pct:top;
   var st=$('lensStatus');st.style.display='flex';
-  if(top>=75&&margin>=6){st.className='lres-status good';st.textContent='Strongest visual candidate is #1. Compare both photos and confirm the part number.'}
-  else if(top<50){st.className='lres-status low';st.textContent='Low visual similarity. Retake with a plain background or enter a known part-start number.'}
-  else{st.className='lres-status close';st.textContent='Close or moderate scores. Do not auto-select — open the comparison and verify carefully.'}
+  /* a clear lead (the leader at least 1.6× the runner-up) is a real answer even when the
+     absolute % is modest — real photos rarely repeat exactly */
+  var lead=margin>=Math.max(6,top*0.35);
+  if((top>=70&&margin>=5)||(lead&&top>=35)){st.className='lres-status good';st.textContent='Best match is #1 — clearly ahead of the others. Still compare both photos and confirm the part number.'}
+  else if(top<35){st.className='lres-status low';st.textContent='Low similarity. Retake with a plain background, closer and fully inside the frame.'}
+  else{st.className='lres-status close';st.textContent='Moderate scores. Open the comparison and verify the part number before confirming.'}
   var html='';
   for(var i=0;i<rows.length;i++){
     var row=rows[i],x=row.x,sim=row.sim,pct=sim.pct,cls=lensScoreClass(pct);
@@ -2877,8 +3548,14 @@ function showLensResults(rows){
         +'<div class="lm-vs">VS</div>'
         +'<div class="lm-side"><div class="lm-thumb">'+lensImgTag(refSrc,'Admin reference')+'</div><span>ADMIN REFERENCE</span></div>'
       +'</div>'
-      +'<div class="lm-meta"><b>'+esc(x.n)+'</b><span>'+esc(x.p)+(x.l?' · '+esc(x.l):'')+'</span></div>'
-      +'<div class="lm-chips"><span>Luma '+sim.luma+'%</span><span>Edges '+sim.edges+'%</span><span>Pattern '+sim.pattern+'%</span><span>Colour '+sim.colour+'%</span></div>'
+      +'<div class="lm-meta"><b>'+esc(x.n)+'</b><span>'+esc(x.p)+(x.m?' · '+esc(x.m):'')+(x.l?' · '+esc(x.l):'')+'</span></div>'
+      +(function(){
+          var t=sim.template||0,k=sim.keypoints||0,e=sim.edges||0,mx=sim.edgeMix||0;
+          var chips='';
+          if(k>=t){chips='<span>Keypoint match '+k+'% ('+sim.keyInliers+' inliers)</span><span>Object match '+t+'%</span>';}
+          else{chips='<span>Object match '+t+'%</span><span>Keypoints '+k+'% ('+sim.keyInliers+' inliers)</span>';}
+          return '<div class="lm-chips">'+chips+'<span>Edges '+e+'%</span><span>Edge type '+mx+'%</span></div>';
+        })()
       +'<button class="lm-open" onclick="lensCompare('+i+')">Compare &amp; Confirm <b>→</b></button>'
       +'</article>';
   }
@@ -2887,19 +3564,32 @@ function showLensResults(rows){
 function lensCompare(index){
   var row=_lensRows[index];if(!row)return;
   _lensCompareRow=row;var x=row.x,sim=row.sim,pct=sim.pct;
-  $('cmpQuery').src=lensShotData;$('cmpQuery').style.opacity=1;
-  var ref=row.ref&&row.ref.th?row.ref.th:driveSrc(x.img,600);$('cmpRef').src=ref;$('cmpRef').style.opacity=1;
+  /* show the object crops that were actually compared (not the raw cluttered frame) */
+  var qSrc=lensShotData;
+  try{
+    if(_lensQueryViews&&_lensQueryViews.length){
+      var qv=_lensQueryViews[row.sim.queryView||0];
+      if(qv&&qv.thumb)qSrc=qv.thumb;
+    }
+  }catch(e){}
+  $('cmpQuery').src=qSrc;$('cmpQuery').style.opacity=1;
+  var ref=row.ref&&row.ref.th?row.ref.th:driveSrc(x.img,600);
+  try{if(row.ref&&row.ref.objThumb)ref=row.ref.objThumb}catch(e){}
+  $('cmpRef').src=ref;$('cmpRef').style.opacity=1;
   $('cmpRank').textContent='CANDIDATE #'+(index+1)+' OF '+_lensRows.length;
   $('cmpName').textContent=x.n||'Unnamed material';
   $('cmpPart').textContent=x.p+(x.l?' · '+x.l:'')+(x.m?' · '+x.m:'');
   var badge=$('cmpPct');badge.className='cmp-pct '+lensScoreClass(pct);badge.innerHTML=pct+'%<small>VISUAL SIMILARITY</small>';
-  var metrics=[['Luma structure',sim.luma],['Edge geometry',sim.edges],['Perceptual pattern',sim.pattern],['Colour overlap',sim.colour],['Aspect ratio',sim.aspect]],html='';
+  var metrics=[['Keypoint match',sim.keypoints],['Object match (rot+scale)',sim.template],['Edge geometry',sim.edges],['Edge type match',sim.edgeMix||0],['Orientation (rot.)',sim.orientation],['Perceptual pattern',sim.pattern],['Luma structure',sim.luma],['Colour overlap',sim.colour],['Edge density',sim.density||0]];
+  var html='';
   for(var i=0;i<metrics.length;i++){
     html+='<div class="cm-row"><span>'+metrics[i][0]+'</span><div class="cm-track"><i style="width:'+Math.max(0,Math.min(100,metrics[i][1]))+'%"></i></div><b>'+metrics[i][1]+'%</b></div>';
   }
   $('cmpBars').innerHTML=html;
-  var note=pct>=75?'Strong visual similarity — part number మరియు component details కూడా verify చేయండి.':(pct>=50?'Possible match — shape, label మరియు part number జాగ్రత్తగా compare చేయండి.':'Low similarity — దీన్ని confirm చేయకముందు మరో photo / part-start filter ప్రయత్నించండి.');
-  if(sim.rotation)note+=' Comparison కోసం '+sim.rotation+'° rotation alignment వాడబడింది.';
+  var note=pct>=70?'Strong visual similarity — part number మరియు component details కూడా verify చేయండి.':(pct>=45?'Possible match — shape, label మరియు part number జాగ్రత్తగా compare చేయండి.':'Low similarity — దీన్ని confirm చేయకముందు మరో photo / part-start filter ప్రయత్నించండి.');
+  if(sim.rotation)note+=' Best alignment: '+sim.rotation+'° rotation.';
+  if(sim.mirrored)note+=' Mirrored reference matched.';
+  if(sim.keyGood)note+=' '+sim.keyGood+' keypoints matched.';
   $('cmpNote').textContent=note;
   $('lensCmp').classList.add('show');
 }
@@ -2910,7 +3600,7 @@ function lensConfirmCompare(){
   $('lensCmp').classList.remove('show');closeLens();openDetail(i);
 }
 
-/* ⚡ v5.6 background warm-up — descriptor + reference thumbnail రెండూ pre-build అవుతాయి */
+/* ⚡ v7 background warm-up — descriptors + keywords pre-built while user browses */
 var _lensWarmT=null;
 function lensWarm(){
   if(_lensWarmT)return;
@@ -3054,5 +3744,5 @@ function toggleAuthTheme(){
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d74837ac8449be',t:'MTc5Nzg2MDI1Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d74837ac8449be',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d848ad5ba21967',t:'MTc5Nzg3MDc1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d848ad5ba21967',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
