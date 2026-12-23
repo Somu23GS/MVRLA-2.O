@@ -1124,7 +1124,7 @@ mark{background:linear-gradient(180deg,rgba(255,170,100,.5),rgba(120,180,255,.4)
 
 /* ── FOOTER ── */
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding-top:10px;letter-spacing:.1em;color:rgba(226,236,250,.32)}
-.foot-pill{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-family:var(--serif);font-size:8px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(226,236,250,.55)}
+.foot-pill{display:none!important}
 .copyright{width:100%;margin-top:4px;color:rgba(226,236,250,.42);letter-spacing:.05em}
 
 /* ── LENS FAB (admin only, JS hides it otherwise) ── */
@@ -1309,7 +1309,7 @@ mark{background:linear-gradient(180deg,rgba(255,170,100,.5),rgba(120,180,255,.4)
 
 /* ── FOOTER ── */
 .foot{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding-top:10px;letter-spacing:.1em;color:rgba(226,236,250,.32)}
-.foot-pill{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-family:var(--serif);font-size:8px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(226,236,250,.55)}
+.foot-pill{display:none!important}
 .copyright{width:100%;margin-top:4px;color:rgba(226,236,250,.42);letter-spacing:.05em}
 
 /* ── LENS FAB (admin only, JS hides it otherwise) ── */
@@ -1627,6 +1627,12 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
 #insOv{z-index:700}
 /* toasts were painted UNDER the login gate — they must always be readable */
 .toast{z-index:900}
+
+/* ═══ v9.2 ▸ SMOOTH LIST — offscreen cards cost nothing ═══ */
+.card{content-visibility:auto;contain-intrinsic-size:auto 104px}
+.card-photo img{content-visibility:visible}
+.foot{visibility:visible}
+@media(prefers-reduced-motion:reduce){.card{content-visibility:visible}}
 </style>
 </head>
 <body>
@@ -1919,7 +1925,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
     <div>
       <div class="brand-mark"><span class="live-dot"></span>MVRLA·AI</div>
       <div class="brand-title">Amara Raja</div>
-      <div class="brand-sub">somu.ss74@gmail.com</div>
+      <div class="brand-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b9cad6d4cc97caca8e8df9ded4d8d0d597dad6d4">[email&#160;protected]</a></div>
     </div>
     <div class="hdr-right">
       <div class="hdr-btns">
@@ -1958,7 +1964,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
     </h1>
     <div class="ct-foot">
       <span class="ct-line"></span>
-      <span class="ct-sub">somu.ss74@gmail.com</span>
+      <span class="ct-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="43302c2e366d3030747703242e222a2f6d202c2e">[email&#160;protected]</a></span>
     </div>
   </div>
 
@@ -1999,7 +2005,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
   <div class="sec-head"><span class="sec-line"></span><span class="sec-label">Catalog</span><span class="sec-line"></span></div>
   <div id="countRow" class="count"></div>
   <section id="results" class="list"><div class="skel"></div><div class="skel"></div></section>
-  <div class="foot"><span class="foot-pill">MVRLA-AI v9.1</span><span class="foot-pill">Press / to search</span><span class="foot-pill" onclick="openIns()" style="cursor:pointer">⤓ Install app</span><span class="foot-pill">Esc to close</span><br><span class="copyright">© 2026 SOMU SS74 · somu.ss74@gmail.com · All Rights Reserved</span></div>
+  <div class="foot"><span class="copyright">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d4a7bbb9a1faa7a7e3e094b3b9b5bdb8fab7bbb9">[email&#160;protected]</a> · All Rights Reserved</span></div>
 
   <!-- 📸 Material Lens — floating camera button -->
   <button id="lensFab" class="lens-fab pill" onclick="openLens()" title="Material Lens — photo తీసి part కనుగొనండి" aria-label="Material Lens">
@@ -2048,7 +2054,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
     <button class="lbtn sec" onclick="lensRetake()">↺ Retake</button>
     <button class="lbtn go" onclick="findLensMatches()">🔎 Find Matching Part</button>
   </div>
-  <div class="lens-copy">© 2026 SOMU SS74 · somu.ss74@gmail.com · All Rights Reserved</div>
+  <div class="lens-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5e2d31332b702d2d696a1e39333f3732703d3133">[email&#160;protected]</a> · All Rights Reserved</div>
 </div>
 
 <!-- ══ 📸 MATERIAL LENS v5.6 — side-by-side visual comparison results ══ -->
@@ -2095,16 +2101,16 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
         <button class="cmp-btn sec" onclick="lensCloseCompare()">← Back</button>
         <button class="cmp-btn go" onclick="lensConfirmCompare()">Confirm &amp; Open Part ✓</button>
       </div>
-      <div class="cmp-copy">© 2026 SOMU SS74 · somu.ss74@gmail.com · All Rights Reserved</div>
+      <div class="cmp-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d2a1bdbfa7fca1a1e5e692b5bfb3bbbefcb1bdbf">[email&#160;protected]</a> · All Rights Reserved</div>
     </div>
   </div>
 </div>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 /* ═══════════════ CONFIG ═══════════════ */
 var APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxhny5JQ7M60uT7PhZ2q_Yd0GKZ3uBGBiAnDnr8_TYKW0gyVQ5Bg5RbOU1doDSAlj5Q/exec';
 var IMAGE_ADMIN='100561611';
-var APP_VERSION='9.1';
+var APP_VERSION='9.2';
 var AUTO_SYNC=5*60*1000;
 var SUGGESTIONS=['Bearing','Sensor','Pneumatic','Belt','Lubricant'];
 
@@ -2119,7 +2125,7 @@ var SEED=[
   {p:'252-030-00005',n:'Curing Oven Heater 2kW',m:'Formation',l:'Zone 2',q:4,pr:1560,c:'Electrical',img:''},
   {p:'252-070-00020',n:'EP2 Grease Cartridge 400g',m:'Maintenance',l:'Store',q:20,pr:180,c:'Lubricant',img:''}
 ];
-var MATS=[],_idx=[],_byPart={},_loading=true,_deb=0,_sel=-1;
+var MATS=[],_idx=[],_byPart={},_loading=true,_deb=0,_sel=-1,_dataVer=0,_syncing=false,_renderQ=0,_renderSig='';
 var $=function(id){return document.getElementById(id)};
 var ESC={'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'};
 function esc(s){return String(s==null?'':s).replace(/[<>&"]/g,function(c){return ESC[c]})}
@@ -2220,7 +2226,7 @@ function markLoaded(img){if(img)img.classList.add('loaded')}
 
 /* ═══════════════ INDEX ═══════════════ */
 function buildIdx(){
-  _idx=[];_byPart={};
+  _idx=[];_byPart={};_dataVer++;_renderSig='';
   for(var i=0;i<MATS.length;i++){
     var x=MATS[i];
     var o={p:x.p,n:x.n,m:x.m,l:x.l,q:x.q,pr:x.pr,c:x.c,img:x.img,
@@ -2347,6 +2353,7 @@ var MAT_VALUE=function(){var c=0;for(var i=0;i<_idx.length;i++)c+=_idx[i].value;
 var _statRafs={};
 function countUp(el,to,fmt){
   if(!el)return;
+  if(parseInt(el.dataset.v||'0',10)===to){el.textContent=fmt(to);return}   /* same value → no re-animation */
   cancelAnimationFrame(_statRafs[el.id]);
   var from=num(el.dataset.v||'0'),start=performance.now(),dur=900;
   function ease(t){return t===1?1:1-Math.pow(2,-10*t)}
@@ -2399,21 +2406,33 @@ function matches(){
   return {q:q,ts:ts,rows:out.map(function(r){return r.x})};
 }
 
+/* one paint per frame — typing can never queue up several renders */
 function render(){
+  if(_renderQ)return;
+  _renderQ=requestAnimationFrame(function(){_renderQ=0;renderNow()});
+}
+function renderNow(){
   var q=searchInput.value.trim().toLowerCase();
   clrBtn.style.display=q?'flex':'none';
   if(_loading){
+    if(_renderSig==='skeleton')return;
+    _renderSig='skeleton';
     countEl.innerHTML='';
     resultsEl.innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
     return;
   }
   var res=matches(),rows=res.rows,rx=mkRx(res.ts);
   if(!q){
+    if(_renderSig==='empty|'+_dataVer)return;
+    _renderSig='empty|'+_dataVer;
     countEl.innerHTML='';
     var eh='<div class="empty"><div class="empty-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Search Catalog</h3><p>Type a part number, description, machine or location to retrieve inventory records.</p><div class="chips-row">';
     for(var i=0;i<SUGGESTIONS.length;i++)eh+='<button class="qchip" data-s="'+SUGGESTIONS[i]+'">'+SUGGESTIONS[i]+'</button>';
     resultsEl.innerHTML=eh+'</div></div>';return;
   }
+  var sig='q|'+q+'|'+rows.length+'|'+_dataVer;
+  if(sig===_renderSig)return;
+  _renderSig=sig;
   countEl.innerHTML='<span>'+rows.length+' result'+(rows.length===1?'':'s')+'</span><span>·</span><span>for "<b>'+esc(q)+'</b>"</span>';
   if(!rows.length){
     var nh='<div class="no-match"><div class="nm-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 8l6 6"/><path d="M14 8l-6 6"/></svg></div><h3>No material found</h3><div class="nm-query">⌕ '+esc(q)+'</div><p>No part number, item name, machine or location matches your search.</p><div class="chips-row">';
@@ -2424,11 +2443,10 @@ function render(){
   var html='',shown=rows.length>60?60:rows.length;
   for(var k=0;k<shown;k++){
     var x=rows[k],hasImg=imgCandidates(x.img,240).length>0,lv=stockLevel(x.qty),ci=catIcon(x.cats,x.n);
-    var stkLabel=lv==='out'?'Out of stock':(lv==='low'?'Low · '+x.qty:'In stock · '+x.qty);
     html+='<article class="card is-'+lv+'" data-p="'+esc(x.p)+'" data-i="'+x._i+'">'
       +'<div class="card-photo '+(hasImg?'has-img':'no-img')+'">'
       +'<div class="ph-x">'+ic(ci,'cat-big')+'<span>'+(hasImg?'Loading…':'No Image')+'</span></div>'
-      +(hasImg?'<img src="'+esc(driveSrc(x.img,240))+'" data-srcs="'+esc(srcList(x.img,240))+'" data-i="0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="markLoaded(this);this.parentNode.classList.add(\'ok\')" onerror="imgFallback(this)">'
+      +(hasImg?'<img src="'+esc(driveSrc(x.img,240))+'" data-srcs="'+esc(srcList(x.img,240))+'" data-i="0" alt="" loading="lazy" fetchpriority="low" decoding="async" referrerpolicy="no-referrer" onload="markLoaded(this);this.parentNode.classList.add(\'ok\')" onerror="imgFallback(this)">'
         :'')
       +'</div><div class="card-info">'
       +'<div class="card-name">'+hl(x.n,rx)+'</div>'
@@ -2496,7 +2514,7 @@ function openDetail(i){
 function stockPanel(x){
   var lv=stockLevel(x.qty);
   var icoName=lv==='out'?'x':'box';
-  var label=lv==='out'?'Not available':'Available · '+x.qty+' units';
+  var label=lv==='out'?'Not available':'Available · '+x.qty;
   var sub='Stock in store';
   return '<div class="d-stock '+lv+'">'
     +'<div class="d-stock-ico">'+ic(icoName)+'</div>'
@@ -3886,16 +3904,19 @@ function lensConfirmCompare(){
 var _lensWarmT=null;
 function lensWarm(){
   if(_lensWarmT)return;
-  _lensWarmT=setTimeout(async function(){
-    var done=0;
-    for(var k in _byPart){
-      var x=_byPart[k],fid=driveId(x.img);if(!fid||lensCacheGet(fid))continue;
-      if(done>=80)break;
-      var d=await lensGetReference({fid:fid});if(d)done++;
-      await new Promise(function(rs){setTimeout(rs,450)});
-      if(document.hidden)break;
-    }
-  },6000);
+  _lensWarmT=setTimeout(function(){
+    var idle=window.requestIdleCallback||function(fn){return setTimeout(fn,300)};
+    idle(async function(){
+      if(document.body.classList.contains('fast'))return;   /* fast mode → never warm in the background */
+      var done=0;
+      for(var k in _byPart){
+        var x=_byPart[k],fid=driveId(x.img);if(!fid||lensCacheGet(fid))continue;
+        if(done>=12||document.hidden)break;
+        var d=await lensGetReference({fid:fid});if(d)done++;
+        await new Promise(function(rs){setTimeout(rs,700)});
+      }
+    },{timeout:4000});
+  },8000);
 }
 
 /* ═══════════════ SYNC ═══════════════ */
@@ -3918,32 +3939,47 @@ function extractRows(d){
   }
   return arr;
 }
+function dataSig(){
+  /* cheap fingerprint — if nothing changed we do NOT re-render anything */
+  var a=MATS,n=a.length,h=2166136261;
+  for(var i=0;i<n;i++){
+    var x=a[i],t=x.p+'|'+x.q+'|'+x.pr+'|'+x.n;
+    for(var j=0;j<t.length;j++){h^=t.charCodeAt(j);h=(h*16777619)>>>0}
+  }
+  return n+':'+h.toString(36);
+}
 async function syncNow(first){
+  if(_syncing)return;                       /* never run two syncs together */
+  if(document.hidden&&!first)return;        /* do not fetch in a background tab */
+  _syncing=true;
   var pill=$('syncPill'),txt=$('syncText');
-  pill.classList.remove('off');pill.classList.add('syncing');txt.textContent='Syncing…';
-  var ok=false;
+  if(first){pill.classList.remove('off');pill.classList.add('syncing');txt.textContent='Syncing…'}
+  var ok=false,before=dataSig();
   try{
-    var r=await fetch(APP_SCRIPT_URL+'?action=getAll'),d=await r.json();
+    var r=await fetch(APP_SCRIPT_URL+'?action=getAll',{cache:'no-store'}),d=await r.json();
     var rows=extractRows(d);
     if(rows&&rows.length){
       var clean=[];
       for(var i=0;i<rows.length;i++){var n=norm(rows[i]);if(n.p||n.n)clean.push(n)}
       if(clean.length){MATS=clean;ok=true}
     }
-  }catch(e){}
-  buildIdx();paintStats();render();
+  }catch(e){_syncing=false}
+  var changed=(dataSig()!==before)||first;
+  if(changed){buildIdx();paintStats();render()}
   if(ok){
     txt.textContent='Live · '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
-    try{localStorage.setItem('mvrla_cache',JSON.stringify(MATS))}catch(e){}
-    playMoney();
-    lensWarm();   /* ⚡ photos fingerprints background లో ready */
+    if(changed){
+      try{localStorage.setItem('mvrla_cache',JSON.stringify(MATS))}catch(e){}
+      playMoney();
+      lensWarm();   /* photos fingerprints background లో ready */
+    }
   }else{
     pill.classList.add('off');txt.textContent=first?'Local data':'Offline · local data';
     if(first)playMoney();
   }
   pill.classList.remove('syncing');
-  if(first)_loading=false;
-  if(first)render();
+  if(first){_loading=false;render()}
+  _syncing=false;
 }
 
 /* ═══════════════ KEYBOARD ═══════════════ */
@@ -4543,7 +4579,7 @@ function goRoute(){
 (function boot(){
   var cached=null;
   try{cached=JSON.parse(localStorage.getItem('mvrla_cache')||'null')}catch(e){}
-  if(cached&&cached.length){MATS=cached.map(norm)}
+  if(cached&&cached.length){MATS=cached.map(norm);_loading=false}   /* instant list from cache */
   else MATS=SEED.map(norm);
   initFast();initFsBtn();registerPWA();lensFabGate();adminRestore();syncInstallUI();goRoute();setTimeout(syncInstallUI,1200);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)lensFabGate()});
@@ -4573,5 +4609,5 @@ function goRoute(){
   }
 })();
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e3e35d9fb07e88',t:'MTc5Nzk5MjQzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e3e35d9fb07e88',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
