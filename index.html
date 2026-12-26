@@ -280,6 +280,14 @@ mark{background:rgba(255,138,61,.4);color:var(--accent3);border-radius:3px;paddi
 .as.error{color:var(--red);background:var(--redS)}
 .a-title{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--ink);margin-top:2px}
 .a-sub{font-family:var(--serif);font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:.16em;margin:6px 0 14px;text-transform:uppercase}
+/* v9.9.7 ▸ Admin Center — Location / item name search matches */
+.am-list{margin-top:10px}
+.am-list:empty{display:none}
+.am-lbl{font-family:var(--serif);font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2px 0 7px}
+.am-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#F5F9FD;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:6px;cursor:pointer;font:inherit;transition:background var(--t2),border-color var(--t2)}
+.am-row:hover,.am-row:active{background:#E9F2FB;border-color:var(--line-strong)}
+.am-p{font-family:var(--serif);font-size:11px;font-weight:700;color:var(--ink);white-space:nowrap}
+.am-t{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ═══════════ FULLSCREEN ═══════════ */
 .fs-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:background var(--t3);-webkit-user-select:none;user-select:none}
@@ -2172,10 +2180,12 @@ body.searching .empty,body.searching .no-match{display:none}
   </div>
   <div id="adminPanel" style="display:none">
     <form onsubmit="loadAdminPart(event)">
-      <label class="fl">Part Number</label>
-      <input id="adminPart" class="inp mono" placeholder="Part_Number" autocomplete="off">
+      <label class="fl">Part Number / Item / Location</label>
+      <input id="adminPart" class="inp mono" placeholder="Part_Number or Location" autocomplete="off">
       <button type="submit" class="btn sec">Search Part</button>
     </form>
+    <!-- v9.9.7 ▸ Location / item name తో వెతికితే వచ్చిన matches ఇక్కడ — tap చేసి part load చేయండి -->
+    <div id="adminMatches" class="am-list"></div>
     <div id="adminPartBox" style="display:none;margin-top:10px">
       <div class="d-table">
         <div class="d-row"><span class="dk">Part</span><span class="dv mono" id="apPart"></span></div>
@@ -2183,8 +2193,11 @@ body.searching .empty,body.searching .no-match{display:none}
         <div class="d-row"><span class="dk">Machine</span><span class="dv" id="apMachine"></span></div>
         <div class="d-row"><span class="dk">Location</span><span class="dv" id="apLoc"></span></div>
       </div>
-      <label class="fl">📍 Photo Location (photo తో paatu save avutundi)</label>
+      <label class="fl">📍 Photo Location</label>
       <input id="adminLoc" class="inp" placeholder="e.g. Bay 1 · Rack 3" autocomplete="off">
+      <!-- v9.9.8 ▸ ఫోటో అవసరం లేకుండా Location మాత్రమే సేవ్ చేయడానికి -->
+      <button type="button" class="btn sec" id="adminLocBtn" style="margin-top:8px" onclick="adminSaveLocation()">Save Location</button>
+      <div class="a-sub" style="margin:6px 0 10px;letter-spacing:.04em;text-transform:none;font-size:10px">ఫోటో లేకుండా కూడా Location సేవ్ అవుతుంది · Materials + Photos sheet రెండిట్లో</div>
       <div id="adminPreview" class="apv">No Image Available</div>
       <div class="a-grid">
         <label class="btn sec" style="margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">
@@ -2408,9 +2421,9 @@ body.searching .empty,body.searching .no-match{display:none}
 
 <script>
 /* ═══════════════ CONFIG ═══════════════ */
-var APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbx6KEqIb3QtFRl9qA_Va7fSRCMKlqnRksSWwEU6g5AJrI79MFejaxHVMX1RBZHGREa0/exec';
+var APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycby0DulhNHY7cO0JBwVqYR4Idf4lUCO5NprooYzarTzVJXZdQfd12S85SojLS88JRfab/exec';
 var IMAGE_ADMIN='100561611';
-var APP_VERSION='9.9.6';
+var APP_VERSION='9.9.8';
 var AUTO_SYNC=5*60*1000;
 var SUGGESTIONS=['Bearing','Sensor','Pneumatic','Belt','Lubricant'];
 
@@ -3229,9 +3242,51 @@ async function verifyAdmin(e){
 function loadAdminPart(e){
   e.preventDefault();
   if(!adminOK){showToast('Verify admin ID first','error');return}
-  var p=$('adminPart').value.trim(),x=_byPart[p];
-  if(!x){for(var k in _byPart){if(_byPart[k].p.toLowerCase()===p.toLowerCase()){x=_byPart[k];break}}}
-  if(!x){showToast('Part number not found','error');$('adminPartBox').style.display='none';return}
+  var p=$('adminPart').value.trim();
+  if(!p){showToast('Part number లేదా Location type చేయండి','error');return}
+  var list=adminMatches_(p),box=$('adminMatches');
+  if(box)box.innerHTML='';
+  if(!list.length){showToast('Part number not found','error');$('adminPartBox').style.display='none';return}
+  adminPickPart(list[0]);                       /* మొదటి match load అవుతుంది */
+  if(list.length>1&&box){
+    var h='<div class="am-lbl">'+list.length+' matches — ఏ part కావాలో tap చేయండి</div>';
+    for(var i=0;i<list.length&&i<8;i++){
+      var m=list[i],sub=[m.n,m.l,m.m].filter(Boolean).join(' · ');
+      h+='<button type="button" class="am-row" onclick="adminPickFromList(\''+esc(String(m.p).replace(/'/g,"\\'"))+'\')">'
+        +'<span class="am-p">'+esc(m.p)+'</span><span class="am-t">'+esc(sub)+'</span></button>';
+    }
+    box.innerHTML=h;
+  }
+}
+/* v9.9.7 ▸ part number · item name · machine · location — ఏదైనా సరిపోతుంది */
+function adminMatches_(q){
+  var k=String(q||'').trim();if(!k)return [];
+  var lk=k.toLowerCase(),out=[],seen={},i,x;
+  function push(x){if(x&&!seen[x.p]){seen[x.p]=1;out.push(x)}}
+  if(_byPart[k])push(_byPart[k]);
+  for(i=0;i<MATS.length;i++)if(String(MATS[i].p).toLowerCase()===lk)push(MATS[i]);
+  for(i=0;i<MATS.length;i++)if(String(MATS[i].p).toLowerCase().indexOf(lk)>=0)push(MATS[i]);
+  for(i=0;i<MATS.length;i++)if(String(MATS[i].n||'').toLowerCase().indexOf(lk)>=0)push(MATS[i]);
+  for(i=0;i<MATS.length;i++){
+    x=MATS[i];
+    if(String(x.l||'').toLowerCase().indexOf(lk)>=0)push(x);          /* Location ముందు */
+  }
+  for(i=0;i<MATS.length;i++){
+    x=MATS[i];
+    if((String(x.m||'')+' '+String(x.c||'')).toLowerCase().indexOf(lk)>=0)push(x);
+  }
+  return out;
+}
+function adminPickFromList(p){
+  var x=null;
+  for(var i=0;i<MATS.length;i++)if(String(MATS[i].p)===String(p)){x=MATS[i];break}
+  if(!x)return showToast('Part number not found','error');
+  var box=$('adminMatches');if(box)box.innerHTML='';
+  if($('adminPart'))$('adminPart').value=x.p;
+  adminPickPart(x);
+}
+function adminPickPart(x){
+  if(!x)return;
   adminMat=x;adminImage=null;
   $('apPart').textContent=x.p;$('apName').textContent=x.n;
   $('apMachine').textContent=x.m;$('apLoc').textContent=x.l;
@@ -3282,9 +3337,43 @@ async function adminSaveImage(){
   $('adminSaveBtn').disabled=false;
   if(r&&r.ok&&r.url){
     applyImg(adminMat.p,r.url);adminMat.img=r.url;adminImage=null;
+    if(usr&&r.location){adminMat.l=r.location;applyLoc(adminMat.p,r.location);if($('apLoc'))$('apLoc').textContent=r.location}
     st.className='as success';st.textContent='✓ Saved';showToast('Image saved','success');
   }else{st.className='as error';st.textContent='Upload failed';showToast((r&&r.error)||'Upload failed','error')}
 }
+/* v9.9.8 ▸ Location మాత్రమే సేవ్ — ఫోటో మార్చకుండా. (Materials!Location + Photos!Location) */
+async function adminSaveLocation(){
+  if(!adminOK||!adminMat){showToast('Search a part first','error');return}
+  var loc=$('adminLoc')?$('adminLoc').value.trim():'';
+  var st=$('adminStatus'),btn=$('adminLocBtn');
+  if(btn)btn.disabled=true;
+  if(st){st.style.display='block';st.className='as';st.textContent='Location saving…'}
+  var r=null;
+  try{r=await postSheet({action:'setlocation',adminCode:adminCallCode()||IMAGE_ADMIN,partNumber:adminMat.p,location:loc})}catch(e){}
+  if(btn)btn.disabled=false;
+  if(r&&r.ok){
+    var v=(r.location!=null?r.location:loc);
+    adminMat.l=v;applyLoc(adminMat.p,v);
+    if($('apLoc'))$('apLoc').textContent=v;
+    if(st){st.className='as success';st.textContent='✓ Location saved'}
+    showToast('Location saved · '+v,'success');
+  }else{
+    var msg=(r&&r.error)||'Save failed';
+    if(/unknown action/i.test(msg))msg='Apps Script పాత వెర్షన్ — కొత్త Code.gs paste + Deploy చేయండి';
+    if(st){st.className='as error';st.textContent=msg}
+    showToast(msg,'error');
+  }
+}
+function applyLoc(p,loc){
+  var n=0,i;
+  for(i=0;i<MATS.length;i++)if(MATS[i].p===p){MATS[i].l=loc;n++}
+  if(!n)return;
+  buildIdx();
+  if(_moneyShown>=0){try{playMoney()}catch(e){}}
+  render();
+  try{localStorage.setItem('mvrla_cache',JSON.stringify(MATS))}catch(e){}
+}
+
 async function adminDeleteImage(){
   if(!adminOK||!adminMat){showToast('Search a part first','error');return}
   if(!confirm('Delete image for '+adminMat.p+'?'))return;
@@ -5780,5 +5869,5 @@ otpInitAll();
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a700ede18d2a18f8',t:'MTc5ODI5Njk1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a700ede18d2a18f8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a701419efee97f1f',t:'MTc5ODMwMDM4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a701419efee97f1f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
