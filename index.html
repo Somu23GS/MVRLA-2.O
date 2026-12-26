@@ -117,7 +117,7 @@ button{font-family:inherit}
 .ct-foot{display:flex;align-items:center;gap:11px;margin-top:13px}
 .ct-line{height:1px;width:52px;background:linear-gradient(90deg,var(--accent),transparent);transform-origin:left;transform:scaleX(0);animation:lineDraw .9s var(--decel) 1.55s forwards}
 @keyframes lineDraw{to{transform:scaleX(1)}}
-.ct-sub{font-size:11.5px;font-weight:500;color:rgba(244,241,234,.5);opacity:0;transform:translateX(-6px);animation:subIn .7s var(--decel) 1.8s forwards}
+.ct-sub{font-size:11.5px;font-weight:500;color:rgba(244,241,234,.5);opacity:1;transform:none}
 @keyframes subIn{to{opacity:1;transform:none}}
 
 /* ═══════════ VALUATION BILLBOARD ═══════════ */
@@ -1076,7 +1076,7 @@ body::before{
 .clr:hover{background:linear-gradient(135deg,#FF8A3D,#5AA8FF);color:#0A1524}
 
 /* ── SECTION LABEL + COUNT ── */
-.sec-head{display:flex;align-items:center;gap:11px;margin:16px 4px 9px}
+.sec-head{display:flex;align-items:center;gap:11px;margin:26px 4px 12px}
 .sec-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2))}
 .sec-line:first-child{background:linear-gradient(90deg,rgba(255,138,61,.6),rgba(255,255,255,.2))}
 .sec-label{font-family:var(--serif);font-size:8px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#FFC08A}
@@ -1261,7 +1261,7 @@ body::before{
 .clr:hover{background:linear-gradient(135deg,#FF8A3D,#5AA8FF);color:#0A1524}
 
 /* ── SECTION LABEL + COUNT ── */
-.sec-head{display:flex;align-items:center;gap:11px;margin:16px 4px 9px}
+.sec-head{display:flex;align-items:center;gap:11px;margin:26px 4px 12px}
 .sec-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2))}
 .sec-line:first-child{background:linear-gradient(90deg,rgba(255,138,61,.6),rgba(255,255,255,.2))}
 .sec-label{font-family:var(--serif);font-size:8px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#FFC08A}
@@ -1633,6 +1633,226 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
 .card-photo img{content-visibility:visible}
 .foot{visibility:visible}
 @media(prefers-reduced-motion:reduce){.card{content-visibility:visible}}
+
+/* v9.9 ▸ suggestions dropdown తీసేశాం — టైప్ చేస్తే నేరుగా results cards */
+
+/* ═══════════════════════════════════════════════════════════════
+   v9.4 ▸ ANIMATED OTP — 6 boxes · auto advance · sparks · shake
+   ═══════════════════════════════════════════════════════════════ */
+.otp-wrap{position:relative;margin:4px 0 6px;padding:2px}
+.otp-real{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;background:transparent;
+  caret-color:transparent;color:transparent;font-size:16px;padding:0;z-index:3;letter-spacing:.35em}
+.otp-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;cursor:text;
+  -webkit-user-select:none;user-select:none}
+.otp-cell{position:relative;height:54px;border-radius:15px;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(145deg,#FDFEFF,#EDF2FA);
+  border:1.5px solid rgba(150,168,196,.45);
+  box-shadow:inset 0 1px 0 #fff,0 10px 20px -18px rgba(20,40,70,.6);
+  transition:border-color .18s ease,box-shadow .18s ease,background .2s ease}
+.otp-cell span{position:relative;z-index:2;font-family:var(--mono);font-size:21px;font-weight:700;
+  color:#132038;line-height:1;opacity:0;transform:scale(.4)}
+.otp-cell.filled span{animation:otpPop .42s cubic-bezier(.2,1.5,.4,1) forwards}
+.otp-cell.active{border-color:#FF7A2F;background:#fff;
+  box-shadow:0 0 0 4px rgba(255,122,47,.15),inset 0 1px 0 #fff}
+.otp-cell.active::after{content:'';position:absolute;bottom:8px;width:12px;height:2px;border-radius:2px;
+  background:#FF7A2F;animation:otpCaret 1.05s ease-in-out infinite}
+.otp-wrap.ok .otp-cell{background:linear-gradient(145deg,#FFF7F0,#FFE3CE);
+  border-color:rgba(255,122,47,.75);box-shadow:0 12px 24px -16px rgba(255,106,31,.85),
+  inset 0 1px 0 rgba(255,255,255,.9)}
+.otp-wrap.ok .otp-cell span{color:#A8430B;opacity:1;transform:none;
+  animation:otpWin .5s cubic-bezier(.2,1.4,.4,1) both}
+.otp-wrap.err .otp-cell{border-color:#E0464F;background:#FDF0F1}
+.otp-wrap.err{animation:otpShake .44s cubic-bezier(.36,.07,.19,.97)}
+.otp-fx{position:absolute;inset:0;pointer-events:none;z-index:4}
+.otp-spark{position:absolute;width:5px;height:5px;border-radius:99px;
+  background:radial-gradient(circle,#FFD9A8,#FF7A2F);box-shadow:0 0 8px rgba(255,138,61,.95);
+  animation:otpSpark .62s ease-out forwards}
+@keyframes otpPop{0%{opacity:0;transform:scale(.35) translateY(7px)}60%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes otpWin{0%{transform:scale(1);opacity:1}45%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes otpCaret{0%,100%{opacity:.25;transform:scaleX(.7)}50%{opacity:1;transform:scaleX(1.1)}}
+@keyframes otpShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+@keyframes otpSpark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
+.auth-overlay.auth-dark .otp-cell{background:linear-gradient(145deg,#16273f,#0f1c2e);
+  border-color:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.auth-overlay.auth-dark .otp-cell span{color:#EAF1FF}
+.auth-overlay.auth-dark .otp-cell.active{background:#12203a;border-color:#FF9A55}
+.auth-overlay.auth-dark .otp-wrap.err .otp-cell{background:#3a1a22;border-color:#E0464F}
+.auth-overlay.auth-dark .otp-wrap.ok .otp-cell{background:linear-gradient(145deg,#3a2a1c,#241a12);border-color:rgba(255,154,85,.8)}
+.auth-overlay.auth-dark .otp-wrap.ok .otp-cell span{color:#FFC58C}
+@media(max-width:380px){.otp-cell{height:50px;border-radius:13px}.otp-cell span{font-size:19px}.otp-cells{gap:6px}}
+@media(prefers-reduced-motion:reduce){
+  .otp-cell.filled span,.otp-wrap.ok .otp-cell span,.otp-cell.active::after,.otp-wrap.err{animation:none}
+  .otp-cell.filled span{opacity:1;transform:none}
+  .otp-spark{display:none}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   v9.5 ▸ OTP LOCK — one pin per digit · wrong key · unlocked
+   ═══════════════════════════════════════════════════════════════ */
+.otp-head{text-align:center;margin:2px 0 0}
+.otp-title{font-family:var(--serif);font-size:17px;font-weight:800;letter-spacing:-.01em;color:#132038;
+  transition:color .25s ease}
+.otp-sub{font-size:11px;font-weight:600;color:#7c8aa0;margin-top:3px;letter-spacing:.01em}
+.otp-lock{position:relative;display:grid;place-items:center;margin:6px 0 4px;
+  filter:drop-shadow(0 18px 26px rgba(30,50,90,.16))}
+.otp-lock .lock-svg{width:150px;height:158px;overflow:visible}
+.otp-lock .lock-body{transition:fill .3s ease}
+.otp-lock .shackle{transition:stroke .3s ease}
+.otp-lock .pin{transition:fill .28s ease,transform .28s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;
+  transform-origin:center}
+.otp-lock .pin.on{transform:scale(1.28)}
+.otp-lock .key{transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .3s ease;transform-box:fill-box}
+.otp-lock .glow{opacity:0;transition:opacity .35s ease}
+.otp-lock .ball{transition:all .5s cubic-bezier(.2,1.5,.4,1)}
+/* neutral */
+.otp-lock .pin{fill:#8E9BB3}
+.otp-lock .pin.on{fill:#FF8A3D}
+.otp-lock .dot{fill:rgba(255,255,255,.35);transition:fill .25s ease}
+.otp-lock .dot.on{fill:#fff}
+/* wrong key */
+.otp-lock.err .otp-title{color:#D42A3C}
+.otp-lock.err .lock-body{fill:url(#lkRed)}
+.otp-lock.err .pin.on{fill:#FFD1D6}
+.otp-lock.err .glow{opacity:1}
+.otp-lock.err .lock-svg{animation:lockShake .5s cubic-bezier(.36,.07,.19,.97)}
+.otp-head.err .otp-title{color:#D42A3C}
+.otp-head.err .otp-sub{color:#C2566A}
+/* unlocked */
+.otp-lock.ok .otp-title,.otp-head.ok .otp-title{color:#1E63D6}
+.otp-head.ok .otp-sub{color:#3F79D8}
+.otp-lock.ok .lock-body{fill:url(#lkBlue)}
+.otp-lock.ok .pin.on{fill:#FFFFFF}
+.otp-lock.ok .lock-svg{animation:lockWin .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes lockShake{10%,90%{transform:translateX(-3px)}20%,80%{transform:translateX(5px)}
+  30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+@keyframes lockWin{0%{transform:scale(1)}40%{transform:scale(1.09)}100%{transform:scale(1)}}
+.auth-overlay.auth-dark .otp-title{color:#EAF1FF}
+.auth-overlay.auth-dark .otp-sub{color:#93A6C0}
+.auth-overlay.auth-dark .otp-lock.err .otp-title{color:#FF7A87}
+.auth-overlay.auth-dark .otp-head.ok .otp-title{color:#79B4FF}
+@media(max-width:380px){.otp-lock .lock-svg{width:112px;height:124px}.otp-title{font-size:16px}}
+@media(prefers-reduced-motion:reduce){
+  .otp-lock .lock-svg,.otp-lock .pin,.otp-lock .key{animation:none!important;transition:none!important}
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   v9.6 ▸ COMPACT EMPTY STATE · AUTO-CLOSE · FIRE PER LETTER
+   ═══════════════════════════════════════════════════════════════ */
+/* 1 ▸ చిన్నదిగా — ఇంతకుముందు చాలా పెద్దగా, confuse చేసేలా ఉంది */
+.empty{padding:18px 14px 16px;border-radius:18px}
+.empty-mark{width:36px;height:36px;border-radius:11px;margin:0 auto 8px}
+.empty-mark svg{width:17px;height:17px}
+.empty h3{font-size:14.5px;margin-bottom:3px;letter-spacing:-.01em}
+.empty p{font-size:10.5px;line-height:1.45;max-width:250px}
+.empty .chips-row{margin-top:10px;gap:6px}
+.empty .qchip{padding:5.5px 10px;font-size:8px;letter-spacing:.12em}
+/* 2 ▸ typing మొదలుపెట్టగానే empty card తనంతట తానే మూసుకుపోతుంది */
+body.searching .empty,body.searching .no-match{display:none}
+/* 3 ▸ fire particles v9.7 లో తీసేశాం — typing ఇప్పుడు పూర్తిగా smooth (extra DOM/animation లేదు) */
+
+/* ═══════════ v9.7 MULTI-ADMIN SHEET ═══════════ */
+#admOv{z-index:960}
+.adm-src{font:700 11px/1.45 var(--sans);letter-spacing:0;color:#61748F;background:rgba(14,27,48,.045);
+  border:1px solid rgba(14,27,48,.08);border-radius:11px;padding:8px 10px;margin:0 0 9px}
+.adm-src b{color:#0E1B30}
+.adm-src.on{color:#1B58B8;background:rgba(27,88,184,.07);border-color:rgba(27,88,184,.2)}
+.adm-src.on b{color:#1B58B8}
+.adm-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:15px;
+  background:#fff;border:1px solid rgba(14,27,48,.09);box-shadow:0 6px 16px -14px rgba(7,15,28,.5)}
+.adm-row.own{background:linear-gradient(180deg,#FFF7EE,#FFF2E2);border-color:rgba(255,138,61,.32)}
+.adm-av{width:32px;height:32px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;
+  font:800 13px/1 var(--sans);color:#0E1B30;background:linear-gradient(150deg,#FFC98B,#FF8A3D)}
+.adm-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.adm-n{font:800 13px/1.2 var(--sans);color:#0E1B30;display:flex;align-items:center;gap:6px}
+.adm-n em{font:800 8px/1 var(--mono);font-style:normal;letter-spacing:.09em;padding:3px 5px;border-radius:6px;
+  color:#B24C0C;background:rgba(255,138,61,.16)}
+.adm-c{font:700 10.5px/1 var(--mono);color:#61748F;letter-spacing:.06em}
+.adm-lock{font-size:13px;opacity:.6;flex:0 0 auto}
+.adm-del{flex:0 0 auto;border:1px solid rgba(194,44,57,.28);background:#fff;color:#C22C39;
+  font:800 10px/1 var(--sans);letter-spacing:.06em;padding:8px 10px;border-radius:10px;cursor:pointer}
+.adm-del.sure{background:#C22C39;color:#fff;border-color:#C22C39}
+.adm-add{margin-top:12px;padding:12px;border-radius:16px;background:rgba(27,88,184,.05);
+  border:1px dashed rgba(27,88,184,.28);display:flex;flex-direction:column;gap:8px}
+.adm-add-h{font:800 11px/1 var(--sans);letter-spacing:.1em;color:#1B58B8;text-transform:uppercase}
+.adm-inp{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid rgba(14,27,48,.16);
+  background:#fff;font:600 13px/1.2 var(--sans);color:#0E1B30;outline:none}
+.adm-inp.mono{font-family:var(--mono);letter-spacing:.04em}
+.adm-inp:focus{border-color:#FF8A3D;box-shadow:0 0 0 3px rgba(255,138,61,.16)}
+.adm-save{border:0;border-radius:12px;padding:12px;cursor:pointer;
+  font:800 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(120deg,#FF8A3D,#FF6A1A);box-shadow:0 10px 22px -12px rgba(255,106,26,.9)}
+.adm-save:active{transform:scale(.985)}
+
+/* ═══════════════════════════════════════════════════════════════
+   v9.9 ▸ DRAWING — button + viewer (zoom · rotate · pan)
+   ═══════════════════════════════════════════════════════════════ */
+.dw-btn{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:11px 0 2px;
+  padding:11px 12px;border-radius:15px;cursor:pointer;text-align:left;
+  background:linear-gradient(135deg,#FFF4E8,#FFE7D2);
+  border:1px solid rgba(255,138,61,.45);box-shadow:0 10px 24px -18px rgba(194,84,12,.55);
+  font-family:var(--sans);transition:transform .16s ease,border-color .16s ease}
+.dw-btn:active{transform:scale(.985)}
+.dw-ico{width:30px;height:30px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;
+  background:rgba(255,138,61,.22);color:#C2540C}
+.dw-ico .ico{width:16px;height:16px}
+.dw-tx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.dw-tx b{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#8A3E06}
+.dw-tx em{font-style:normal;font-size:10px;font-weight:600;color:#A9703E;letter-spacing:.03em}
+.dw-go{font-size:18px;color:#C2540C;flex:0 0 auto;opacity:.8}
+#dwOv{position:fixed;inset:0;z-index:980;display:none;flex-direction:column;
+  background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(255,138,61,.16),transparent 60%),rgba(5,11,21,.97);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#dwOv.show{display:flex}
+.dw-top{display:flex;align-items:center;gap:9px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;
+  border-bottom:1px solid rgba(255,255,255,.09);flex:0 0 auto}
+.dw-title{flex:1;min-width:0;font-family:var(--sans);font-size:12px;font-weight:800;color:#EAF1FF;
+  letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dw-title em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;font-weight:700;
+  color:#FFB067;letter-spacing:.05em;margin-top:2px}
+.dw-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.dw-tool{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;cursor:pointer;
+  color:#DCE7F5;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  font:800 15px/1 var(--sans);padding:0}
+.dw-tool:active{transform:scale(.94)}
+.dw-tool.x{background:rgba(194,44,57,.22);border-color:rgba(194,44,57,.5);color:#FFC9CE}
+.dw-stage{flex:1;display:grid;place-items:center;overflow:hidden;position:relative;touch-action:none}
+.dw-stage img{max-width:100%;max-height:100%;display:block;transform-origin:center;
+  transition:transform .16s ease;user-select:none;-webkit-user-drag:none;background:#fff}
+.dw-stage iframe{width:100%;height:100%;border:0;background:#fff}
+.dw-load{position:absolute;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.16em;
+  text-transform:uppercase;color:#8DA4C2}
+.dw-bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(255,255,255,.09);flex:0 0 auto;font-family:var(--sans);font-size:10px;
+  font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A8CA6}
+.dw-hint{flex:1;text-align:center}
+
+/* admin — drawing attach */
+.a-dw{border-radius:14px;border:1px dashed rgba(27,88,184,.32);background:rgba(27,88,184,.045);
+  padding:10px;margin:10px 0 4px}
+.a-dw-h{font:800 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#1B58B8;margin-bottom:8px}
+.a-dw .inp{margin:0 0 8px}
+
+/* ═══ v9.9.2 ▸ search ↔ results మధ్య స్పష్టమైన జాగా ═══ */
+.search-wrap{margin-bottom:6px}
+#countRow{margin:2px 4px 12px}
+#results{padding-top:2px;scroll-margin-top:16px}
+.nm-clear{margin-top:12px;border:1px solid rgba(255,138,61,.45);background:rgba(255,138,61,.14);
+  color:#FFD9B8;border-radius:10px;padding:9px 16px;cursor:pointer;
+  font-family:var(--sans);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.nm-clear:active{transform:scale(.97)}
+
+/* ═══ v9.9.3 ▸ part details — Share bill + Close ═══ */
+.d-acts{display:flex;gap:9px;margin-top:12px}
+.d-act{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:none;border-radius:999px;padding:14px 12px;cursor:pointer;
+  font-family:var(--sans);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:#3B4B63;background:#EEF3FA;border:1px solid rgba(14,27,48,.1);
+  transition:transform .16s ease,filter .16s ease}
+.d-act:active{transform:scale(.975)}
+.d-act svg{width:16px;height:16px;flex:0 0 auto}
+.d-act.wa{flex:1.35;color:#0E4B2E;background:linear-gradient(135deg,#DDF6E6,#BFEFD3);border-color:rgba(20,120,70,.28)}
+.d-act.wa svg{color:#128C4A}
 </style>
 </head>
 <body>
@@ -1686,6 +1906,11 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
         <span class="set-tx"><span class="set-t">Admin dashboard</span><span class="set-s">Photos, location, users</span></span>
         <span class="set-go">›</span>
       </button>
+      <button class="set-row" onclick="closeSet();setTimeout(openAdmins,140)">
+        <span class="set-ico or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="set-tx"><span class="set-t">Admins</span><span class="set-s" id="setAdmSub">Add another person's admin access</span></span>
+        <span class="set-go">›</span>
+      </button>
       <button class="set-row danger" onclick="closeSet();clearAdminFlag();syncAdminUI();showToast('🔒 Admin locked — settings hidden','info')">
         <span class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
         <span class="set-tx"><span class="set-t">Lock admin</span><span class="set-s">Hides settings until ID is entered again</span></span>
@@ -1693,6 +1918,30 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
       </button>
     </div>
     <div class="set-note">🔒 Settings, QR, export and toggles are <b>admin only</b>. Normal users see just the Admin login button — nothing else.</div>
+  </div>
+</div>
+
+<!-- ══ v9.7 MULTI-ADMIN ══ -->
+<div id="admOv" class="set-ov" onclick="if(event.target===this)closeAdmins()">
+  <div class="set-sheet" role="dialog" aria-modal="true" aria-label="Admins">
+    <div class="set-grab"></div>
+    <div class="set-head">
+      <div class="set-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div>
+        <div class="set-title">Admins</div>
+        <div class="set-sub">Logged in as <b id="admWho">Admin</b> · <b id="admCount">1</b> admin</div>
+      </div>
+      <button class="set-x" onclick="closeAdmins()" aria-label="Close">×</button>
+    </div>
+    <div class="adm-src" id="admSrc"></div>
+    <div class="set-list" id="admList"></div>
+    <div class="adm-add">
+      <div class="adm-add-h">New admin</div>
+      <input id="admName" class="adm-inp" placeholder="Name — e.g. Ravi Kumar" autocomplete="off" maxlength="24">
+      <input id="admCode" class="adm-inp mono" placeholder="Access code — 4 to 24 letters/numbers" autocomplete="off" maxlength="24">
+      <button class="adm-save" onclick="addAdmin()">Add admin access</button>
+    </div>
+    <div class="set-note">🔒 Owner code always works. A new admin logs in with their own code and gets the same settings, QR, photos and lens. Tap <b>Remove</b> twice to revoke.</div>
   </div>
 </div>
 
@@ -1712,6 +1961,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
     </div>
   </div>
 </div>
+
 
 
 <!-- ══ INSTALL APP (web install — mobile & laptop) ══ -->
@@ -1818,10 +2068,15 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
         <button type="button" class="eye" onclick="pwEye('suPass',this)" aria-label="Show / hide password" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
       </div>
       <div id="suOtpBox" style="display:none">
-        <label class="fl">Enter OTP sent to your email</label>
-        <div class="inp-wrap">
-          <svg class="inp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14M5 15h14M10 3L8 21M16 3l-2 18"/></svg>
-          <input id="suOtp" class="inp has-ico mono" inputmode="numeric" maxlength="6" placeholder="••••••">
+        <div class="otp-head" id="suOtpHead">
+          <div class="otp-title" id="suOtpTitle">Enter the code</div>
+          <div class="otp-sub" id="suOtpSub">Sent to your email</div>
+        </div>
+        <div class="otp-lock" data-lock="suOtp"></div>
+        <div class="otp-wrap" id="suOtpWrap">
+          <input id="suOtp" class="otp-real" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="6 digit OTP">
+          <div class="otp-cells" data-otp="suOtp"></div>
+          <div class="otp-fx" aria-hidden="true"></div>
         </div>
       </div>
       <button class="btn primary pro-btn" id="suBtn" type="submit">Send OTP to Email</button>
@@ -1835,10 +2090,15 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
         <input id="fgEmail" class="inp has-ico" type="email" autocomplete="email" placeholder="you@gmail.com">
       </div>
       <div id="fgOtpBox" style="display:none">
-        <label class="fl">Enter OTP</label>
-        <div class="inp-wrap">
-          <svg class="inp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14M5 15h14M10 3L8 21M16 3l-2 18"/></svg>
-          <input id="fgOtp" class="inp has-ico mono" inputmode="numeric" maxlength="6" placeholder="••••••">
+        <div class="otp-head" id="fgOtpHead">
+          <div class="otp-title" id="fgOtpTitle">Enter the code</div>
+          <div class="otp-sub" id="fgOtpSub">Sent to your email</div>
+        </div>
+        <div class="otp-lock" data-lock="fgOtp"></div>
+        <div class="otp-wrap" id="fgOtpWrap">
+          <input id="fgOtp" class="otp-real" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="6 digit OTP">
+          <div class="otp-cells" data-otp="fgOtp"></div>
+          <div class="otp-fx" aria-hidden="true"></div>
         </div>
         <label class="fl">New Password</label>
         <div class="inp-wrap">
@@ -1863,6 +2123,27 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
     <img id="fsImg" src="" alt="" referrerpolicy="no-referrer" decoding="async" onload="fsLoaded(this)">
   </div>
   <div class="fs-bottom"><span>Pinch to zoom</span><span>Tap to close</span></div>
+</div>
+
+<div id="dwOv" aria-hidden="true">
+  <div class="dw-top">
+    <div class="dw-title" id="dwTitle">Drawing<em id="dwPart"></em></div>
+    <div class="dw-tools">
+      <button class="dw-tool" onclick="dwRotate(-90)" aria-label="Rotate left">↺</button>
+      <button class="dw-tool" onclick="dwRotate(90)" aria-label="Rotate right">↻</button>
+      <button class="dw-tool" onclick="dwZoomBy(0.25)" aria-label="Zoom in">+</button>
+      <button class="dw-tool" onclick="dwZoomBy(-0.25)" aria-label="Zoom out">−</button>
+      <button class="dw-tool x" onclick="closeDrawing()" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div class="dw-stage" id="dwStage">
+    <span class="dw-load" id="dwLoad">Loading…</span>
+  </div>
+  <div class="dw-bar">
+    <button class="dw-tool" onclick="dwReset()" aria-label="Reset">⟲</button>
+    <span class="dw-hint" id="dwHint">Pinch / scroll to zoom · drag to move · ↻ rotate</span>
+    <button class="dw-tool" onclick="dwOpenDrive()" aria-label="Open in Drive">⤢</button>
+  </div>
 </div>
 
 <div id="bg" class="bg" onclick="closeDrawer()"></div>
@@ -1910,6 +2191,19 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
       <button class="btn primary" id="adminSaveBtn" onclick="adminSaveImage()">Save Image</button>
       <button class="btn danger" onclick="adminDeleteImage()">Delete Image</button>
       <div id="adminStatus" class="as" style="display:none"></div>
+
+      <div class="a-dw">
+        <div class="a-dw-h">📐 Drawing (optional)</div>
+        <input id="adminDwUrl" class="inp" placeholder="Drive link — fills in automatically after upload" autocomplete="off">
+        <div class="a-grid">
+          <label class="btn sec" style="margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">
+            <input type="file" accept="image/*,application/pdf,.pdf,.dwg,.dxf" style="display:none" onchange="adminPickDrawing(this)">Upload file
+          </label>
+          <button class="btn sec" style="margin:0" onclick="adminSaveDrawingLink()">Save link</button>
+        </div>
+        <button class="btn danger" style="margin-top:8px" onclick="adminClearDrawing()">Remove drawing</button>
+        <div id="dwStatus" class="as" style="display:none"></div>
+      </div>
     </div>
     <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:6px">
       <p class="a-sub">User Management</p>
@@ -1925,7 +2219,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
     <div>
       <div class="brand-mark"><span class="live-dot"></span>MVRLA·AI</div>
       <div class="brand-title">Amara Raja</div>
-      <div class="brand-sub"><a class="__cf_email__" data-cfemail="b9cad6d4cc97caca8e8df9ded4d8d0d597dad6d4"></a></div>
+      <div class="brand-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c9baa6a4bce7babafefd89aea4a8a0a5e7aaa6a4">[email&#160;protected]</a></div>
     </div>
     <div class="hdr-right">
       <div class="hdr-btns">
@@ -1964,7 +2258,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
     </h1>
     <div class="ct-foot">
       <span class="ct-line"></span>
-      <span class="ct-sub"><a  class="__cf_email__" data-cfemail="43302c2e366d3030747703242e222a2f6d202c2e"></a></span>
+      <span class="ct-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1d6e727068336e6e2a295d7a707c7471337e7270">[email&#160;protected]</a></span>
     </div>
   </div>
 
@@ -2005,7 +2299,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
   <div class="sec-head"><span class="sec-line"></span><span class="sec-label">Catalog</span><span class="sec-line"></span></div>
   <div id="countRow" class="count"></div>
   <section id="results" class="list"><div class="skel"></div><div class="skel"></div></section>
-  <div class="foot"><span class="copyright">© 2026 SOMU SS74 · <a href=  data-cfemail="d4a7bbb9a1faa7a7e3e094b3b9b5bdb8fab7bbb9"></a> · All Rights Reserved</span></div>
+  <div class="foot"><span class="copyright">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="25564a48500b56561211654248444c490b464a48">[email&#160;protected]</a> · All Rights Reserved</span></div>
 
   <!-- 📸 Material Lens — floating camera button -->
   <button id="lensFab" class="lens-fab pill" onclick="openLens()" title="Material Lens — photo తీసి part కనుగొనండి" aria-label="Material Lens">
@@ -2054,7 +2348,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
     <button class="lbtn sec" onclick="lensRetake()">↺ Retake</button>
     <button class="lbtn go" onclick="findLensMatches()">🔎 Find Matching Part</button>
   </div>
-  <div class="lens-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5e2d31332b702d2d696a1e39333f3732703d3133">[email&#160;protected]</a> · All Rights Reserved</div>
+  <div class="lens-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4e3d21233b603d3d797a0e29232f2722602d2123">[email&#160;protected]</a> · All Rights Reserved</div>
 </div>
 
 <!-- ══ 📸 MATERIAL LENS v5.6 — side-by-side visual comparison results ══ -->
@@ -2101,7 +2395,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
         <button class="cmp-btn sec" onclick="lensCloseCompare()">← Back</button>
         <button class="cmp-btn go" onclick="lensConfirmCompare()">Confirm &amp; Open Part ✓</button>
       </div>
-      <div class="cmp-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d2a1bdbfa7fca1a1e5e692b5bfb3bbbefcb1bdbf">[email&#160;protected]</a> · All Rights Reserved</div>
+      <div class="cmp-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ff8c90928ad18c8cc8cbbf98929e9693d19c9092">[email&#160;protected]</a> · All Rights Reserved</div>
     </div>
   </div>
 </div>
@@ -2110,7 +2404,7 @@ body.has-lens .ins-bar{bottom:calc(88px + env(safe-area-inset-bottom))}
 /* ═══════════════ CONFIG ═══════════════ */
 var APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxhny5JQ7M60uT7PhZ2q_Yd0GKZ3uBGBiAnDnr8_TYKW0gyVQ5Bg5RbOU1doDSAlj5Q/exec';
 var IMAGE_ADMIN='100561611';
-var APP_VERSION='9.2';
+var APP_VERSION='9.9.4';
 var AUTO_SYNC=5*60*1000;
 var SUGGESTIONS=['Bearing','Sensor','Pneumatic','Belt','Lubricant'];
 
@@ -2156,7 +2450,10 @@ function norm(m){
     pr:pick(m,['pr','Price','Unit_Price','Rate','Value','Cost']),
     c:String(pick(m,['c','Category','Group','Material_Group','Item_Category','Type'])||''),
     img:String(pick(m,['img','Reference_Image','Image','Image_URL','ImageURL','image_url','Photo','Photo_URL',
-      'Picture','Picture_URL','Material_Image','Drive_Link','DriveLink','drive_url','Image_Link','Thumbnail'])||'')
+      'Picture','Picture_URL','Material_Image','Drive_Link','DriveLink','drive_url','Image_Link','Thumbnail'])||''),
+    /* v9.9 ▸ డ్రాయింగ్ — Sheet లో Drawing_URL (లేదా పోలిన పేరుతో) ఉంటే */
+    dw:String(pick(m,['dw','Drawing_URL','DrawingURL','Drawing_Url','drawing_url','Drawing_Link','DrawingLink',
+      'Drawing','Drawing_File','Drawing_Path','GA_Drawing','DRAWING_URL'])||'')
   };
 }
 /* Extract a Drive file ID from any accepted input shape. */
@@ -2224,12 +2521,55 @@ function imgFallback(img){
 }
 function markLoaded(img){if(img)img.classList.add('loaded')}
 
+/* ═══════════════════════════════════════════════════════════════
+   v9.7 ▸ DUPLICATE ROWS MERGE — ఒకే part number ఉన్న rows అన్నీ
+   ఒక్క row గా కలుస్తాయి (qty మొత్తం కలుపుతుంది). Suggestions లో,
+   results లో ఇక ఒకే part 3 సార్లు కనిపించదు.
+   ═══════════════════════════════════════════════════════════════ */
+function mergeMats(list){
+  var out=[],map={},i,x,k;
+  for(i=0;i<list.length;i++){
+    x=list[i];
+    k=String(x.p||'').trim().toUpperCase();
+    if(!k){out.push(x);continue}                    /* part number లేని rows వేరేగా ఉంటాయి */
+    var m=map[k];
+    if(!m){
+      map[k]={p:x.p,n:x.n,m:x.m,l:x.l,q:0,pr:0,c:x.c,img:x.img,dw:x.dw,_pv:0,_dups:1};
+      m=map[k];out.push(m);
+    }else{
+      m._dups++;
+      if(!m.n&&x.n)m.n=x.n;
+      if(!m.m&&x.m)m.m=x.m;
+      if(!m.l&&x.l)m.l=x.l;
+      if(!m.c&&x.c)m.c=x.c;
+      if(!m.img&&x.img)m.img=x.img;                /* photo ఉన్న row ను నిలబెట్టుకో */
+      if(!m.dw&&x.dw)m.dw=x.dw;                    /* drawing ఉన్న row */
+    }
+    var q=num(x.q),pr=num(x.pr);
+    m.q+=q;
+    if(q>0){m._pv+=pr*q}                            /* qty తో weight చేసిన సగటు ధర */
+  }
+  for(i=0;i<out.length;i++){
+    var r=out[i];
+    if(r._dups===undefined)continue;
+    r.pr=r._pv>0?(r._pv/r.q):0;
+    if(!r.pr){                                      /* qty 0 ఉన్నప్పుడు మొదటి ధర */
+      r.pr=0;
+      var kk=String(r.p||'').toUpperCase();
+      for(var j=0;j<list.length;j++){if(String(list[j].p||'').toUpperCase()===kk){r.pr=num(list[j].pr);break}}
+    }
+    r.pr=Math.round(r.pr*100)/100;
+    r.q=Math.round(r.q*1000)/1000;
+    delete r._pv;delete r._dups;
+  }
+  return out;
+}
 /* ═══════════════ INDEX ═══════════════ */
 function buildIdx(){
   _idx=[];_byPart={};_dataVer++;_renderSig='';
   for(var i=0;i<MATS.length;i++){
     var x=MATS[i];
-    var o={p:x.p,n:x.n,m:x.m,l:x.l,q:x.q,pr:x.pr,c:x.c,img:x.img,
+    var o={p:x.p,n:x.n,m:x.m,l:x.l,q:x.q,pr:x.pr,c:x.c,img:x.img,dw:x.dw,
       pL:x.p.toLowerCase(),nL:x.n.toLowerCase(),mL:x.m.toLowerCase(),lL:x.l.toLowerCase(),cL:x.c.toLowerCase(),
       qty:num(x.q),price:num(x.pr),cats:x.c||'Uncategorized'};
     o.value=o.qty*o.price;
@@ -2375,10 +2715,29 @@ function paintStats(){
 /* ═══════════════ SEARCH + RENDER ═══════════════ */
 var searchInput=$('searchInput'),resultsEl=$('results'),countEl=$('countRow'),clrBtn=$('clearBtn');
 searchInput.addEventListener('input',function(){
-  clearTimeout(_deb);_deb=setTimeout(function(){_sel=-1;render()},55);
+  var v=searchInput.value;
+  _lastQ=v;
+  setSearching(true);
+  /* v9.9.1 ▸ టైప్ మొదలుపెట్టగానే — పాత part details తెరిచి ఉంటే మూసేయి
+     (టైపింగ్ సమయంలో matching results మాత్రమే కనిపించాలి) */
+  if($('drawer')&&$('drawer').classList.contains('show'))closeDrawer();
+  if($('bg')&&$('bg').classList.contains('show')&&!$('fsOverlay').classList.contains('show'))$('bg').classList.remove('show');
+  clearTimeout(_deb);_deb=setTimeout(function(){_sel=-1;render();updateSug()},55);
 });
-function clearSearch(){searchInput.value='';_sel=-1;render();searchInput.focus()}
-function setQuery(s){searchInput.value=s;_sel=-1;render();searchInput.focus()}
+searchInput.addEventListener('focus',function(){
+  setSearching(true);
+  updateSug();
+});
+searchInput.addEventListener('blur',function(){
+  setTimeout(function(){
+    if(!searchInput.value.trim())setSearching(false);
+  },160);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!searchInput.value.trim())setSearching(false);
+});
+function clearSearch(){searchInput.value='';_lastQ='';_sel=-1;render();hideSug();setSearching(true);searchInput.focus()}
+function setQuery(s){searchInput.value=s;_lastQ=s;_sel=-1;render();hideSug();setSearching(true);searchInput.focus()}
 
 resultsEl.addEventListener('click',function(e){
   var photo=e.target.closest('.card-photo.has-img');
@@ -2426,18 +2785,15 @@ function renderNow(){
     if(_renderSig==='empty|'+_dataVer)return;
     _renderSig='empty|'+_dataVer;
     countEl.innerHTML='';
-    var eh='<div class="empty"><div class="empty-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Search Catalog</h3><p>Type a part number, description, machine or location to retrieve inventory records.</p><div class="chips-row">';
-    for(var i=0;i<SUGGESTIONS.length;i++)eh+='<button class="qchip" data-s="'+SUGGESTIONS[i]+'">'+SUGGESTIONS[i]+'</button>';
-    resultsEl.innerHTML=eh+'</div></div>';return;
+    /* v9.9.2 ▸ "Search Catalog" card + chips తీసేశాం — ఖాళీగా జాగా మాత్రమే */
+    resultsEl.innerHTML='';return;
   }
   var sig='q|'+q+'|'+rows.length+'|'+_dataVer;
   if(sig===_renderSig)return;
   _renderSig=sig;
   countEl.innerHTML='<span>'+rows.length+' result'+(rows.length===1?'':'s')+'</span><span>·</span><span>for "<b>'+esc(q)+'</b>"</span>';
   if(!rows.length){
-    var nh='<div class="no-match"><div class="nm-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 8l6 6"/><path d="M14 8l-6 6"/></svg></div><h3>No material found</h3><div class="nm-query">⌕ '+esc(q)+'</div><p>No part number, item name, machine or location matches your search.</p><div class="chips-row">';
-    for(var j=0;j<SUGGESTIONS.length;j++)nh+='<button class="qchip" data-s="'+SUGGESTIONS[j]+'">'+SUGGESTIONS[j]+'</button>';
-    nh+='<button class="qchip" data-s=" ">Clear</button></div></div>';
+    var nh='<div class="no-match"><div class="nm-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 8l6 6"/><path d="M14 8l-6 6"/></svg></div><h3>No material found</h3><div class="nm-query">⌕ '+esc(q)+'</div><p>No part number, item name, machine or location matches your search.</p><button class="nm-clear" onclick="clearSearch()">Clear search</button></div>';
     resultsEl.innerHTML=nh;return;
   }
   var html='',shown=rows.length>60?60:rows.length;
@@ -2493,6 +2849,10 @@ function openDetail(i){
     +(pvList?'<img src="'+esc(driveSrc(x.img,800))+'" data-srcs="'+esc(pvList)+'" data-i="0" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="markLoaded(this);this.parentNode.classList.add(\'has-loaded\')" onerror="imgFallback(this)">':'')
     +(fsList?'<div class="zoom-hint">Tap to zoom</div>':'')+'</div>'
     +stockPanel(x)
+    +(x.dw?'<button class="dw-btn" onclick="openDrawing('+x._i+')" aria-label="Open drawing">'
+        +'<span class="dw-ico">'+ic('doc')+'</span>'
+        +'<span class="dw-tx"><b>Drawing</b><em>available — tap to open</em></span>'
+        +'<span class="dw-go">›</span></button>':'')
     +'<div class="d-table">'
     +'<div class="d-row"><span class="dk">'+ic('hash')+'Part Number</span><span class="dv mono">'+esc(x.p)+'</span></div>'
     +'<div class="d-row"><span class="dk">'+ic('doc')+'Description</span><span class="dv">'+esc(x.n)+'</span></div>'
@@ -2503,7 +2863,14 @@ function openDetail(i){
     +'<div class="d-row"><span class="dk">'+ic('stack')+'Cost Breakup</span><span class="dv mono">'+x.qty+' × '+priceFmt(x.pr)+' = '+(x.value>0?'₹'+x.value.toLocaleString('en-IN'):'—')+'</span></div>'
     +'<div class="d-row"><span class="dk">'+ic('coins')+'Total Stock Cost</span><span class="dv hero">'+(x.value>0?'₹'+x.value.toLocaleString('en-IN'):'—')+'</span></div>'
     +'<div class="d-row"><span class="dk">'+ic(catIcon(x.cats,x.n))+'Category</span><span class="dv">'+esc(x.cats)+'</span></div>'
-    +'</div><button class="btn primary" onclick="closeDrawer()">Close</button>';
+    +'</div>'
+    +'<div class="d-acts">'
+    +'<button class="d-act wa" onclick="shareBill('+x._i+')" aria-label="Share photo on WhatsApp">'
+      +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.8A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.8 8.6c.3 2.6 2 4.3 4.6 4.6"/></svg>'
+      +'<span>Share photo</span></button>'
+    +'<button class="d-act" onclick="closeDrawer()">Close</button>'
+    +'</div>';
+  _curIdx=i;
   markSel(x._i);
   var dimg=$('drawerBody').querySelector('.d-img');
   if(dimg&&dimg.dataset.full)dimg.onclick=function(){openFs(dimg.dataset.full,dimg.dataset.name)};
@@ -2552,6 +2919,248 @@ function closeFs(){
   var ld=$('fsLoad');if(ld)ld.style.display='none';
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   v9.7 ▸ MULTI-ADMIN — ఒక్కరే కాదు, ఇంకా ఎంతమందినైనా admin గా
+   చేర్చవచ్చు. Owner code ఎప్పుడూ పని చేస్తుంది.
+   ═══════════════════════════════════════════════════════════════ */
+var ADMIN_MASTER=IMAGE_ADMIN;
+var _admSure=-1,_admSureT=0;
+function adminRoster(){
+  try{var a=JSON.parse(localStorage.getItem('mvrla_admins')||'[]');
+    return Array.isArray(a)?a.filter(function(x){return x&&x.n&&x.c}):[]}catch(e){return[]}
+}
+function saveAdminRoster(a){try{localStorage.setItem('mvrla_admins',JSON.stringify(a||[]))}catch(e){}}
+/* ═══ v9.8 ▸ ADMIN LIST = Google Sheet (అన్ని devices కి ఒకటే) ═══
+   Sheet reply ఇచ్చినప్పుడు అదే నిజం; network లేకపోతే చివరిగా
+   వచ్చిన list (localStorage cache) తో పని చేస్తుంది. */
+var _admSrc='device',_admBusy=false;
+function adminCallCode(){try{return localStorage.getItem('mvrla_admin_code')||''}catch(e){return ''}}
+function setAdminCallCode(c){try{localStorage.setItem('mvrla_admin_code',c||'')}catch(e){}}
+function admFromServer(list){
+  var out=[];
+  for(var i=0;i<(list||[]).length;i++){
+    var x=list[i];if(!x||!x.c)continue;
+    out.push({n:String(x.n||'Admin'),c:String(x.c),t:x.t||'',master:!!x.master});
+  }
+  return out;
+}
+/* server list ను తెచ్చి cache చేయి — ఏ device నుంచి చూసినా ఒకటే */
+async function refreshAdmins(){
+  var code=adminCallCode();if(!code)return false;
+  var r=await postSheet({action:'listadmins',adminCode:code});
+  if(r&&r.ok&&Array.isArray(r.admins)){
+    var list=admFromServer(r.admins).filter(function(a){return !a.master});
+    saveAdminRoster(list);_admSrc='sheet';
+    return true;
+  }
+  if(r&&r._off)_admSrc='device';
+  return false;
+}
+function adminAll(){
+  var l=[{n:'Owner',c:ADMIN_MASTER,master:true}],r=adminRoster();
+  for(var i=0;i<r.length;i++)l.push({n:r[i].n,c:r[i].c,t:r[i].t});
+  return l;
+}
+function adminMatch(code){
+  code=String(code||'').trim();
+  if(!code)return null;
+  if(code===ADMIN_MASTER)return {n:'Owner',c:code,master:true};
+  var r=adminRoster();
+  for(var i=0;i<r.length;i++)if(String(r[i].c)===code)return {n:r[i].n,c:r[i].c};
+  return null;
+}
+function curAdminName(){try{return localStorage.getItem('mvrla_admin_name')||'Admin'}catch(e){return 'Admin'}}
+function maskCode(c){c=String(c||'');return c.length>2?'••••'+c.slice(-2):'••'+c}
+function openAdmins(){
+  if(!requireAdmin())return;
+  paintAdmins();
+  var o=$('admOv');if(o)o.classList.add('show');
+  /* sheet ఉంటే అక్కడి list చూపిస్తాం — వేరే ఫోన్ లో add చేసినవాళ్ళు కూడా కనిపిస్తారు */
+  refreshAdmins().then(function(hit){if(hit)paintAdmins()});
+}
+function closeAdmins(){var o=$('admOv');if(o)o.classList.remove('show');_admSure=-1}
+function paintAdmins(){
+  var l=adminAll(),me=curAdminName(),h='';
+  for(var i=0;i<l.length;i++){
+    var a=l[i];
+    h+='<div class="adm-row'+(i===0?' own':'')+'">'
+      +'<span class="adm-av">'+esc((a.n||'A').slice(0,1).toUpperCase())+'</span>'
+      +'<span class="adm-tx"><span class="adm-n">'+esc(a.n)
+      +  (a.master?' <em>OWNER</em>':(a.n===me?' <em>YOU</em>':''))+'</span>'
+      +  '<span class="adm-c mono">'+esc(maskCode(a.c))+'</span></span>'
+      +(a.master?'<span class="adm-lock">🔒</span>'
+        :'<button class="adm-del'+(_admSure===i?' sure':'')+'" onclick="removeAdmin('+i+')">'
+          +(_admSure===i?'Sure?':'Remove')+'</button>')
+      +'</div>';
+  }
+  var box=$('admList');if(box)box.innerHTML=h;
+  var cnt=$('admCount');if(cnt)cnt.textContent=l.length;
+  var who=$('admWho');if(who)who.textContent=me;
+  var src=$('admSrc');
+  if(src){
+    var on=_admSrc==='sheet';
+    src.innerHTML=on
+      ? '☁ Synced with <b>Google Sheet</b> — same admin list on every phone'
+      : '📱 Saved on <b>this device</b> — connect the Sheet to share across phones';
+    src.className='adm-src'+(on?' on':'');
+  }
+}
+var _admErr={'code exists':'ఈ code ఇప్పటికే ఉంది','name required':'Name కావాలి (కనీసం 2 అక్షరాలు)',
+  'code 4-24 letters/numbers':'Access code: 4–24 letters / numbers','not admin':'మీకు admin access లేదు',
+  'not found':'ఆ admin కనిపించలేదు','owner cannot be removed':'Owner ను తీసేయలేరు'};
+async function addAdmin(){
+  if(_admBusy)return;
+  var n=($('admName').value||'').trim(),c=($('admCode').value||'').trim();
+  if(n.length<2){showToast(_admErr['name required'],'error');return}
+  if(!/^[A-Za-z0-9]{4,24}$/.test(c)){showToast(_admErr['code 4-24 letters/numbers'],'error');return}
+  if(adminMatch(c)){showToast(_admErr['code exists'],'error');return}
+  var btn=document.querySelector('.adm-save'),lab=btn?btn.textContent:'';
+  if(btn){btn.disabled=true;btn.textContent='Saving…'}
+  _admBusy=true;
+  var r=null;
+  try{r=await postSheet({action:'addadmin',adminCode:adminCallCode(),name:n,code:c})}catch(e){}
+  _admBusy=false;
+  if(btn){btn.disabled=false;btn.textContent=lab}
+  if(r&&r.ok){
+    saveAdminRoster(admFromServer(r.admins).filter(function(a){return !a.master}));
+    _admSrc='sheet';
+    $('admName').value='';$('admCode').value='';_admSure=-1;paintAdmins();
+    showToast('✅ '+n+' కి admin access ఇచ్చారు (Sheet)','success');return;
+  }
+  if(r&&!r._off&&r.error==='code exists'){          /* sheet లో ఆ code ఉంది → నిజంగా ఆపు */
+    paintAdmins();
+    showToast(_admErr['code exists'],'error');return;
+  }
+  /* offline → ఈ device లో save (తర్వాత Sheet తో కలుస్తుంది) */
+  var a=adminRoster();a.push({n:n.slice(0,24),c:c,t:Date.now()});saveAdminRoster(a);
+  _admSrc='device';
+  $('admName').value='';$('admCode').value='';_admSure=-1;paintAdmins();
+  showToast(r&&!r._off
+    ? '✅ '+n+' — ఈ device లో save అయింది (Sheet confirm కాలేదు)'
+    : '✅ '+n+' కి access ఇచ్చారు · offline — ఈ device లో save అయింది','success');
+}
+async function removeAdmin(i){
+  if(_admSure!==i){_admSure=i;paintAdmins();clearTimeout(_admSureT);
+    _admSureT=setTimeout(function(){_admSure=-1;try{paintAdmins()}catch(e){}},3200);return}
+  var l=adminAll(),rec=l[i];if(!rec||rec.master)return;
+  _admSure=-1;
+  var r=null;
+  try{r=await postSheet({action:'removeadmin',adminCode:adminCallCode(),code:rec.c})}catch(e){}
+  if(r&&r.ok){saveAdminRoster(admFromServer(r.admins).filter(function(a){return !a.master}));_admSrc='sheet'}
+  else{
+    var a=adminRoster();
+    for(var k=0;k<a.length;k++)if(String(a[k].c)===String(rec.c)){a.splice(k,1);break}
+    saveAdminRoster(a);
+  }
+  paintAdmins();
+  showToast('🗑 '+rec.n+' access తీసేశారు','info');
+}
+/* ═══════════════════════════════════════════════════════════════
+   v9.9 ▸ DRAWING VIEWER — zoom · rotate · pan (app లోనే తెరుచుకుంటుంది)
+   ═══════════════════════════════════════════════════════════════ */
+var _dw={z:1,r:0,x:0,y:0,url:'',part:'',dragging:false,px:0,py:0,pinch:0};
+function dwIsPdf(u){
+  u=String(u||'');
+  if(/\.pdf(\?|#|$)/i.test(u))return true;
+  if(/[?&]type=pdf/i.test(u))return true;
+  return false;
+}
+function dwViewUrl(u){
+  u=String(u||'').trim();
+  if(!u)return '';
+  var id=driveId(u);
+  if(!id)return u;
+  return dwIsPdf(u)
+    ? 'https://drive.google.com/file/d/'+id+'/preview'
+    : 'https://drive.google.com/thumbnail?id='+id+'&sz=w1600';
+}
+function dwOpenUrl(u){
+  var id=driveId(u);
+  return id?('https://drive.google.com/file/d/'+id+'/view'):u;
+}
+function openDrawing(i){
+  var x=_idx[i];if(!x||!x.dw)return;
+  _dw={z:1,r:0,x:0,y:0,url:x.dw,part:x.p,dragging:false,px:0,py:0,pinch:0};
+  $('dwPart').textContent=x.p||'';
+  $('dwTitle').firstChild.nodeValue='Drawing';
+  var stage=$('dwStage'),ld=$('dwLoad');
+  stage.querySelectorAll('img,iframe').forEach(function(n){n.remove()});
+  ld.style.display='';ld.textContent='Loading…';
+  var url=dwViewUrl(x.dw),hint=$('dwHint');
+  if(dwIsPdf(x.dw)){
+    var f=document.createElement('iframe');
+    f.src=url;f.title='Drawing';f.setAttribute('loading','eager');
+    stage.appendChild(f);
+    ld.style.display='none';
+    hint.textContent='PDF drawing · ⤢ opens in Drive';
+    $('dwOv').setAttribute('aria-hidden','false');
+  }else{
+    var im=new Image();
+    im.alt='Drawing';im.referrerPolicy='no-referrer';im.decoding='async';
+    im.onload=function(){ld.style.display='none';dwApply()};
+    im.onerror=function(){ld.style.display='';ld.textContent='Drawing could not load'};
+    im.src=url;
+    stage.appendChild(im);
+    hint.textContent='Pinch / scroll to zoom · drag to move · ↻ rotate';
+    $('dwOv').setAttribute('aria-hidden','false');
+  }
+  $('dwOv').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeDrawing(){
+  var o=$('dwOv');if(!o)return;
+  o.classList.remove('show');o.setAttribute('aria-hidden','true');
+  var st=$('dwStage');
+  if(st)st.querySelectorAll('img,iframe').forEach(function(n){n.remove()});
+  document.body.style.overflow='';
+  _dw={z:1,r:0,x:0,y:0,url:'',part:'',dragging:false,px:0,py:0,pinch:0};
+}
+function dwApply(){
+  var im=$('dwStage')?$('dwStage').querySelector('img'):null;if(!im)return;
+  im.style.transform='translate('+_dw.x+'px,'+_dw.y+'px) rotate('+_dw.r+'deg) scale('+_dw.z+')';
+}
+function dwZoomBy(d){
+  _dw.z=Math.min(6,Math.max(1,Math.round((_dw.z+d)*100)/100));
+  if(_dw.z===1){_dw.x=0;_dw.y=0}
+  dwApply();
+}
+function dwRotate(d){_dw.r=(_dw.r+d)%360;dwApply()}
+function dwReset(){_dw.z=1;_dw.r=0;_dw.x=0;_dw.y=0;dwApply()}
+function dwOpenDrive(){if(_dw.url)window.open(dwOpenUrl(_dw.url),'_blank','noopener')}
+(function dwGestures(){
+  var stage=document.getElementById('dwStage');if(!stage)return;
+  stage.addEventListener('wheel',function(e){
+    if(!stage.querySelector('img'))return;
+    e.preventDefault();
+    dwZoomBy(e.deltaY<0?0.2:-0.2);
+  },{passive:false});
+  stage.addEventListener('dblclick',function(){_dw.z=_dw.z>1?1:2.4;if(_dw.z===1){_dw.x=0;_dw.y=0}dwApply()});
+  stage.addEventListener('pointerdown',function(e){
+    if(!stage.querySelector('img'))return;
+    _dw.dragging=true;_dw.px=e.clientX;_dw.py=e.clientY;
+    try{stage.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  stage.addEventListener('pointermove',function(e){
+    if(!_dw.dragging)return;
+    _dw.x+=e.clientX-_dw.px;_dw.y+=e.clientY-_dw.py;
+    _dw.px=e.clientX;_dw.py=e.clientY;dwApply();
+  });
+  stage.addEventListener('pointerup',function(){_dw.dragging=false});
+  stage.addEventListener('pointercancel',function(){_dw.dragging=false});
+  stage.addEventListener('touchmove',function(e){
+    if(e.touches.length!==2||!stage.querySelector('img'))return;
+    e.preventDefault();
+    var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(_dw.pinch){
+      var f=d/_dw.pinch;
+      _dw.z=Math.min(6,Math.max(1,_dw.z*f));
+      dwApply();
+    }
+    _dw.pinch=d;
+  },{passive:false});
+  stage.addEventListener('touchend',function(){_dw.pinch=0});
+})();
+
 /* ═══════════════ ADMIN ═══════════════ */
 var adminOK=false,adminMat=null,adminImage=null;
 function lensFabGate(){
@@ -2565,20 +3174,50 @@ function lensFabGate(){
   f.setAttribute('aria-hidden',show?'false':'true');
 }
 /* admin flag should never survive a logout */
-function clearAdminFlag(){try{localStorage.removeItem('mvrla_admin')}catch(e){}adminOK=false;lensFabGate();try{syncAdminUI()}catch(e){}}
+function clearAdminFlag(){
+  try{localStorage.removeItem('mvrla_admin');localStorage.removeItem('mvrla_admin_name');
+      localStorage.removeItem('mvrla_admin_code')}catch(e){}
+  _admSrc='device';
+  adminOK=false;
+  /* logout తర్వాత drawer లో మళ్ళీ ID form మాత్రమే కనిపించాలి */
+  var lg=document.getElementById('adminLogin'),pn=document.getElementById('adminPanel');
+  if(lg)lg.style.display='block';if(pn)pn.style.display='none';
+  lensFabGate();try{syncAdminUI()}catch(e){}
+}
 function openAdmin(){
   /* already verified → straight to the dashboard, never ask the ID twice */
   var okA=false;try{okA=isAdmin()}catch(e){}
-  if(okA){$('adminLogin').style.display='none';$('adminPanel').style.display='block'}
+  var lg=$('adminLogin'),pn=$('adminPanel');
+  if(lg)lg.style.display=okA?'none':'block';
+  if(pn)pn.style.display=okA?'block':'none';
   $('adminBg').classList.add('show');$('adminDrawer').classList.add('show')}
 function closeAdmin(){$('adminBg').classList.remove('show');$('adminDrawer').classList.remove('show')}
-function verifyAdmin(e){
+async function verifyAdmin(e){
   e.preventDefault();
-  if($('adminCode').value.trim()!==IMAGE_ADMIN){showToast('Wrong admin ID','error');return}
-  adminOK=true;try{localStorage.setItem('mvrla_admin','1')}catch(e){}
+  var code=($('adminCode').value||'').trim();
+  if(!code){showToast('Enter your access code','error');return}
+  /* ఈ device కి తెలిసిన admin (owner / ఇక్కడ add చేసినవాళ్ళు) → వెంటనే, network కోసం ఆగదు */
+  var rec=adminMatch(code),r=null;
+  if(!rec){
+    /* తెలియని code — వేరే ఫోన్ లో admin కలిపి ఉండొచ్చు, అది Sheet లో ఉంటే ఇక్కడికి వస్తుంది */
+    var btn=document.querySelector('#adminLogin button[type=submit]');
+    if(btn){btn.disabled=true;btn.textContent='Checking…'}
+    try{r=await postSheet({action:'verifyadmin',code:code})}catch(err){}
+    if(r&&r.ok){rec={n:String(r.name||'Admin'),c:code,master:!!r.master};_admSrc='sheet'}
+    if(btn){btn.disabled=false;btn.textContent='Verify Access'}
+  }
+  if(!rec){showToast('Wrong admin ID','error');return}
+  adminOK=true;
+  try{
+    localStorage.setItem('mvrla_admin','1');
+    localStorage.setItem('mvrla_admin_name',rec.n);
+    localStorage.setItem('mvrla_admin_code',code);       /* sheet calls కి */
+  }catch(err){}
+  $('adminCode').value='';
   $('adminLogin').style.display='none';$('adminPanel').style.display='block';
   lensFabGate();syncAdminUI();
-  showToast('Access granted','success');
+  showToast('Access granted · '+(rec.master?'Owner':rec.n),'success');
+  refreshAdmins().then(function(){try{paintAdmins()}catch(err){}});
 }
 function loadAdminPart(e){
   e.preventDefault();
@@ -2590,7 +3229,11 @@ function loadAdminPart(e){
   $('apPart').textContent=x.p;$('apName').textContent=x.n;
   $('apMachine').textContent=x.m;$('apLoc').textContent=x.l;
   $('adminLoc').value=x.l||'';   /* 📍 location prefill — edit cheyachu */
-  paintAdminPreview(x.img?driveSrc(x.img,400):'');$('adminPartBox').style.display='block';
+  paintAdminPreview(x.img?driveSrc(x.img,400):'');
+  if($('adminDwUrl'))$('adminDwUrl').value=x.dw||'';
+  if($('dwStatus'))$('dwStatus').style.display='none';
+  _dwFile=null;
+  $('adminPartBox').style.display='block';
   var st=$('adminStatus');st.style.display='none';
 }
 function paintAdminPreview(urlOrData){
@@ -2649,9 +3292,87 @@ function applyImg(p,url){
   buildIdx();paintStats();render();
   if(_moneyShown>=0)playMoney();
 }
+/* ═══════════════════════════════════════════════════════════════
+   v9.9 ▸ ADMIN — Drawing attach (Drive folder MVRLA-Drawings + Sheet link)
+   ═══════════════════════════════════════════════════════════════ */
+var _dwFile=null;
+function dwMsg(t,ok){
+  var st=$('dwStatus');if(!st)return;
+  st.style.display='block';st.className='as '+(ok?'success':'error');st.textContent=t;
+}
+function applyDw(p,url){
+  for(var i=0;i<MATS.length;i++)if(MATS[i].p===p)MATS[i].dw=url||'';
+  buildIdx();render();
+  try{localStorage.setItem('mvrla_cache',JSON.stringify(MATS))}catch(e){}
+}
+function adminPickDrawing(input){
+  var f=input.files&&input.files[0];input.value='';
+  if(!f){return}
+  if(f.size>8*1024*1024){dwMsg('ఫైల్ చాలా పెద్దది — 8 MB లోపు ఉండాలి',false);return}
+  _dwFile=f;
+  dwMsg('📎 '+f.name+' తయారు — ఇప్పుడు Drive కి పంపుతోంది…',true);
+  adminUploadDrawing();
+}
+async function adminUploadDrawing(){
+  if(!adminOK||!adminMat){dwMsg('ముందు part వెతకండి',false);return}
+  if(!_dwFile){dwMsg('ఫైల్ ఎంచుకోండి',false);return}
+  var f=_dwFile;
+  var b64=await new Promise(function(res){
+    var r=new FileReader();
+    r.onload=function(e){
+      var s=String(e.target.result||''),c=s.indexOf(',');
+      res(c>=0?s.slice(c+1):s);
+    };
+    r.onerror=function(){res('')};
+    r.readAsDataURL(f);
+  });
+  if(!b64){dwMsg('ఫైల్ చదవలేకపోయాం',false);return}
+  dwMsg('Uploading…',true);
+  var r=await postSheet({action:'uploaddrawing',adminCode:adminCallCode()||IMAGE_ADMIN,
+    partNumber:adminMat.p,name:f.name,mime:f.type||'application/octet-stream',data:b64});
+  if(r&&r.ok&&r.url){
+    _dwFile=null;
+    applyDw(adminMat.p,r.url);
+    if($('adminDwUrl'))$('adminDwUrl').value=r.url;
+    dwMsg('✓ Drawing saved',true);
+    showToast('Drawing saved','success');
+    return;
+  }
+  dwMsg(r&&r._off
+    ? 'Internet లేదు — Sheet confirm కాలేదు. కాసేపటి తర్వాత ప్రయత్నించండి.'
+    : ((r&&r.error)||'Upload failed — Drive permission చూడండి'),false);
+  showToast('Drawing upload failed','error');
+}
+async function adminSaveDrawingLink(){
+  if(!adminOK||!adminMat){dwMsg('ముందు part వెతకండి',false);return}
+  var url=($('adminDwUrl').value||'').trim();
+  if(!url){dwMsg('Drive link paste చేయండి',false);return}
+  if(!/^https?:\/\//i.test(url)){dwMsg('లింక్ https:// తో మొదలవ్వాలి',false);return}
+  dwMsg('Saving…',true);
+  var r=await postSheet({action:'setdrawingurl',adminCode:adminCallCode()||IMAGE_ADMIN,
+    partNumber:adminMat.p,drawingUrl:url});
+  if(r&&r.ok){
+    applyDw(adminMat.p,url);dwMsg('✓ Link saved',true);showToast('Drawing link saved','success');return;
+  }
+  if(r&&r._off){
+    applyDw(adminMat.p,url);dwMsg('✓ ఈ device లో save అయింది (offline)',true);return;
+  }
+  dwMsg((r&&r.error)||'Save failed',false);
+}
+async function adminClearDrawing(){
+  if(!adminOK||!adminMat)return;
+  dwMsg('Removing…',true);
+  try{await postSheet({action:'setdrawingurl',adminCode:adminCallCode()||IMAGE_ADMIN,partNumber:adminMat.p,drawingUrl:''})}catch(e){}
+  applyDw(adminMat.p,'');
+  if($('adminDwUrl'))$('adminDwUrl').value='';
+  dwMsg('Drawing removed',true);
+}
+
 async function postSheet(payload){
-  try{var r=await fetch(APP_SCRIPT_URL,{method:'POST',body:JSON.stringify(payload)});return await r.json()}
-  catch(e){return{ok:false}}
+  try{
+    var r=await fetch(APP_SCRIPT_URL,{method:'POST',body:JSON.stringify(payload)});
+    var j=await r.json();return j||{ok:false};
+  }catch(e){return{ok:false,_off:1}}
 }
 
 /* ═══════════════ AUTH (Login / Signup / OTP / Reset) ═══════════════ */
@@ -2683,15 +3404,18 @@ async function doSignup(e){
   if(!_suOtpSent){
     b.textContent='Sending OTP…';
     var r=await postSheet({action:'sendotp',email:$('suEmail').value.trim(),purpose:'signup'});
-    if(r&&r.ok){_suOtpSent=true;$('suOtpBox').style.display='block';b.textContent='Create Account';authMsg('✓ OTP sent to your email (valid 5 min)',true);$('suOtp').focus()}
+    if(r&&r.ok){_suOtpSent=true;$('suOtpBox').style.display='block';b.textContent='Create Account';authMsg('✓ OTP sent to your email (valid 5 min)',true);_otpTries.suOtp=3;otpReset('suOtp');otpLockState('suOtp','','Sent to '+maskMail($('suEmail').value));$('suOtp').focus();setTimeout(function(){$('suOtp').focus()},160)}
     else{b.textContent='Send OTP';authMsg(niceErr((r&&r.error)||'OTP send failed'))}
   }else{
     b.textContent='Creating…';
     var r2=await postSheet({action:'register',username:$('suUser').value.trim(),email:$('suEmail').value.trim(),mobile:$('suMobile').value.trim(),password:$('suPass').value,otp:$('suOtp').value.trim()});
     if(r2&&r2.ok){
-      _suOtpSent=false;$('suOtpBox').style.display='none';$('suOtp').value='';$('suPass').value='';b.textContent='Send OTP';
-      authTab('login');$('liUser').value=r2.user.name;authMsg('✓ Account created! Now login',true);showToast('Account created','success');
-    }else{b.textContent='Create Account';authMsg(niceErr((r2&&r2.error)||'Signup failed'))}
+      otpUnlock('suOtp');
+      setTimeout(function(){
+        _suOtpSent=false;$('suOtpBox').style.display='none';otpReset('suOtp');$('suPass').value='';b.textContent='Send OTP';
+        authTab('login');$('liUser').value=r2.user.name;authMsg('✓ Account created! Now login',true);showToast('Account created','success');
+      },780);
+    }else{b.textContent='Create Account';var eS=niceErr((r2&&r2.error)||'Signup failed');authMsg(eS);if(/otp/i.test(String(eS)))otpErr('suOtp')}
   }
   b.disabled=false;
 }
@@ -2701,15 +3425,18 @@ async function doForgot(e){
   if(!_fgOtpSent){
     b.textContent='Sending OTP…';
     var r=await postSheet({action:'sendotp',email:$('fgEmail').value.trim(),purpose:'reset'});
-    if(r&&r.ok){_fgOtpSent=true;$('fgOtpBox').style.display='block';b.textContent='Reset Password';authMsg('✓ OTP sent to your email (valid 5 min)',true);$('fgOtp').focus()}
+    if(r&&r.ok){_fgOtpSent=true;$('fgOtpBox').style.display='block';b.textContent='Reset Password';authMsg('✓ OTP sent to your email (valid 5 min)',true);_otpTries.fgOtp=3;otpReset('fgOtp');otpLockState('fgOtp','','Sent to '+maskMail($('fgEmail').value));$('fgOtp').focus();setTimeout(function(){$('fgOtp').focus()},160)}
     else{b.textContent='Send OTP';authMsg(niceErr((r&&r.error)||'OTP send failed'))}
   }else{
     b.textContent='Resetting…';
     var r2=await postSheet({action:'resetpassword',email:$('fgEmail').value.trim(),otp:$('fgOtp').value.trim(),newPassword:$('fgPass').value});
     if(r2&&r2.ok){
-      _fgOtpSent=false;$('fgOtpBox').style.display='none';$('fgOtp').value='';$('fgPass').value='';b.textContent='Send OTP';
-      authTab('login');authMsg('✓ Password changed! Login now',true);showToast('Password updated','success');
-    }else{b.textContent='Reset Password';authMsg(niceErr((r2&&r2.error)||'Reset failed'))}
+      otpUnlock('fgOtp');
+      setTimeout(function(){
+        _fgOtpSent=false;$('fgOtpBox').style.display='none';otpReset('fgOtp');$('fgPass').value='';b.textContent='Send OTP';
+        authTab('login');authMsg('✓ Password changed! Login now',true);showToast('Password updated','success');
+      },780);
+    }else{b.textContent='Reset Password';var eF=niceErr((r2&&r2.error)||'Reset failed');authMsg(eF);if(/otp/i.test(String(eF)))otpErr('fgOtp')}
   }
   b.disabled=false;
 }
@@ -3961,7 +4688,7 @@ async function syncNow(first){
     if(rows&&rows.length){
       var clean=[];
       for(var i=0;i<rows.length;i++){var n=norm(rows[i]);if(n.p||n.n)clean.push(n)}
-      if(clean.length){MATS=clean;ok=true}
+      if(clean.length){MATS=mergeMats(clean);ok=true}
     }
   }catch(e){_syncing=false}
   var changed=(dataSig()!==before)||first;
@@ -3986,12 +4713,14 @@ async function syncNow(first){
 document.addEventListener('keydown',function(e){
   var typing=/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
   if(e.key==='Escape'){
-    if($('insOv')&&$('insOv').classList.contains('show'))closeIns();
+    if($('dwOv')&&$('dwOv').classList.contains('show'))closeDrawing();
+    else if($('insOv')&&$('insOv').classList.contains('show'))closeIns();
     else if($('qrOv')&&$('qrOv').classList.contains('show'))closeQr();
     else if($('setOv')&&$('setOv').classList.contains('show'))closeSet();
     else if($('lensCmp').classList.contains('show'))lensCloseCompare();
     else if($('lensRes').classList.contains('show')||$('lensOv').classList.contains('show'))closeLens();
     else if($('fsOverlay').classList.contains('show'))closeFs();
+    else if($('admOv')&&$('admOv').classList.contains('show'))closeAdmins();
     else if($('adminDrawer').classList.contains('show'))closeAdmin();
     else if($('drawer').classList.contains('show'))closeDrawer();
     return;
@@ -4000,8 +4729,10 @@ document.addEventListener('keydown',function(e){
     e.preventDefault();searchInput.focus();searchInput.select();return;
   }
   if(e.key==='Enter'&&typing&&document.activeElement===searchInput){
-    var cards=resultsEl.querySelectorAll('.card');
-    if(_sel>=0&&cards[_sel])openDetail(+cards[_sel].dataset.i);
+    /* v9.9.1 ▸ Enter / keyboard search key → ఏ part ను తెరవదు.
+       Matching results మాత్రమే కనిపిస్తాయి; keyboard మూసుకుపోతుంది. */
+    e.preventDefault();
+    searchInput.blur();
     return;
   }
   if(!typing&&(e.key==='ArrowDown'||e.key==='ArrowUp')){
@@ -4303,6 +5034,192 @@ var qrMatrix=(function(){
 if(typeof module!=='undefined'&&module.exports)module.exports=qrMatrix;
 
 /* ═══════════════════════════════════════════════════════════════
+   v9.9.3 ▸ SHARE BILL — part details నుంచి "real bill" లాంటి ఫోటో
+   canvas → PNG → WhatsApp (Web Share; support లేకపోతే download+WhatsApp)
+   ═══════════════════════════════════════════════════════════════ */
+var _curIdx=-1;
+function billNo(x){
+  var d=new Date(),p2=function(n){return (n<10?'0':'')+n};
+  var seed=(String(x.p||'')).replace(/\D/g,'').slice(-4)||'0000';
+  return 'MR-'+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+'-'+seed;
+}
+function billDateStr(){
+  var d=new Date();
+  return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+' · '+
+         d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+}
+function money0(v){var n=num(v);return '₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})}
+function billCanvas(x){
+  var W=900,H=1080,dpr=1;   /* v9.9.3 — కింద ఖాళీ జాగా తగ్గించాం */
+  var c=document.createElement('canvas');c.width=W*dpr;c.height=H*dpr;
+  var g=c.getContext('2d');g.scale(dpr,dpr);
+  var SANS='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  var MONO='ui-monospace,Menlo,Consolas,"Courier New",monospace';
+
+  /* paper */
+  g.fillStyle='#F5F8FD';g.fillRect(0,0,W,H);
+
+  /* ── header band ── */
+  var hg=g.createLinearGradient(0,0,W,220);
+  hg.addColorStop(0,'#0B1B33');hg.addColorStop(.55,'#123255');hg.addColorStop(1,'#1B4E86');
+  g.fillStyle=hg;g.fillRect(0,0,W,220);
+  g.fillStyle='rgba(255,138,61,.95)';g.fillRect(0,214,W,6);
+
+  g.fillStyle='#FFB067';g.font='800 15px '+MONO;
+  g.fillText('● MVRLA-AI  ·  SPARE PARTS INDEX',56,70);
+
+  g.fillStyle='#FFFFFF';g.font='900 44px '+SANS;
+  g.fillText('AMARA RAJA',56,124);
+
+  g.fillStyle='rgba(226,236,250,.72)';g.font='700 14px '+MONO;
+  g.fillText('MATERIAL DETAILS · STOCK SLIP',56,160);
+
+  /* bill no + date (right) */
+  g.textAlign='right';
+  g.fillStyle='#FFD9B8';g.font='800 15px '+MONO;
+  g.fillText(billNo(x),W-56,74);
+  g.fillStyle='rgba(226,236,250,.68)';g.font='700 12.5px '+MONO;
+  g.fillText(billDateStr(),W-56,100);
+  g.textAlign='left';
+
+  /* ── part number box ── */
+  var py=258;
+  g.fillStyle='#FFFFFF';g.strokeStyle='rgba(20,45,80,.14)';g.lineWidth=2;
+  roundRect(g,56,py,W-112,104,18);g.fill();g.stroke();
+  g.fillStyle='#6B7A90';g.font='800 12px '+MONO;
+  g.fillText('PART NUMBER',76,py+34);
+  g.fillStyle='#0E1B30';g.font='900 34px '+MONO;
+  g.fillText(String(x.p||'—'),76,py+80);
+
+  /* available pill */
+  var qn=num(x.qty!=null?x.qty:x.q);
+  var availTxt='Available · '+qn;
+  g.font='800 15px '+SANS;
+  var aw=g.measureText(availTxt).width+40;
+  g.fillStyle=qn>0?'#E4F4EA':'#FDECEC';
+  roundRect(g,W-76-aw,py+30,aw,44,22);g.fill();
+  g.fillStyle=qn>0?'#12744A':'#C22C39';
+  g.textAlign='right';g.fillText(availTxt,W-96,py+59);g.textAlign='left';
+
+  /* ── details table ── */
+  var ty=py+140,rowH=64;
+  var rows=[['DESCRIPTION',String(x.n||'—')],
+            ['MACHINE',String(x.m||'—')],
+            ['LOCATION',String(x.l||'—')],
+            ['CATEGORY',String(x.cats||x.c||'Uncategorized')]];
+  g.fillStyle='#FFFFFF';g.strokeStyle='rgba(20,45,80,.12)';g.lineWidth=2;
+  roundRect(g,56,ty,W-112,rowH*rows.length,18);g.fill();g.stroke();
+  for(var i=0;i<rows.length;i++){
+    var ry=ty+i*rowH;
+    if(i){g.strokeStyle='rgba(20,45,80,.09)';g.beginPath();g.moveTo(76,ry);g.lineTo(W-76,ry);g.stroke()}
+    g.fillStyle='#7A8AA1';g.font='800 11.5px '+MONO;
+    g.fillText(rows[i][0],80,ry+rowH/2+4);
+    g.fillStyle='#0E1B30';g.font='800 17px '+SANS;
+    var txt=rows[i][1];var maxW=W-112-120-80;
+    while(g.measureText(txt).width>maxW&&txt.length>6)txt=txt.slice(0,-2)+'…';
+    g.fillText(txt,W-80-g.measureText(txt).width,ry+rowH/2+6);
+  }
+
+  /* ── amount table ── */
+  var ay=ty+rowH*rows.length+38;
+  var price=num(x.price!=null?x.price:x.pr),amt=price*qn;
+  g.fillStyle='#0E1B30';
+  g.font='900 15px '+SANS;g.fillText('QTY',80,ay+6);
+  g.textAlign='right';
+  g.fillText('RATE',W/2,ay+6);g.fillText('AMOUNT',W-80,ay+6);
+  g.textAlign='left';
+  g.fillStyle='rgba(20,45,80,.16)';g.fillRect(56,ay+20,W-112,2);
+
+  g.fillStyle='#0E1B30';g.font='900 30px '+SANS;
+  g.fillText(String(qn),80,ay+72);
+  g.textAlign='right';g.font='900 26px '+MONO;
+  g.fillText(money0(price),W/2,ay+70);
+  g.fillText(money0(amt),W-80,ay+70);
+  g.textAlign='left';
+
+  /* total band */
+  var totY=ay+104;
+  var tg=g.createLinearGradient(56,0,W-56,0);
+  tg.addColorStop(0,'#FFF4E8');tg.addColorStop(1,'#FFE7D2');
+  g.fillStyle=tg;g.strokeStyle='rgba(255,138,61,.45)';g.lineWidth=2;
+  roundRect(g,56,totY,W-112,96,18);g.fill();g.stroke();
+  g.fillStyle='#8A3E06';g.font='800 13px '+MONO;
+  g.fillText('TOTAL STOCK VALUE',80,totY+38);
+  g.fillStyle='#B24C0C';g.font='900 40px '+SANS;
+  g.fillText(money0(amt),80,totY+78);
+
+  /* ── footer ── */
+  var fy=H-116;
+  g.fillStyle='rgba(20,45,80,.1)';g.fillRect(56,fy-26,W-112,2);
+  g.fillStyle='#61748F';g.font='700 12px '+MONO;
+  g.fillText('Generated by MVRLA-AI  ·  '+billDateStr(),56,fy+4);
+  g.fillStyle='#0E1B30';g.font='800 12.5px '+MONO;
+  g.fillText('© 2026 SOMU SS74 · somu.ss74@gmail.com · All Rights Reserved',56,fy+32);
+  g.fillStyle='#8A97AB';g.font='700 11px '+MONO;
+  g.fillText('Stock figures as on '+billDateStr()+' · verify before dispatch',56,fy+56);
+
+  /* orange corner mark */
+  g.fillStyle='#FF8A3D';g.fillRect(0,H-8,W,8);
+  return c;
+}
+function roundRect(g,x,y,w,h,r){
+  g.beginPath();
+  g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);
+  g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);
+  g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath();
+}
+function billBlob(x){
+  return new Promise(function(res){
+    try{
+      var c=billCanvas(x);
+      if(c.toBlob)c.toBlob(function(b){res({blob:b,canvas:c})},'image/png');
+      else res({blob:null,canvas:c});
+    }catch(e){res({blob:null,canvas:null,err:e})}
+  });
+}
+async function shareBill(i){
+  var x=(i!=null&&_idx[i])?_idx[i]:(_curIdx>=0?_idx[_curIdx]:null);
+  if(!x){showToast('Part కనిపించలేదు','error');return}
+  showToast('Photo తయారు చేస్తోంది…','info');
+  var r=await billBlob(x);
+  if(!r.blob&&r.canvas){                      /* toBlob లేని పాత browser */
+    var data=r.canvas.toDataURL('image/png');
+    openWaWithText(x,data);return;
+  }
+  if(!r.blob){showToast('Photo తయారు కాలేదు','error');return}
+  var d0=new Date(),p20=function(n){return (n<10?'0':'')+n};
+  var fname='MVRLA-'+(String(x.p||'part').replace(/[^\w.-]+/g,'_'))+'-'+
+            String(d0.getFullYear()).slice(2)+p20(d0.getMonth()+1)+p20(d0.getDate())+'.png';
+  var file=null;
+  try{file=new File([r.blob],fname,{type:'image/png'})}catch(e){file=null}
+  var txt=partText(x);
+  try{
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      await navigator.share({files:[file],text:txt,title:'MVRLA-AI · Material details'});
+      showToast('Photo పంపారు','success');
+      return;
+    }
+  }catch(err){
+    if(err&&err.name==='AbortError'){return}      /* user cancel */
+  }
+  /* fallback — ఇమేజ్ download అవుతుంది + WhatsApp text తెరుచుకుంటుంది */
+  try{
+    var url=URL.createObjectURL(r.blob);
+    var a=document.createElement('a');
+    a.href=url;a.download=fname;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(url);a.remove()},1500);
+  }catch(e){}
+  openWaWithText(x,'');
+  showToast('Photo download అయింది — WhatsApp లో attach చేయండి','info');
+}
+function openWaWithText(x,dataUrl){
+  var u='https://wa.me/?text='+encodeURIComponent(partText(x));
+  var w=window.open(u,'_blank');
+  if(!w)location.href=u;
+}
+
+/* ═══════════════════════════════════════════════════════════════
    v9 ▸ ADMIN GATE + SETTINGS + QR / CSV / PRINT / SHARE
    ═══════════════════════════════════════════════════════════════ */
 function isAdmin(){
@@ -4315,7 +5232,7 @@ function syncAdminUI(){
   document.body.classList.toggle('is-admin',a);
   var b=$('setBtn');
   if(b){b.style.display=a?'inline-flex':'none';b.setAttribute('aria-hidden',a?'false':'true')}
-  var w=$('setWho');if(w)w.textContent=a?IMAGE_ADMIN:'•••';
+  var w=$('setWho');if(w)w.textContent=a?curAdminName():'•••';
   var o=$('setOv');if(!a&&o&&o.classList.contains('show'))closeSet();
   if(!a){var q=$('qrOv');if(q&&q.classList.contains('show'))closeQr()}
   setFastState();
@@ -4435,7 +5352,8 @@ function shareTopWhatsApp(){
   var x=currentRows(1)[0];
   if(!x){showToast('Nothing to share','error');return}
   closeSet();
-  waOpen(partText(x));
+  /* v9.9.3 ▸ ఇప్పుడు bill ఇమేజ్ కూడా పంపుతుంది */
+  shareBill(x._i);
 }
 
 /* ── CSV ── */
@@ -4575,13 +5493,228 @@ function goRoute(){
   },700);
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   v9.9 ▸ SUGGESTIONS LIST REMOVED
+   పాత autocomplete panel పూర్తిగా తీసేశాం — టైప్ చేస్తూనే నేరుగా
+   results cards మాత్రమే. ఇతర చోట్ల hideSug() పిలుపులు సురక్షితం.
+   ═══════════════════════════════════════════════════════════════ */
+function hideSug(){}
+function updateSug(){}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   v9.4 ▸ OTP BOXES — auto advance · digit pop · sparks · shake
+   ═══════════════════════════════════════════════════════════════ */
+function otpBuild(id){
+  var inp=document.getElementById(id);
+  var wrap=document.getElementById(id+'Wrap');
+  if(!inp||!wrap)return;
+  var cells=wrap.querySelector('.otp-cells');
+  if(!cells||cells.dataset.built==='1')return;
+  cells.dataset.built='1';
+  cells.innerHTML='';
+  for(var i=0;i<6;i++){
+    var d=document.createElement('div');
+    d.className='otp-cell';
+    d.innerHTML='<span></span>';
+    cells.appendChild(d);
+  }
+  cells.addEventListener('pointerdown',function(e){e.preventDefault();inp.focus()});
+  inp.addEventListener('input',function(){otpSync(id)});
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Backspace'||e.key==='Delete'){setTimeout(function(){otpSync(id)},0)}
+    if(e.key==='Enter'&&String(inp.value).length===6){var f=inp.closest('form');if(f)f.requestSubmit?f.requestSubmit():f.submit()}
+  });
+  inp.addEventListener('focus',function(){otpSync(id)});
+  inp.addEventListener('blur',function(){otpSync(id)});
+  otpSync(id);
+}
+function otpSync(id){
+  var inp=document.getElementById(id),wrap=document.getElementById(id+'Wrap');
+  if(!inp||!wrap)return;
+  var v=String(inp.value||'').replace(/\D/g,'').slice(0,6);
+  if(v!==inp.value)inp.value=v;
+  var cells=wrap.querySelectorAll('.otp-cell');
+  var prev=parseInt(wrap.dataset.n||'0',10);
+  var focused=(document.activeElement===inp);
+  for(var i=0;i<cells.length;i++){
+    var c=cells[i],ch=v.charAt(i),sp=c.firstChild;
+    if(ch){
+      if(sp.textContent!==ch){
+        sp.textContent=ch;
+        c.classList.remove('filled');void c.offsetWidth;c.classList.add('filled');
+      }
+    }else{sp.textContent='';c.classList.remove('filled')}
+    c.classList.toggle('active',focused&&i===v.length&&v.length<cells.length);
+  }
+  wrap.dataset.n=v.length;
+  if(typeof otpLockPaint==='function')otpLockPaint(id);
+  if(v.length===6){
+    wrap.classList.add('ok');wrap.classList.remove('err');
+    if(prev<6){otpBurst(wrap,null);if(navigator.vibrate){try{navigator.vibrate(18)}catch(e){}}}
+  }else{
+    wrap.classList.remove('ok');
+    if(v.length>prev)otpBurst(wrap,v.length-1);
+  }
+}
+function otpBurst(wrap,idx){
+  var fx=wrap.querySelector('.otp-fx');if(!fx)return;
+  var cells=wrap.querySelectorAll('.otp-cell');
+  var host=(idx==null)?wrap:(cells[idx]||wrap);
+  var r=host.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+  var cx=(idx==null?wr.width/2:r.left-wr.left+r.width/2);
+  var cy=(idx==null?wr.height/2:r.top-wr.top+r.height/2);
+  for(var i=0;i<6;i++){
+    var sp=document.createElement('i');
+    sp.className='otp-spark';
+    var a=(Math.PI*2*i)/6+Math.random()*.6,dist=15+Math.random()*17;
+    sp.style.left=(cx-2.5)+'px';sp.style.top=(cy-2.5)+'px';
+    sp.style.setProperty('--dx',(Math.cos(a)*dist).toFixed(1)+'px');
+    sp.style.setProperty('--dy',(Math.sin(a)*dist).toFixed(1)+'px');
+    fx.appendChild(sp);
+    setTimeout((function(el){return function(){el.remove()}})(sp),720);
+  }
+}
+function otpReset(id){
+  var inp=document.getElementById(id);
+  var w=document.getElementById(id+'Wrap');
+  if(inp)inp.value='';
+  if(w){w.classList.remove('ok','err');w.dataset.n='0'}
+  if(typeof otpLockState==='function')otpLockState(id,'');
+  otpSync(id);
+}
+function otpErr(id){
+  var w=document.getElementById(id+'Wrap');if(!w)return;
+  w.classList.remove('ok');w.classList.remove('err');void w.offsetWidth;w.classList.add('err');
+  if(_otpTries[id]>0)_otpTries[id]--;
+  if(typeof otpLockState==='function')otpLockState(id,'err');
+  /* వెంటనే మళ్ళీ టైప్ చేయగలిగేలా boxes ఖాళీ అవుతాయి */
+  setTimeout(function(){var inp=document.getElementById(id);if(inp&&inp.value.length===6){otpReset(id)}},900);
+  if(navigator.vibrate){try{navigator.vibrate([12,40,12])}catch(e){}}
+}
+function otpInitAll(){otpBuild('suOtp');otpBuild('fgOtp');otpLockBuild('suOtp');otpLockBuild('fgOtp');otpLockPaint('suOtp');otpLockPaint('fgOtp')}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   v9.5 ▸ OTP LOCK — ప్రతి అంకెకు ఒక pin set · wrong key · unlocked
+   ═══════════════════════════════════════════════════════════════ */
+var _otpTries={suOtp:3,fgOtp:3};
+function maskMail(v){
+  v=String(v||'').trim();
+  var at=v.indexOf('@');
+  if(at<2)return v||'your email';
+  return v.slice(0,2)+'••••'+v.slice(at);
+}
+function otpLockBuild(id){
+  var host=document.querySelector('.otp-lock[data-lock="'+id+'"]');
+  if(!host||host.dataset.built==='1')return;
+  host.dataset.built='1';
+  var dots='',pins='',i;
+  for(i=0;i<6;i++){
+    dots+='<circle class="dot" data-i="'+i+'" cx="32" cy="'+(64+i*8.6)+'" r="3.1"/>';
+    pins+='<g class="pin" data-i="'+i+'"><rect x="71" y="'+(62+i*8.6)+'" width="13" height="4.8" rx="2.4"/></g>';
+  }
+  host.innerHTML=
+   '<svg class="lock-svg" viewBox="0 0 120 148" aria-hidden="true">'
+   +'<defs>'
+   +'<linearGradient id="lkIndigo" x1="0" y1="0" x2="0" y2="1">'
+   +'<stop offset="0" stop-color="#6C7BE0"/><stop offset="1" stop-color="#3F4FBF"/></linearGradient>'
+   +'<linearGradient id="lkRed" x1="0" y1="0" x2="0" y2="1">'
+   +'<stop offset="0" stop-color="#F2646F"/><stop offset="1" stop-color="#C42032"/></linearGradient>'
+   +'<linearGradient id="lkBlue" x1="0" y1="0" x2="0" y2="1">'
+   +'<stop offset="0" stop-color="#5AA8FF"/><stop offset="1" stop-color="#1E63D6"/></linearGradient>'
+   +'<linearGradient id="lkSteel" x1="0" y1="0" x2="1" y2="1">'
+   +'<stop offset="0" stop-color="#E4E9F2"/><stop offset="1" stop-color="#AEB8C8"/></linearGradient>'
+   +'<linearGradient id="lkGold" x1="0" y1="0" x2="0" y2="1">'
+   +'<stop offset="0" stop-color="#FFD376"/><stop offset="1" stop-color="#E8A21C"/></linearGradient>'
+   +'<radialGradient id="lkGlow"><stop offset="0" stop-color="#FF6B7A" stop-opacity=".55"/>'
+   +'<stop offset="1" stop-color="#FF6B7A" stop-opacity="0"/></radialGradient>'
+   +'</defs>'
+   +'<ellipse class="glow" cx="60" cy="82" rx="58" ry="58" fill="url(#lkGlow)"/>'
+   +'<path class="shackle" d="M36 56V38a24 24 0 0 1 48 0v18" fill="none" stroke="url(#lkSteel)" stroke-width="9" stroke-linecap="round"/>'
+   +'<rect class="lock-body" x="18" y="54" width="84" height="76" rx="19" fill="url(#lkIndigo)"/>'
+   +dots
+   +'<rect x="56" y="58" width="32" height="62" rx="9" fill="#0A1524" opacity=".9"/>'
+   +pins
+   +'<g class="key" style="transform:translateY(-34px)">'
+   +'<circle cx="63.2" cy="21" r="9" fill="none" stroke="url(#lkGold)" stroke-width="5.4"/>'
+   +'<rect x="60" y="30" width="6.4" height="86" rx="3.2" fill="url(#lkGold)"/>'
+   +'<rect x="66" y="52" width="5" height="4.2" rx="1.6" fill="url(#lkGold)"/>'
+   +'<rect x="66" y="66" width="5" height="4.2" rx="1.6" fill="url(#lkGold)"/>'
+   +'<rect x="66" y="80" width="5" height="4.2" rx="1.6" fill="url(#lkGold)"/>'
+   +'</g>'
+   +'<circle class="ball" cx="60" cy="150" r="0" fill="#2F7DF6"/>'
+   +'</svg>';
+}
+function otpLockPaint(id){
+  var inp=document.getElementById(id);
+  var host=document.querySelector('.otp-lock[data-lock="'+id+'"]');
+  var head=document.getElementById(id+'Head');
+  var title=document.getElementById(id+'Title'),sub=document.getElementById(id+'Sub');
+  if(!host)return;
+  var v=inp?String(inp.value||'').length:0;
+  var state=host.dataset.state||'';
+  var dots=host.querySelectorAll('.dot'),pins=host.querySelectorAll('.pin');
+  for(var i=0;i<dots.length;i++){
+    dots[i].classList.toggle('on',i<v);
+    pins[i].classList.toggle('on',i<v);
+  }
+  var key=host.querySelector('.key');
+  if(key){
+    var ty=(state==='ok')?0:(-34+v*5.6);
+    key.style.transform='translateY('+ty+'px)';
+  }
+  var ball=host.querySelector('.ball');
+  if(ball){
+    if(state==='ok'){ball.setAttribute('r','7');ball.setAttribute('cy','132')}
+    else{ball.setAttribute('r','0');ball.setAttribute('cy','150')}
+  }
+  host.classList.remove('err','ok');if(head)head.classList.remove('err','ok');
+  if(state==='err'){host.classList.add('err');if(head)head.classList.add('err')}
+  if(state==='ok'){host.classList.add('ok');if(head)head.classList.add('ok')}
+  if(title){
+    if(state==='err'){
+      title.textContent='Wrong key';
+      if(sub)sub.textContent="The cuts don't match"+( _otpTries[id]>0?' · '+_otpTries[id]+' tries left':'');
+    }else if(state==='ok'){
+      title.textContent='Unlocked';
+      if(sub)sub.textContent='Every cut matched';
+    }else{
+      title.textContent='Enter the code';
+      if(sub)sub.textContent=host.dataset.sub||'Sent to your email';
+    }
+  }
+}
+function otpLockState(id,state,sub){
+  var host=document.querySelector('.otp-lock[data-lock="'+id+'"]');
+  if(!host)return;
+  if(sub!=null)host.dataset.sub=sub;
+  if(state==null){delete host.dataset.state}else{host.dataset.state=state}
+  otpLockPaint(id);
+}
+function otpUnlock(id){
+  otpLockState(id,'ok');
+  if(navigator.vibrate){try{navigator.vibrate([10,40,16])}catch(e){}}
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   v9.6/9.7 ▸ AUTO-CLOSE SEARCH STATE  (fire particles removed in 9.7)
+   ═══════════════════════════════════════════════════════════════ */
+var _lastQ='';
+function setSearching(on){
+  document.body.classList.toggle('searching',!!on);
+}
+
 /* ═══════════════ BOOT ═══════════════ */
 (function boot(){
   var cached=null;
   try{cached=JSON.parse(localStorage.getItem('mvrla_cache')||'null')}catch(e){}
-  if(cached&&cached.length){MATS=cached.map(norm);_loading=false}   /* instant list from cache */
-  else MATS=SEED.map(norm);
+  if(cached&&cached.length){MATS=mergeMats(cached.map(norm));_loading=false}   /* instant list from cache */
+  else MATS=mergeMats(SEED.map(norm));
   initFast();initFsBtn();registerPWA();lensFabGate();adminRestore();syncInstallUI();goRoute();setTimeout(syncInstallUI,1200);
+otpInitAll();
   document.addEventListener('visibilitychange',function(){if(!document.hidden)lensFabGate()});
   buildIdx();paintStats();render();
   var u=sessUser();
@@ -4609,5 +5742,5 @@ function goRoute(){
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e3e35d9fb07e88',t:'MTc5Nzk5MjQzNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e3e35d9fb07e88',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6fc8be7891b9beb',t:'MTc5ODI1MDk5OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6fc8be7891b9beb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
