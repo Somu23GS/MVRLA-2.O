@@ -4,7 +4,7 @@
    • live data (Apps Script) → network first, cached copy as fallback
    • makes the app installable (web install / desktop app window)
    ═══════════════════════════════════════════════════════════════ */
-const VERSION = '9.0.0';
+const VERSION = '9.9.4';
 const SHELL_CACHE = 'mvrla-shell-v' + VERSION;
 const API_CACHE   = 'mvrla-api-v' + VERSION;
 const CDN_CACHE   = 'mvrla-cdn-v' + VERSION;
