@@ -2219,7 +2219,7 @@ body.searching .empty,body.searching .no-match{display:none}
     <div>
       <div class="brand-mark"><span class="live-dot"></span>MVRLA·AI</div>
       <div class="brand-title">Amara Raja</div>
-      <div class="brand-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c9baa6a4bce7babafefd89aea4a8a0a5e7aaa6a4">[email&#160;protected]</a></div>
+      <div class="brand-sub" data-mail></div>
     </div>
     <div class="hdr-right">
       <div class="hdr-btns">
@@ -2258,7 +2258,7 @@ body.searching .empty,body.searching .no-match{display:none}
     </h1>
     <div class="ct-foot">
       <span class="ct-line"></span>
-      <span class="ct-sub"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1d6e727068336e6e2a295d7a707c7471337e7270">[email&#160;protected]</a></span>
+      <span class="ct-sub" data-mail></span>
     </div>
   </div>
 
@@ -2299,7 +2299,7 @@ body.searching .empty,body.searching .no-match{display:none}
   <div class="sec-head"><span class="sec-line"></span><span class="sec-label">Catalog</span><span class="sec-line"></span></div>
   <div id="countRow" class="count"></div>
   <section id="results" class="list"><div class="skel"></div><div class="skel"></div></section>
-  <div class="foot"><span class="copyright">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="25564a48500b56561211654248444c490b464a48">[email&#160;protected]</a> · All Rights Reserved</span></div>
+  <div class="foot"><span class="copyright">© 2026 SOMU SS74 · <span data-mail></span> · All Rights Reserved</span></div>
 
   <!-- 📸 Material Lens — floating camera button -->
   <button id="lensFab" class="lens-fab pill" onclick="openLens()" title="Material Lens — photo తీసి part కనుగొనండి" aria-label="Material Lens">
@@ -2348,7 +2348,7 @@ body.searching .empty,body.searching .no-match{display:none}
     <button class="lbtn sec" onclick="lensRetake()">↺ Retake</button>
     <button class="lbtn go" onclick="findLensMatches()">🔎 Find Matching Part</button>
   </div>
-  <div class="lens-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4e3d21233b603d3d797a0e29232f2722602d2123">[email&#160;protected]</a> · All Rights Reserved</div>
+  <div class="lens-copy">© 2026 SOMU SS74 · <span data-mail></span> · All Rights Reserved</div>
 </div>
 
 <!-- ══ 📸 MATERIAL LENS v5.6 — side-by-side visual comparison results ══ -->
@@ -2395,16 +2395,16 @@ body.searching .empty,body.searching .no-match{display:none}
         <button class="cmp-btn sec" onclick="lensCloseCompare()">← Back</button>
         <button class="cmp-btn go" onclick="lensConfirmCompare()">Confirm &amp; Open Part ✓</button>
       </div>
-      <div class="cmp-copy">© 2026 SOMU SS74 · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ff8c90928ad18c8cc8cbbf98929e9693d19c9092">[email&#160;protected]</a> · All Rights Reserved</div>
+      <div class="cmp-copy">© 2026 SOMU SS74 · <span data-mail></span> · All Rights Reserved</div>
     </div>
   </div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 /* ═══════════════ CONFIG ═══════════════ */
 var APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxhny5JQ7M60uT7PhZ2q_Yd0GKZ3uBGBiAnDnr8_TYKW0gyVQ5Bg5RbOU1doDSAlj5Q/exec';
 var IMAGE_ADMIN='100561611';
-var APP_VERSION='9.9.4';
+var APP_VERSION='9.9.5';
 var AUTO_SYNC=5*60*1000;
 var SUGGESTIONS=['Bearing','Sensor','Pneumatic','Belt','Lubricant'];
 
@@ -5034,6 +5034,20 @@ var qrMatrix=(function(){
 if(typeof module!=='undefined'&&module.exports)module.exports=qrMatrix;
 
 /* ═══════════════════════════════════════════════════════════════
+   v9.9.5 ▸ EMAIL — HTML లో ఉంచకుండా JS తో కలిపి రాయడం.
+   (Cloudflare "Email Address Obfuscation" ఉన్నా "[email protected]" రాదు)
+   ═══════════════════════════════════════════════════════════════ */
+var _MB=['somu','ss74','gmail','com'];
+function mailText(){return _MB[0]+'.'+_MB[1]+'@'+_MB[2]+'.'+_MB[3]}
+function paintMail(){
+  var m=mailText(),n=document.querySelectorAll('[data-mail]');
+  for(var i=0;i<n.length;i++)if(n[i].textContent!==m)n[i].textContent=m;
+}
+paintMail();
+document.addEventListener('DOMContentLoaded',paintMail);
+setTimeout(paintMail,600);setTimeout(paintMail,1800);
+
+/* ═══════════════════════════════════════════════════════════════
    v9.9.3 ▸ SHARE BILL — part details నుంచి "real bill" లాంటి ఫోటో
    canvas → PNG → WhatsApp (Web Share; support లేకపోతే download+WhatsApp)
    ═══════════════════════════════════════════════════════════════ */
@@ -5050,115 +5064,127 @@ function billDateStr(){
 }
 function money0(v){var n=num(v);return '₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2})}
 function billCanvas(x){
-  var W=900,H=1080,dpr=1;   /* v9.9.3 — కింద ఖాళీ జాగా తగ్గించాం */
+  var W=900,H=1210,dpr=1;
   var c=document.createElement('canvas');c.width=W*dpr;c.height=H*dpr;
   var g=c.getContext('2d');g.scale(dpr,dpr);
   var SANS='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
   var MONO='ui-monospace,Menlo,Consolas,"Courier New",monospace';
+  var qn=num(x.qty!=null?x.qty:x.q);
+  var price=num(x.price!=null?x.price:x.pr),amt=price*qn;
 
-  /* paper */
-  g.fillStyle='#F5F8FD';g.fillRect(0,0,W,H);
+  /* ── paper ── */
+  g.fillStyle='#F4F7FC';g.fillRect(0,0,W,H);
 
   /* ── header band ── */
-  var hg=g.createLinearGradient(0,0,W,220);
-  hg.addColorStop(0,'#0B1B33');hg.addColorStop(.55,'#123255');hg.addColorStop(1,'#1B4E86');
-  g.fillStyle=hg;g.fillRect(0,0,W,220);
-  g.fillStyle='rgba(255,138,61,.95)';g.fillRect(0,214,W,6);
+  var hg=g.createLinearGradient(0,0,W,214);
+  hg.addColorStop(0,'#0A1830');hg.addColorStop(.55,'#123255');hg.addColorStop(1,'#1B4E86');
+  g.fillStyle=hg;g.fillRect(0,0,W,214);
+  g.fillStyle='#FF8A3D';g.fillRect(0,208,W,6);
 
-  g.fillStyle='#FFB067';g.font='800 15px '+MONO;
-  g.fillText('● MVRLA-AI  ·  SPARE PARTS INDEX',56,70);
+  g.fillStyle='#FFB067';g.font='800 14px '+MONO;
+  g.fillText('● MVRLA-AI  ·  SPARE PARTS INDEX',56,66);
+  g.fillStyle='#FFFFFF';g.font='900 42px '+SANS;
+  g.fillText('AMARA RAJA',56,118);
+  g.fillStyle='rgba(226,236,250,.72)';g.font='700 13.5px '+MONO;
+  g.fillText('MATERIAL DETAILS  ·  STOCK SLIP',56,152);
 
-  g.fillStyle='#FFFFFF';g.font='900 44px '+SANS;
-  g.fillText('AMARA RAJA',56,124);
-
-  g.fillStyle='rgba(226,236,250,.72)';g.font='700 14px '+MONO;
-  g.fillText('MATERIAL DETAILS · STOCK SLIP',56,160);
-
-  /* bill no + date (right) */
   g.textAlign='right';
   g.fillStyle='#FFD9B8';g.font='800 15px '+MONO;
-  g.fillText(billNo(x),W-56,74);
-  g.fillStyle='rgba(226,236,250,.68)';g.font='700 12.5px '+MONO;
-  g.fillText(billDateStr(),W-56,100);
+  g.fillText(billNo(x),W-56,70);
+  g.fillStyle='rgba(226,236,250,.7)';g.font='700 12.5px '+MONO;
+  g.fillText(billDateStr(),W-56,96);
   g.textAlign='left';
 
-  /* ── part number box ── */
-  var py=258;
-  g.fillStyle='#FFFFFF';g.strokeStyle='rgba(20,45,80,.14)';g.lineWidth=2;
-  roundRect(g,56,py,W-112,104,18);g.fill();g.stroke();
-  g.fillStyle='#6B7A90';g.font='800 12px '+MONO;
-  g.fillText('PART NUMBER',76,py+34);
-  g.fillStyle='#0E1B30';g.font='900 34px '+MONO;
-  g.fillText(String(x.p||'—'),76,py+80);
+  /* ══ HIGHLIGHT 1 ▸ PART NUMBER ══ */
+  var py=248, pH=132;
+  g.fillStyle='#FFFFFF';g.strokeStyle='rgba(20,45,80,.15)';g.lineWidth=2;
+  roundRect(g,56,py,W-112,pH,20);g.fill();g.stroke();
+  g.fillStyle='#FF8A3D';                                  /* ఎడమ accent bar */
+  roundRect(g,56,py,8,pH,4);g.fill();
+  g.fillStyle='#7A8AA1';g.font='800 12px '+MONO;
+  g.fillText('PART NUMBER',84,py+36);
+  var pnum=String(x.p||'—');
+  g.fillStyle='#0B1B33';g.font='900 44px '+MONO;
+  var pw=g.measureText(pnum).width;
+  if(pw>W-112-70){g.font='900 34px '+MONO;pw=g.measureText(pnum).width}
+  g.fillText(pnum,84,py+94);
 
-  /* available pill */
-  var qn=num(x.qty!=null?x.qty:x.q);
-  var availTxt='Available · '+qn;
-  g.font='800 15px '+SANS;
-  var aw=g.measureText(availTxt).width+40;
-  g.fillStyle=qn>0?'#E4F4EA':'#FDECEC';
-  roundRect(g,W-76-aw,py+30,aw,44,22);g.fill();
-  g.fillStyle=qn>0?'#12744A':'#C22C39';
-  g.textAlign='right';g.fillText(availTxt,W-96,py+59);g.textAlign='left';
+  /* ══ HIGHLIGHT 2 ▸ STOCK QTY (నీలం బ్యాండ్) ══ */
+  var sy=py+pH+18, sH=118;
+  var sg=g.createLinearGradient(56,0,W-56,0);
+  if(qn>0){sg.addColorStop(0,'#123C6B');sg.addColorStop(.62,'#1B58B8');sg.addColorStop(1,'#2F7DF6')}
+  else{sg.addColorStop(0,'#7A1B26');sg.addColorStop(1,'#C22C39')}
+  g.fillStyle=sg;roundRect(g,56,sy,W-112,sH,20);g.fill();
+
+  g.fillStyle='rgba(255,255,255,.78)';g.font='800 12.5px '+MONO;
+  g.fillText('STOCK QUANTITY IN STORE',84,sy+36);
+  g.fillStyle='rgba(255,255,255,.62)';g.font='700 11.5px '+MONO;
+  g.fillText(qn>0?'AVAILABLE':'NOT AVAILABLE',84,sy+62);
+
+  var qtxt=String(qn);
+  g.textAlign='right';
+  g.fillStyle='#FFFFFF';g.font='900 66px '+SANS;
+  g.fillText(qtxt,W-150,sy+82);
+  var qw=g.measureText(qtxt).width;
+  g.fillStyle='rgba(255,255,255,.72)';g.font='800 20px '+MONO;
+  g.fillText('NOS',W-84,sy+80);
+  g.textAlign='left';
 
   /* ── details table ── */
-  var ty=py+140,rowH=64;
+  var ty=sy+sH+22,rowH=62;
   var rows=[['DESCRIPTION',String(x.n||'—')],
             ['MACHINE',String(x.m||'—')],
             ['LOCATION',String(x.l||'—')],
             ['CATEGORY',String(x.cats||x.c||'Uncategorized')]];
   g.fillStyle='#FFFFFF';g.strokeStyle='rgba(20,45,80,.12)';g.lineWidth=2;
-  roundRect(g,56,ty,W-112,rowH*rows.length,18);g.fill();g.stroke();
+  roundRect(g,56,ty,W-112,rowH*rows.length,20);g.fill();g.stroke();
   for(var i=0;i<rows.length;i++){
     var ry=ty+i*rowH;
-    if(i){g.strokeStyle='rgba(20,45,80,.09)';g.beginPath();g.moveTo(76,ry);g.lineTo(W-76,ry);g.stroke()}
+    if(i){g.strokeStyle='rgba(20,45,80,.09)';g.lineWidth=1.5;g.beginPath();g.moveTo(80,ry);g.lineTo(W-80,ry);g.stroke()}
     g.fillStyle='#7A8AA1';g.font='800 11.5px '+MONO;
-    g.fillText(rows[i][0],80,ry+rowH/2+4);
+    g.fillText(rows[i][0],84,ry+rowH/2+4);
     g.fillStyle='#0E1B30';g.font='800 17px '+SANS;
-    var txt=rows[i][1];var maxW=W-112-120-80;
+    var txt=rows[i][1],maxW=W-112-140-80;
     while(g.measureText(txt).width>maxW&&txt.length>6)txt=txt.slice(0,-2)+'…';
-    g.fillText(txt,W-80-g.measureText(txt).width,ry+rowH/2+6);
+    g.fillText(txt,W-84-g.measureText(txt).width,ry+rowH/2+6);
   }
 
-  /* ── amount table ── */
-  var ay=ty+rowH*rows.length+38;
-  var price=num(x.price!=null?x.price:x.pr),amt=price*qn;
-  g.fillStyle='#0E1B30';
-  g.font='900 15px '+SANS;g.fillText('QTY',80,ay+6);
+  /* ── rate / amount ── */
+  var ay=ty+rowH*rows.length+34;
+  g.fillStyle='#0E1B30';g.font='900 13.5px '+SANS;
+  g.fillText('QTY',84,ay+4);
   g.textAlign='right';
-  g.fillText('RATE',W/2,ay+6);g.fillText('AMOUNT',W-80,ay+6);
+  g.fillText('RATE',W/2,ay+4);g.fillText('AMOUNT',W-84,ay+4);
   g.textAlign='left';
-  g.fillStyle='rgba(20,45,80,.16)';g.fillRect(56,ay+20,W-112,2);
-
-  g.fillStyle='#0E1B30';g.font='900 30px '+SANS;
-  g.fillText(String(qn),80,ay+72);
-  g.textAlign='right';g.font='900 26px '+MONO;
-  g.fillText(money0(price),W/2,ay+70);
-  g.fillText(money0(amt),W-80,ay+70);
+  g.fillStyle='rgba(20,45,80,.16)';g.fillRect(56,ay+18,W-112,2);
+  g.fillStyle='#0E1B30';g.font='900 26px '+SANS;
+  g.fillText(String(qn),84,ay+64);
+  g.textAlign='right';g.font='900 24px '+MONO;
+  g.fillText(money0(price),W/2,ay+62);
+  g.fillText(money0(amt),W-84,ay+62);
   g.textAlign='left';
 
-  /* total band */
-  var totY=ay+104;
+  /* ── total band ── */
+  var totY=ay+92;
   var tg=g.createLinearGradient(56,0,W-56,0);
   tg.addColorStop(0,'#FFF4E8');tg.addColorStop(1,'#FFE7D2');
   g.fillStyle=tg;g.strokeStyle='rgba(255,138,61,.45)';g.lineWidth=2;
-  roundRect(g,56,totY,W-112,96,18);g.fill();g.stroke();
-  g.fillStyle='#8A3E06';g.font='800 13px '+MONO;
-  g.fillText('TOTAL STOCK VALUE',80,totY+38);
-  g.fillStyle='#B24C0C';g.font='900 40px '+SANS;
-  g.fillText(money0(amt),80,totY+78);
+  roundRect(g,56,totY,W-112,92,20);g.fill();g.stroke();
+  g.fillStyle='#8A3E06';g.font='800 12.5px '+MONO;
+  g.fillText('TOTAL STOCK VALUE',84,totY+34);
+  g.fillStyle='#B24C0C';g.font='900 38px '+SANS;
+  g.fillText(money0(amt),84,totY+74);
 
   /* ── footer ── */
-  var fy=H-116;
-  g.fillStyle='rgba(20,45,80,.1)';g.fillRect(56,fy-26,W-112,2);
+  var fy=H-112;
+  g.fillStyle='rgba(20,45,80,.1)';g.fillRect(56,fy-24,W-112,2);
   g.fillStyle='#61748F';g.font='700 12px '+MONO;
   g.fillText('Generated by MVRLA-AI  ·  '+billDateStr(),56,fy+4);
   g.fillStyle='#0E1B30';g.font='800 12.5px '+MONO;
-  g.fillText('© 2026 SOMU SS74 · somu.ss74@gmail.com · All Rights Reserved',56,fy+32);
+  g.fillText('© 2026 SOMU SS74 · '+mailText()+' · All Rights Reserved',56,fy+32);
   g.fillStyle='#8A97AB';g.font='700 11px '+MONO;
   g.fillText('Stock figures as on '+billDateStr()+' · verify before dispatch',56,fy+56);
 
-  /* orange corner mark */
   g.fillStyle='#FF8A3D';g.fillRect(0,H-8,W,8);
   return c;
 }
@@ -5193,10 +5219,10 @@ async function shareBill(i){
             String(d0.getFullYear()).slice(2)+p20(d0.getMonth()+1)+p20(d0.getDate())+'.png';
   var file=null;
   try{file=new File([r.blob],fname,{type:'image/png'})}catch(e){file=null}
-  var txt=partText(x);
+  /* v9.9.5 ▸ ఫోటో మాత్రమే — ఎలాంటి caption / text పంపము */
   try{
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
-      await navigator.share({files:[file],text:txt,title:'MVRLA-AI · Material details'});
+      await navigator.share({files:[file]});
       showToast('Photo పంపారు','success');
       return;
     }
@@ -5210,8 +5236,13 @@ async function shareBill(i){
     a.href=url;a.download=fname;document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(url);a.remove()},1500);
   }catch(e){}
-  openWaWithText(x,'');
+  openWhatsAppNoText();
   showToast('Photo download అయింది — WhatsApp లో attach చేయండి','info');
+}
+function openWhatsAppNoText(){
+  var u='https://wa.me/';
+  var w=window.open(u,'_blank');
+  if(!w)location.href=u;
 }
 function openWaWithText(x,dataUrl){
   var u='https://wa.me/?text='+encodeURIComponent(partText(x));
@@ -5742,5 +5773,5 @@ otpInitAll();
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6fc8be7891b9beb',t:'MTc5ODI1MDk5OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6fc8be7891b9beb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6fe160fcd5f3b34',t:'MTc5ODI2NzE0Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6fe160fcd5f3b34',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
