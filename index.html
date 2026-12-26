@@ -182,6 +182,12 @@ button{font-family:inherit}
 .card-photo .ph-x{color:rgba(255,255,255,.4);font-family:var(--serif);font-weight:600;font-size:9px;letter-spacing:.14em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:6px}
 .card-photo.no-img::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 28%,rgba(255,138,61,.18),transparent 52%),radial-gradient(circle at 72% 74%,rgba(47,125,246,.12),transparent 52%)}
 .card-photo.has-img::after{content:'ZOOM';position:absolute;bottom:7px;left:7px;font-family:var(--serif);font-weight:600;font-size:8px;letter-spacing:.18em;color:#fff;background:rgba(10,21,36,.65);padding:3px 7px;border-radius:5px;opacity:0;transition:opacity var(--t2)}
+.card-dw{position:absolute;top:6px;right:6px;z-index:3;display:flex;align-items:center;gap:3px;
+  padding:3.5px 6px 3.5px 5px;border-radius:8px;background:linear-gradient(140deg,#FFA45C,#FF7A26);
+  color:#2A1200;font-family:var(--sans);font-size:8.5px;font-weight:900;letter-spacing:.1em;line-height:1;
+  box-shadow:0 5px 14px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.4);pointer-events:none}
+.card-dw .ico{width:10px;height:10px;color:#2A1200;stroke-width:2.6}
+@media(min-width:600px){.card-dw{font-size:9px;padding:4px 7px 4px 5.5px}}
 .card:hover .card-photo.has-img::after{opacity:1}
 .card-info{flex:1;min-width:0;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:linear-gradient(180deg,var(--paper),var(--paper2))}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
@@ -2402,9 +2408,9 @@ body.searching .empty,body.searching .no-match{display:none}
 
 <script>
 /* ═══════════════ CONFIG ═══════════════ */
-var APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxF_EIU4Nrx6R4QROn9lwUiIXcV11mt0DzHYYAZY4oeKlJb35ejyPfKrcFDbc8-YhDD/exec';
+var APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbx6KEqIb3QtFRl9qA_Va7fSRCMKlqnRksSWwEU6g5AJrI79MFejaxHVMX1RBZHGREa0/exec';
 var IMAGE_ADMIN='100561611';
-var APP_VERSION='9.9.5';
+var APP_VERSION='9.9.6';
 var AUTO_SYNC=5*60*1000;
 var SUGGESTIONS=['Bearing','Sensor','Pneumatic','Belt','Lubricant'];
 
@@ -2801,6 +2807,7 @@ function renderNow(){
     var x=rows[k],hasImg=imgCandidates(x.img,240).length>0,lv=stockLevel(x.qty),ci=catIcon(x.cats,x.n);
     html+='<article class="card is-'+lv+'" data-p="'+esc(x.p)+'" data-i="'+x._i+'">'
       +'<div class="card-photo '+(hasImg?'has-img':'no-img')+'">'
+      +(x.dw?'<span class="card-dw" title="Drawing available">'+ic('doc')+'DWG</span>':'')
       +'<div class="ph-x">'+ic(ci,'cat-big')+'<span>'+(hasImg?'Loading…':'No Image')+'</span></div>'
       +(hasImg?'<img src="'+esc(driveSrc(x.img,240))+'" data-srcs="'+esc(srcList(x.img,240))+'" data-i="0" alt="" loading="lazy" fetchpriority="low" decoding="async" referrerpolicy="no-referrer" onload="markLoaded(this);this.parentNode.classList.add(\'ok\')" onerror="imgFallback(this)">'
         :'')
@@ -5773,5 +5780,5 @@ otpInitAll();
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6fe160fcd5f3b34',t:'MTc5ODI2NzE0Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6fe160fcd5f3b34',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a700ede18d2a18f8',t:'MTc5ODI5Njk1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a700ede18d2a18f8',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
