@@ -2223,6 +2223,15 @@ body.searching .empty,body.searching .no-match{display:none}
         <button class="btn danger" style="margin-top:8px" onclick="adminClearDrawing()">Remove drawing</button>
         <div id="dwStatus" class="as" style="display:none"></div>
       </div>
+
+      <!-- v9.9.10 ▸ Part number మార్చినా ఫోటో · డ్రాయింగ్ · Location పోకూడదు -->
+      <div class="a-dw">
+        <div class="a-dw-h">🔁 Part number మార్చాలా?</div>
+        <input id="adminNewPart" class="inp mono" placeholder="కొత్త Part number" autocomplete="off">
+        <button class="btn sec" id="adminRenBtn" style="margin-top:8px" onclick="adminChangePart()">Change Part Number</button>
+        <div class="a-sub" style="margin:6px 0 0;letter-spacing:.04em;text-transform:none;font-size:10px">ఫోటో · డ్రాయింగ్ · Location · Media — అన్నీ కొత్త నంబర్ కి మారుతాయి (Materials + Photos + Media)</div>
+        <div id="renStatus" class="as" style="display:none"></div>
+      </div>
     </div>
     <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:6px">
       <p class="a-sub">User Management</p>
@@ -2421,9 +2430,9 @@ body.searching .empty,body.searching .no-match{display:none}
 
 <script>
 /* ═══════════════ CONFIG ═══════════════ */
-var APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycby0DulhNHY7cO0JBwVqYR4Idf4lUCO5NprooYzarTzVJXZdQfd12S85SojLS88JRfab/exec';
+var APP_SCRIPT_URL='https://script.google.com/macros/s/AKfycbxgskupyOoGdonAhmUfIweXr9vxCudoJbDVAiDdAAIqn6p0KKzQgHbOJpF4_ElQIg/exec';
 var IMAGE_ADMIN='100561611';
-var APP_VERSION='9.9.8';
+var APP_VERSION='9.9.10';
 var AUTO_SYNC=5*60*1000;
 var SUGGESTIONS=['Bearing','Sensor','Pneumatic','Belt','Lubricant'];
 
@@ -2593,11 +2602,15 @@ function buildIdx(){
       qty:num(x.q),price:num(x.pr),cats:x.c||'Uncategorized'};
     o.value=o.qty*o.price;
     o._i=_idx.length;
-    _idx.push(o);
+    /* v9.9.9 ▸ stock 0 (లేదా stock లేని) part ను results / catalog లో చూపము.
+       Sheet లో row అలాగే ఉంటుంది — stock వచ్చాక తనంతట తానే తిరిగి కనిపిస్తుంది
+       (ఫోటో + location కూడా — అవి part number ఆధారంగా Media/Photos sheet లో ఉంటాయి). */
+    var inStock=o.qty>0;
+    if(inStock)_idx.push(o);
     /* Sheets often contain duplicate rows for one part number.
        Keep the row WITH an image as the canonical record for lookups. */
     var prev=_byPart[o.p];
-    if(!prev||(!prev.img&&o.img))_byPart[o.p]=o;
+    if(!prev||(!prev.img&&o.img)||((prev.qty<=0)&&(o.qty>0)))_byPart[o.p]=o;
   }
 }
 function scoreOne(x,ts){
@@ -3364,6 +3377,48 @@ async function adminSaveLocation(){
     showToast(msg,'error');
   }
 }
+/* v9.9.10 ▸ Sheet లో part number మార్చినా ఫోటో / డ్రాయింగ్ / Location మిస్ అవ్వకుండా —
+   Materials + Photos + Media మూడూ కొత్త నంబర్ కి మారుస్తుంది (Part_Renames లో జాబితా). */
+async function adminChangePart(){
+  if(!adminOK||!adminMat){showToast('Search a part first','error');return}
+  var oldP=adminMat.p, np=$('adminNewPart')?$('adminNewPart').value.trim():'';
+  var st=$('renStatus'),btn=$('adminRenBtn');
+  if(!np){showToast('కొత్త part number టైప్ చేయండి','error');return}
+  if(np===oldP){showToast('రెండూ ఒకటే','error');return}
+  if(!confirm(oldP+' → '+np+'\n\nఫోటో · డ్రాయింగ్ · Location కూడా కొత్త నంబర్ కి మారుతాయి. సరేనా?'))return;
+  if(btn)btn.disabled=true;
+  if(st){st.style.display='block';st.className='as';st.textContent='Changing…'}
+  var r=null;
+  try{r=await postSheet({action:'changepart',adminCode:adminCallCode()||IMAGE_ADMIN,
+                        oldPart:oldP,newPart:np,by:curAdminName()})}catch(e){}
+  if(btn)btn.disabled=false;
+  if(r&&r.ok){
+    applyPartChange(oldP,r.newPart||np);
+    adminMat.p=r.newPart||np;
+    if($('apPart'))$('apPart').textContent=adminMat.p;
+    if($('adminPart'))$('adminPart').value=adminMat.p;
+    if($('adminNewPart'))$('adminNewPart').value='';
+    if(st){st.className='as success';st.textContent='✓ '+oldP+' → '+adminMat.p}
+    showToast('Part number changed','success');
+  }else{
+    var msg=(r&&r.error)||'Change failed';
+    if(/unknown action/i.test(msg))msg='Apps Script పాత వెర్షన్ — కొత్త Code.gs paste + Deploy చేయండి';
+    if(st){st.className='as error';st.textContent=msg}
+    showToast(msg,'error');
+  }
+}
+/* మారిన నంబర్ ను యాప్ లో వెంటనే అప్డేట్ (ఫోటో + location అలాగే ఉంటాయి) */
+function applyPartChange(oldP,newP){
+  var n=0,i;
+  for(i=0;i<MATS.length;i++)if(MATS[i].p===oldP){MATS[i].p=newP;n++}
+  if(!n)return 0;
+  buildIdx();paintStats();
+  try{if(searchInput&&searchInput.value.trim()===oldP)searchInput.value=newP}catch(e){}
+  render();
+  try{localStorage.setItem('mvrla_cache',JSON.stringify(MATS))}catch(e){}
+  return n;
+}
+
 function applyLoc(p,loc){
   var n=0,i;
   for(i=0;i<MATS.length;i++)if(MATS[i].p===p){MATS[i].l=loc;n++}
@@ -5869,5 +5924,5 @@ otpInitAll();
   }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a701419efee97f1f',t:'MTc5ODMwMDM4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a701419efee97f1f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70174a0eeecc6be',t:'MTc5ODMwMjQ3NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70174a0eeecc6be',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
